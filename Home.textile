@@ -9,6 +9,8 @@ The "Sweet" Interface
 * [[Folded prerequisites]]
 
 Reporting
+* [[lein test]]
+* [[lein midje]]
 * [[Chatty checkers]]
 
 [[Production mode]]
