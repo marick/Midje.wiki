@@ -1,1 +1,1 @@
-Welcome to the Midje wiki!
+[[The "Sweet" Interface]]
