@@ -1,1 +1,5 @@
+Emacs support
+* [[Mide-mode]]
+* [[clojure-jump-to-file]]
+
 [[The "Sweet" Interface]]
