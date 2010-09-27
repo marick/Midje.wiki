@@ -2,4 +2,7 @@ Emacs support
 * [[Mide-mode]]
 * [[clojure-jump-to-file]]
 
-[[The "Sweet" Interface]]
+The "Sweet" Interface
+* [[Facts]]
+* [[Metaconstants]]
+* [[Folded prerequisites]]
