@@ -21,7 +21,7 @@ Here are some predefined functions:
 
    `(fact (f) => falsey?` or  `(provided (f falsey?) => 3)`
 
-   Use `falsey?` when you care that the value is either `nil` or `false`, but don't are which.
+   Use `falsey?` when you care that the value is either `nil` or `false`, but don't care which.
 
 * **(in-any-order** *seq***)**
 
