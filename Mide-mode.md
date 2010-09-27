@@ -2,6 +2,13 @@ Midje-mode is a minor mode that adds onto SLIME. It aims to provide a tight feed
 
 [A video](http://github.com/marick/Midje/raw/master/videos/midje-mode.mov) 
 
+To use midje-mode, put the contents of the emacs directory somewhere where your emacs can find it, then add this to .emacs:
+
+    (require 'clojure-mode)
+    (add-to-list 'auto-mode-alist '("\\.clj$" . clojure-mode))
+    (require 'midje-mode)
+    (add-hook 'clojure-mode-hook 'midje-mode)
+
 Keys (see also C-h f midje-mode)
 
 *    C-c ,
@@ -10,20 +17,20 @@ Keys (see also C-h f midje-mode)
 
      Within a defn, this compiles the defn and then rechecks the last-checked fact.
 
-     
-    (define-key map (kbd "C-c ,") 'midje-check-fact)
-    (define-key map (kbd "C-c C-,") 'midje-check-fact-near-point)
-    (define-key map (kbd "C-c C-.") 'midje-recheck-last-fact-checked)
-    (define-key map (kbd "C-c k")   'midje-clear-comments)
+*    C-c u
 
-    (define-key map (kbd "C-c f") 'midje-focus-on-this-fact)
-    (define-key map (kbd "C-c h") 'midje-hide-all-facts)
-    (define-key map (kbd "C-c s") 'midje-show-all-facts)
+     Outside the (unfinished) list, this adds the identifier near the cursor to that list. The identifier is also declared to the REPL.
 
-    (define-key map (kbd "C-c n") 'midje-next-fact)
-    (define-key map (kbd "C-c p") 'midje-previous-fact)
+     Within the (unfinished) list, this removes the identifier near the cursor and creates a defn and fact for it. The skeletal defn is sent to the repl, so that you can immediately check the fact to see it fail.
 
-    (define-key map (kbd "C-c u") 'midje-unfinished)
+*    C-c k
 
+     Checking a fact inserts comments into the current buffer. This deletes all such comments.
 
+*    C-c h, C-c s
+ 
+     The first form "hides" all facts by condensing them down to a single line. The second expands them all.
 
+*    C-c f
+
+      This "focuses" your attention on a single fact by hiding all other facts.
