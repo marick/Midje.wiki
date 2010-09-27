@@ -4,7 +4,7 @@ It tries to conserve your attention by putting facts, code, and output of the in
 
 [A video](http://github.com/marick/Midje/raw/master/videos/midje-mode.mov) 
 
-To use midje-mode, put the contents of the emacs directory somewhere where your emacs can find it, then add this to .emacs:
+To use midje-mode, put the contents of the [emacs directory](http://github.com/marick/Midje/tree/master/emacs/) somewhere where your emacs can find it, then add this to .emacs:
 
     (require 'clojure-mode)
     (add-to-list 'auto-mode-alist '("\\.clj$" . clojure-mode))
