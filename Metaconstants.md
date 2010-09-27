@@ -1,4 +1,4 @@
-Were Midje a theorem prover, it could operate with statements like "for all integers *i*, *(f i) < 3*". Since it is but a humble testing framework, it can only work with constants. However, you can make those constants look like variables with *metaconstants*, constant values that are about---or stand in for---a range of constant values. They have a particular notation in Midje:
+Were Midje a theorem prover, it could operate with statements like `for all integers i, (f i) < 3`. Since it is but a humble testing framework, it can only work with constants. However, you can make those constants look like variables with *metaconstants*, constant values that are about--or stand in for--a range of constant values. They have a particular notation in Midje:
 
     (fact (f ...integer...) => #(< % 3))
 
