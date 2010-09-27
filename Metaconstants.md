@@ -13,6 +13,6 @@ Metaconstants play an important role in deferring decisions. Here, for example, 
            (print-name ...bleeding...) => "bleeding"
            (print-name ...cupping...) => "cupping"))
 
-I've put off saying anything about the argument to `key-dates` except that it's a list of *somethings* that can usefully have `print-name` applied to them. I'll be able to code for a long time without committing to any particular data structure for procedures.
+I've put off saying anything about the argument to `key-dates` except that it's a sequence of *somethings* that can usefully have `print-name` applied to them. I'll be able to code for a long time without committing to any particular data structure for procedures.
 
 It's common for metaconstants to be, essentially, the name of a type (`...procedure...`) and have the prerequisites of facts that mention it be... constraints on?... requirements for?... hints about?... an API for?... that type.
