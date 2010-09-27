@@ -11,26 +11,38 @@ The function is called with the result of the left-hand side. Checkers can also 
 
 Here are some predefined functions:
 
-* `(fact (f) =>` **truthy?** 
+* **truthy?** 
   
-   Use `truthy` when you don't care what particular truth value `f` has, just that it's neither `nil` nor `false`. 
+  `(fact (f) => truthy?` or  `(provided (f truthy?) => 3)`
 
-* `(fact (f) =>` **falsey?**
+  Use `truthy?` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
-   Use `falsey` when you care that the result is either `nil` or `false`, but don't are which.
+* **falsey?**
 
-* `(fact (f) =>` **(in-any-order [1 2 3])**
+   `(fact (f) => falsey?` or  `(provided (f falsey?) => 3)`
+
+   Use `falsey?` when you care that the value is either `nil` or `false`, but don't are which.
+
+* **(in-any-order** *seq***)**
+
+   `(fact (f) => (in-any-order [1 2 3])` or    `(provided (f (in-any-order 1 2 3]) => 3)`
 
    Use `in-any-order` when a `seq` result is to contain a particular set of values, but you don't  care about their order.
 
-* `(provided (f 3`  **anything**) => 3)
+* **anything**
+
+   `(fact (f) => anything` or `(provided (f anything) => 3`
 
    `anything` is usually used for "don't care" arguments in prerequisites but you could also use it to say that you make no assertions about the result of a function.
 
-* `(fact (function-generator 3) =>` **(exactly odd?)**
+* **(exactly** *fn***)**
 
-  Use `exactly` when you want to talk about a particular function and *don't* want that function to act as a checker.
+  `(fact (function-generator 3) => (exactly odd?)` or `(provided (f (exactly odd?)) => 3)`
 
-* `fact (explosion) =>` **(throws Exception "boom!")**
+  Use `exactly` when you want to talk about a particular function as a value, rather than applying it as a checker.
 
-  Use `throws` when you expect the function to raise an exception. The `message` argument is optional.
+* **(throws** *class* *message* **)**
+
+   `fact (explosion) => (throws Exception "boom!")`
+
+  Use `throws` when you expect the function to raise an exception. The *message* argument is optional.
