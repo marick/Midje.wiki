@@ -11,15 +11,15 @@ The function is called with the result of the left-hand side. Checkers can also 
 
 Here are some predefined functions:
 
-* **truthy?** 
+* **truthy** 
   
-  `(fact (f) => truthy?` or  `(provided (f truthy?) => 3)`
+  `(fact (f) => truthy` or  `(provided (f truthy) => 3)`
 
   Use `truthy?` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
-* **falsey?**
+* **falsey**
 
-   `(fact (f) => falsey?` or  `(provided (f falsey?) => 3)`
+   `(fact (f) => falsey` or  `(provided (f falsey) => 3)`
 
    Use `falsey?` when you care that the value is either `nil` or `false`, but don't care which.
 
