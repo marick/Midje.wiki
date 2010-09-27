@@ -27,7 +27,7 @@ Here are some predefined functions:
 
    `(fact (f) => (in-any-order [1 2 3])` or    `(provided (f (in-any-order 1 2 3]) => 3)`
 
-   Use `in-any-order` when a `seq` result is to contain a particular set of values, but you don't  care about their order.
+   Use `in-any-order` when a *seq* result is to contain a particular set of values, but you don't  care about their order.
 
 * **anything**
 
