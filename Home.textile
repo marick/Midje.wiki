@@ -4,5 +4,6 @@ Emacs support
 
 The "Sweet" Interface
 * [[Facts]]
+* [[Checkers]]
 * [[Metaconstants]]
 * [[Folded prerequisites]]
