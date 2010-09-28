@@ -29,7 +29,7 @@ Some checkers, like `exactly` and `in-any-order`, are actually functions that ge
     (fact
       (f 1) => (exactly odd?)
       (provided
-         (g (in-any-order [1 2 3]) => odd?))
+         (g (in-any-order [1 2 3])) => odd?))
 
 How does Midje know that `in-any-order` is a checker and not part of a folded prerequisite? Checkers are defined with metadata:
 
