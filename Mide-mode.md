@@ -2,6 +2,8 @@ Midje-mode is a minor mode that adds onto SLIME. It aims to provide a tight
 feedback loop between writing tests ("facts") and the code that passes them. 
 It tries to conserve your attention by putting facts, code, and output of the interpreter all in the same buffer.
 
+*Note: at the moment (0.6.0), loading both clojure-test-mode and midje-mode breaks midje-mode.*
+
 [A video](http://github.com/marick/Midje/raw/master/videos/midje-mode.mov) 
 
 To use midje-mode, put the contents of the [emacs directory](http://github.com/marick/Midje/tree/master/emacs/) somewhere where your emacs can find it, then add this to .emacs:
