@@ -17,10 +17,6 @@ This won't work because both the factorial inside `provided` and the one outside
 
 *Proposed rule: if a call matches no prerequisite, but the prerequisite name is the same as the name of the function-under-test (as determined by looking at the first element of the call-form), let the call go through.* ("Let the call go through" means the results should be the same as if there were no prerequisites for the function of that name.) 
 
-Notes:
-* if the call that's allowed to go through blows up, should a better error message than the default be given?
-* it's sort of appealing to describe recursive functions this way, but how needed is it really?
-
 **Multimethods**
 
 I was building up code vaguely like this:
@@ -53,9 +49,10 @@ Suppose that `under-test` calls `prerequisite` with argument `1`. As of now (0.6
     
 The call could work perfectly well, were it allowed to go through.
 
- **Possible Rule: If the nothing in the list of prerequisites matches *and* the function has more than one arglist, let the call go through. **
+ *Proposed Rule: If the nothing in the list of prerequisites matches *and* the function has more than one arglist, let the call go through. *
 
 **Implementation**
 
 At the point the prerequisites are checked, we have a map with all kinds of data. If, at the point we bound names to the faked values of the function, we also stored away the function-about-to-be-overriden, we could call that in the conditions described above (which would be checked at the moment of prerequisite-checking, not at compile time).
 
+If the call that's allowed to go through blows up, should a better error message than the default be given? What information is available?
