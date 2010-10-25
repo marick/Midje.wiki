@@ -1,5 +1,5 @@
 Emacs support
-* [[Mide-mode]]
+* [[Midje-mode]]
 * [[clojure-jump-to-file]]
 
 The "Sweet" Interface
