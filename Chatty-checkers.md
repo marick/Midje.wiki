@@ -11,7 +11,7 @@ By default, they produce these sorts of failure messages:
 
 I've found, though, that custom checker methods often have two steps. First, they transform the actual output, then they check it against an expected value. In such cases, the actual result is often not what you want to see. You want to see the intermediate value.
 
-Here's an example. Suppose I'm writing a Clojure version of the Ruby (Sequel)[http://sequel.rubyforge.org/rdoc/] library. I might have a test that checks how a clojure-sequel function turns into SQL:
+Here's an example. Suppose I'm writing a Clojure version of the Ruby [Sequel](http://sequel.rubyforge.org/rdoc/) library. I might have a test that checks how a clojure-sequel function turns into SQL:
 
     (fact
       (with-connection db
