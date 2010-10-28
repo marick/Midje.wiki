@@ -35,7 +35,7 @@ This isn't wildly informative about what went wrong. This would be better:
     FAIL at (core.clj:38)
     Actual result did not agree with the checking function.
             Actual result: {:table :countries}
-    Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
+            Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
     During checking, the function applied #'all to the result.
     It was surprised to see [{:region "North America", :name "USA"}].
 
