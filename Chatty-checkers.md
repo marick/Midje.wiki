@@ -30,8 +30,17 @@ The test results look like this:
         Actual result: {:table :countries}
         Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
 
-This isn't wildly informative about what went wrong. 
+This isn't wildly informative about what went wrong. This would be better:
 
+    FAIL at (core.clj:38)
+    Actual result did not agree with the checking function.
+            Actual result: {:table :countries}
+    Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
+    During checking, the function applied #'all to the result.
+    It was surprised to see [{:region "North America", :name "USA"}].
 
-*To be continued*
+In 0.7, this can be accomplished by creating a "chatty checker", like this:
 
+    (def contains (chatty-checker (= (all actual) expected)))
+
+If this turns out to be useful and used, I'd like to expand on the idea somehow.
