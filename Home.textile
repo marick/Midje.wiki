@@ -11,6 +11,8 @@ The "Sweet" Interface
 Reporting
 * [[Chatty checkers]]
 
+[[Production mode]]
+
 Future features
 
 * [[Recursive functions, multiple arglists, and multimethods]]
