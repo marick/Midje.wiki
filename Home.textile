@@ -16,5 +16,5 @@ Reporting
 [[Production mode]]
 
 Future features
-*[[Setting State]]
+* [[Setting State]]
 * [[Recursive functions, multiple arglists, and multimethods]]
