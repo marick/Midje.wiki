@@ -45,7 +45,7 @@ Now we get this kind of error message:
 
 
 ## Details
-* Chatty checkers only print the results of top-level functions. That is, in the following, you'll get two lines of output. The first will show the result of `(f 1)` and the second will show `(f (g 1))`. `*my-special-value*` and `(g 1)` won't be shown. I'm hoping that strikes a decent balance between the annoyance of noisy output and the annoyance of not seeing a value you need. *Let me know.*
+* Chatty checkers only print the results of top-level functions. That is, you'll get two lines of output from the following. The first will show the result of `(f 1)` and the second will show `(f (g 1))`. `*my-special-value*` and `(g 23)` won't be shown. I'm hoping that strikes a decent balance between the annoyance of noisy output and the annoyance of not seeing a value you need. (And the implementation's easier this way.) *Let me know.*
 
      (chatty-checker [actual]
-         (truth-valued-function *my-special-value* (f 1) (f (g 1))))
+         (truth-valued-function *my-special-value* (f 1) (f (g 23))))
