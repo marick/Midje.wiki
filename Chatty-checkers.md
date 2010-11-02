@@ -1,46 +1,51 @@
-In both sweet and semi-sweet styles, Midje allows you to put checker functions on the right-hand side of arrows:
+Suppose I'm writing a Clojure version of Ruby's [[Sequel|http://sequel.rubyforge.org/]] RDBMS facade, and it's time to make INSERT work. Here's a first test:
 
-    (fact (+ 1 1) => odd?)
+      (fact
+        (-> (datastate :countries) (insert {:region "North America" :name "USA"})) => anything
+        (datastate :countries) => (SOME-CHECKER {:region "North America", :name "USA"}))
 
-By default, they produce these sorts of failure messages:
+I want the as-yet unwritten [[checker|Checkers]] to check the entire `:countries` "datastate" (table) against its argument, except that it should ignore unmentioned columns. (For this test, I don't care about the `:id` column.) 
 
-    FAIL at (t_sweet_test.clj:71)
-    Actual result did not agree with the checking function.
-        Actual result: 2
-        Checking function: odd?
+Astoundingly enough, there's a built-in checker that's almost what I want. It's called `only-maps-containing`. *The name is not great. Suggestions for a better one? There's also a `maps-containing` which allows both extra keys and extra maps. This one insists that there be no maps not mentioned in the expected result.* There's a problem using it, though. A datastate isn't the contents of the table. Think of it as an as-yet-unexecuted query. To execute the query, I can call `all` on the datastate. Like this:
 
-I've found, though, that custom checker methods often have two steps. First, they transform the actual output, then they check it against an expected value. In such cases, the actual result is often not what you want to see. You want to see the intermediate value.
+        (all (datastate :countries)) => (only-maps-containing {:region "North America", :name "USA"}))
 
-Here's an example. Suppose I'm writing a Clojure version of the Ruby [Sequel](http://sequel.rubyforge.org/rdoc/) library. I might have a test that checks something about a "dataset":
+That works, but I'm going to have a zillion tests that use `all`, and I'd rather bury that away in a helper function. That is, in this:
 
-    (fact
-      (with-connection db
-        (dataset :countries) => (contains [{:id 1, :region "North America", :name "USA"}])))
+      (datastate :countries) => (rows-matching {:region "North America", :name "USA"}))
 
-At the moment, `contains` uses the code-under-test's `all` function, which executes a query that returns all the results:
+... where `rows-matching` looks like this:
 
-    (defn contains [expected]
-      (fn [actual]
-        (= (all actual) expected)))
+    (defn rows-matching [& expected-rows]
+       (fn [actual-datastate]
+          ( (only-maps-containing expected-rows) (all actual-datastate))))
 
-The test results look like this:
+That works fine when the test passes. But here's what gets printed when it fails:
 
-    FAIL at (core.clj:40)
+    FAIL at (write.clj:41)
     Actual result did not agree with the checking function.
         Actual result: {:table :countries}
-        Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
+    Checking function: (rows-matching {:region "North America", :name "USA"})
+    FAILURE: 1 fact was not confirmed. (But 1 was.)
 
-This isn't wildly informative about what went wrong. This would be better:
+This isn't such a helpful message. We don't want to see dataset, we want to see `(all dataset)`. Chatty checkers make this possible. Just change the `fn` in the `rows-matching` definition to `chatty-checker`, like this:
 
-    FAIL at (core.clj:38)
+    (defn rows-matching [& expected-rows]
+       (chatty-checker [actual-datastate]
+          ( (only-maps-containing expected-rows) (all actual-datastate))))
+
+Now we get this kind of error message:
+
+    FAIL at (write.clj:41)
     Actual result did not agree with the checking function.
-            Actual result: {:table :countries}
-            Checking function: (contains [{:id 1, :region "North America", :name "USA"}])
-    During checking, the function applied #'all to the result.
-    It was surprised to see [{:region "North America", :name "USA"}].
+        Actual result: {:table :countries}
+    Checking function: (rows-matching {:region "North America", :name "USA"})
+    During checking, these intermediate values were seen:
+       (all actual-datastate) => []
 
-In 0.7, this can be accomplished by creating a "chatty checker", like this:
 
-    (def contains (chatty-checker (= (all actual) expected)))
+## Details
+* Chatty checkers only print the results of top-level functions. That is, in the following, you'll get two lines of output. The first will show the result of `(f 1)` and the second will show `(f (g 1))`. `*my-special-value*` and `(g 1)` won't be shown. I'm hoping that strikes a decent balance between the annoyance of noisy output and the annoyance of not seeing a value you need. *Let me know.*
 
-If this turns out to be useful and used, I'd like to expand on the idea somehow.
+     (chatty-checker [actual]
+         (truth-valued-function *my-special-value* (f 1) (f (g 1))))
