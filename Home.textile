@@ -1,7 +1,3 @@
-Emacs support
-* [[Midje-mode]]
-* [[clojure-jump-to-file]]
-
 The "Sweet" Interface
 * [[Facts]]
 * [[Checkers]]
@@ -13,8 +9,15 @@ Reporting
 * [[lein midje]]
 * [[Chatty checkers]]
 
+Tips
 [[Production mode]]
+[[Line numbers in helper functions]]
+
+Emacs support
+* [[Midje-mode]]
+* [[clojure-jump-to-file]]
 
 Future features
 * [[Setting State]]
 * [[Recursive functions, multiple arglists, and multimethods]]
+* [[Testing inner functions]]
