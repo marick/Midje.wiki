@@ -10,8 +10,8 @@ Reporting
 * [[Chatty checkers]]
 
 Tips
-[[Production mode]]
-[[Line numbers in helper functions]]
+* [[Production mode]]
+* [[Line numbers in helper functions]]
 
 Emacs support
 * [[Midje-mode]]
