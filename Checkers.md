@@ -33,7 +33,7 @@ Here are some predefined functions:
 
    `(fact (f) => anything` or `(provided (f anything) => 3`
 
-   `anything` is usually used for "don't care" arguments in prerequisites but you could also use it to say that you make no assertions about the result of a function.
+   `anything` is usually used for "don't care" arguments in prerequisites but you could also use it to say that you make no assertions about the result of a function. `irrelevant` is a synonym.
 
 * **(exactly** *fn***)**
 
@@ -46,3 +46,32 @@ Here are some predefined functions:
    `fact (explosion) => (throws Exception "boom!")`
 
   Use `throws` when you expect the function to raise an exception. The *message* argument is optional.
+
+* **(map-containing** *expected-hashmap* **)**
+
+  Accepts a map that contains all the keys and values in `expected-hashmap`. Other keys and values are allowed.
+  `(map-containing {:a 1 :b 2})` would accept `{:a 1 :b 2}` and also `{:a 1 :b 2 :c 3}`.
+
+* **(maps-containing** *map-or-maplist* **)**
+
+  Each map in the argument(s) contains contains some map in the actual result. There may be extra maps in the actual result. 
+  `(maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
+  It would also accept `[ {:a 1 :b 2} {:something :else}]`
+
+  `maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
+
+    (maps-containing {:a 1 :b 2} {:a 3 :b 4})
+    
+    (maps-containing [ {:a 1 :b 2} {:a 3 :b 4}) ]
+
+* **(only-maps-containing** *map-or-maplist* **)**
+
+  Each map in the argument(s) contains contains some map in the actual result. There may be no extra maps in the actual or expected result.
+  `(only-maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
+  It would not accept `[ {:a 1 :b 2} {:something :else}]`
+
+  `only-maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
+
+    (only-maps-containing {:a 1 :b 2} {:a 3 :b 4})
+    
+    (only-maps-containing [ {:a 1 :b 2} {:a 3 :b 4}) ]
