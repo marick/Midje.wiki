@@ -67,7 +67,7 @@ Of course, most of the time you *wouldn't* want to set up the connection multipl
 
 * I believe all the work can be done at compile / macroexpansion time, so this will also work for people who use `deftest` or equivalent functions.
 
-* `against-background` does no setup or teardown when the file is in production. *Put link to right page*
+* `against-background` does no setup or teardown when the file is in [[production mode]].
 
 * `against-background` can be nested.
 
