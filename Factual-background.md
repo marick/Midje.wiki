@@ -10,7 +10,7 @@ Consider this set of facts:
         (f 1) => truthy
         (provided (g 1) => true, (h 1) => true, (j 1) => false))
 
-This is annoying to type, and it makes it hard to tell what's special about each case. I propose using a metaphor I saw in an old automated reasoning system: old-fashioned cartoons where the background stays fixed while the interesting things change in front of it. Like this:
+This is annoying to type, and it makes it hard to tell what's special about each case. I propose using a metaphor I saw in an old automated reasoning system: old-fashioned cartoons where the background stays fixed while the interesting things change in front of it (and, by doing so, "invalidate" part of the background). Like this:
 
     (against-background
         (g 1) => true, (h 1) => true, (j 1) => true
@@ -62,6 +62,8 @@ Of course, most of the time you *wouldn't* want to set up the connection multipl
         (facts...))
 
 ##Details##
+
+* If the function under test doesn't use one of the background prerequisites, that's OK. There'll be no "you said you depended on this but you don't actually" failure. *Not sure if this is a good idea, but doing otherwise would probably require a lot of different nestings, which would be annoying.* 
 
 * I believe all the work can be done at compile / macroexpansion time, so this will also work for people who use `deftest` or equivalent functions.
 
