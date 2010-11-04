@@ -30,7 +30,7 @@ If we wanted to pretend we didn't know the order of the tests, [[standard testin
        (ready) => falsey
          (provided (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => false)))
 
-That's pretty ugly, and all the detail obscures what's special about each fact. Even worse, the facts would fail:
+That's pretty ugly, and all the detail obscures what's special about each fact. Even worse, the `facts` don't check out:
 
      FAIL for (t_sweet_test.clj:169)
      You claimed the following was needed, but it was never used:
@@ -42,7 +42,7 @@ That's pretty ugly, and all the detail obscures what's special about each fact. 
      You claimed the following was needed, but it was never used:
      (flight-engineer-ready)
 
-Clojure's `and` is short-circuiting, so it stops evaluating once it sees the first false value. That means the tests really have to be written like this:
+Clojure's `and` is short-circuiting, so it stops evaluating once it sees the first false value. That means the facts really have to be written like this:
 
      (facts
       (ready) => truthy
@@ -59,7 +59,7 @@ Clojure's `and` is short-circuiting, so it stops evaluating once it sees the fir
 
 Having tests know detail like the order of checks is The Wrong Thing in a large number of cases. Let's rethink.
 
-For any given situation, there's a sort of background of facts that we assume are true unless told otherwise. Because it's a pool of facts that apply in many situations, we're not alarmed if a particular one isn't used in some particular situation: assuming a bunch of background facts is different than describing what a particular use of a function needs to make it work.
+For any given situation in real life, there's a sort of background of facts that we assume are true unless told otherwise. Because it's a pool of facts that apply in many situations, we're not alarmed if a particular one doesn't apply in some particular situation: assuming a bunch of background facts is different than describing what a particular use of a function needs to make it work.
 
 So in this example, we want to say three kinds of things: what the background assumptions are, what it means when they're true, and what it means if particular ones are violated. In Midje, that's written like this:
 
