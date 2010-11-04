@@ -3,7 +3,7 @@ The "Sweet" Interface
 * [[Checkers]]
 * [[Metaconstants]]
 * [[Folded prerequisites]]
-* [[Prerequisites that apply to more than one fact||Default prerequisites]]
+* [[Prerequisites that apply to more than one fact|Default prerequisites]]
 
 Reporting
 * [[lein test]]
