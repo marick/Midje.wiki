@@ -76,9 +76,9 @@ So in this example, we want to say three kinds of things: what the background as
      
          (ready) => falsey (provided (pilot-ready) => false)
          (ready) => falsey (provided (copilot-ready) => false)
-         (ready) => falsey (provided (flight-engineer-ready) => false))
+         (ready) => falsey (provided (flight-engineer-ready) => false)
 
-        (against-background
+         (against-background
           (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true))
 
 You can place `against-background` statement anywhere you think is clearest. I tend to put it last. The above says "We're normally ready. Here are exceptions that make us unready. Here, by the way, is the background against which exceptions operate."
