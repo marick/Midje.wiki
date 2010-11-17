@@ -1,4 +1,4 @@
-Background prerequisites are a way of describing default prerequisites so that you don't have to repeat them. The following description applies to Midje 0.8 and following.
+Background prerequisites are a way of describing default prerequisites so that you don't have to repeat them. The following description applies to Midje 0.7.3 and following.
 
 ##The short version##
 
