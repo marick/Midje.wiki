@@ -3,7 +3,7 @@ Background prerequisites are a way of describing default prerequisites so that y
 ##The short version##
 
       (fact
-         (against-background (f 1) => 2)     ;; as in a #'provided clause
+         (against-background (f 1) => 2 ...)     ;; as in a #'provided clause
          (function-that-calls-f 2) => 33
          ....)
 
