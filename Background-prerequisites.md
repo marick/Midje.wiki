@@ -7,8 +7,7 @@ Background prerequisites are a way of describing default prerequisites so that y
          (function-that-calls-f 2) => 33
          ....)
 
-     (against-background
-         (f 1) => 2 ...   
+     (against-background [(f 1) => 2 ...]
          (fact ...)         ;; the background prerequisites optionally apply to each fact.
          (fact ...)
          ....
@@ -84,10 +83,10 @@ So in this example, we want to say three kinds of things: what the background as
 
 You can place `against-background` statement anywhere you think is clearest. I tend to put it last. The above says "We're normally ready. Here are exceptions that make us unready. Here, by the way, is the background against which exceptions operate."
 
-If you have backgrounds that apply to many `facts`, you can use a wrapper macro:
+If you have backgrounds that apply to many `facts`, you can use a wrapper macro. (Note the square brackets.)
 
-      (against-background
-        (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true
+      (against-background [(pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true]
+       
         (fact (ready) => truthy
      
         (fact "exceptions"
