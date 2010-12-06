@@ -29,4 +29,4 @@ There are times when the line number of a future-fact can't be found even though
 
       WORK TO DO: (t_setup_teardown.clj:0 (no line info))
 
-The 0 allows [[clojure-jump-to-file|Clojure jump to file] to get you to the file, if not the correct line.
+The 0 allows [[clojure-jump-to-file|Clojure jump to file]] to get you to the file, if not the correct line.
