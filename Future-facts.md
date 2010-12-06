@@ -23,7 +23,7 @@ The string description after `future-fact` is not required. If it's not present,
 ## Trivia
 
 You can use these synonyms for `future-fact`: `pending-fact`, `[[incipient-fact|http://amzn.to/2yOqqx]]`, and (at the insistence of 
-[[Wilkes Joiner||http://twitter.com/wilkesj]]), `antiterminologicaldisintactitudinarian-fact`. You can also use the plural form of any of these.
+[[Wilkes Joiner|http://twitter.com/wilkesj]]), `antiterminologicaldisintactitudinarian-fact`. You can also use the plural form of any of these.
 
 There are times when the line number of a future-fact can't be found even though that of a plain fact could be. In those cases, the line number will be printed like this:
 
