@@ -4,6 +4,7 @@ The "Sweet" Interface
 * [[Metaconstants]]
 * [[Folded prerequisites]]
 * [[Prerequisites that apply to more than one fact|Background prerequisites]]
+* [[Pending work (future facts)|Future facts]]
 
 Reporting
 * [[lein test]]
