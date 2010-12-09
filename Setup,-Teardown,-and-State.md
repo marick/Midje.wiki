@@ -104,6 +104,56 @@ You can also use `:contents` in a `background` that applies to the whole file, l
 
 This is exactly the same thing as executing the code directly, except that the execution doesn't happen if you're in [[production mode]]. 
 
+### Access to lexical scope
 
+You can think of all of this as doing a kind of macroexpansion. Consider this setup:
 
+      (background (around :facts (let [x 1] ?form))
+                         (around :checks (let [y (+ x 2)] ?form)))
+      (fact (+ x y) => 3))
 
+This means the same thing as the following:
+
+      (let [x 1]
+         (fact
+            (let [y (+ x 2)] 
+               (+ x y) => 3))
+
+Variables visible *at the point the background is defined* are not visible when it's used to expand a fact. The following will _not_ work:
+
+     (let [x 1]
+        (background (around :fact (swap! my-atom (constantly x))))
+     ...
+     (fact @my-atom => 1)
+
+### Limited expansion
+
+I said above that background expansion is *like* macroexpansion. Only Midje-related macros are expanded (most notably, `fact`). Other macros are left alone. That's so that any side-effects of their expansion don't happen until the whole body of code is executed. That's because of...
+
+### deftest
+
+The following works:
+
+      (background (around :facts (sql/with-connection db ?form))
+                         (before :facts (create-country-table) :after (sql/drop-table :countries)))
+
+      (deftest different-types-of-insertion
+         (fact "easiest for typing"
+            (-> (datastate :countries) (insert :region "North America" :name "USA"))
+            (datastate :countries) => (rows-matching {:region "North America", :name "USA"})))
+            
+         (fact "maps are easier for programs"
+            (-> (datastate :countries) (insert { :region "North America", :name "USA"}))
+            (datastate :countries) => (rows-matching {:region "North America", :name "USA"})))
+
+It works even though `deftest's` macroexpansion actually just shoves its body - unexpanded - into metadata, to be expanded later. 
+
+### Default prerequisite facts
+
+Since both [[default prerequisite facts|Background-prerequisites] and state wrappers use `background` and `against-background`, they can be mixed:
+
+      (background (around :facts (sql/with-connection db ?form))
+                         (gerund ...verb...) => 33)
+
+ 
+If you want to play games with background prerequisites referring to variables set up by wrappers, consider the background prerequisites to be scoped with `:checks`
