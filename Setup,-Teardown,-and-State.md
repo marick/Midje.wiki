@@ -10,46 +10,46 @@ A *wrapper* is one of the following:
 
    Whenever the *thing-wrapped* is seen, it is substituted for the `?form`. Note the leading ? --- it's required.
 
-* `(before` *thing-wrapped* `(...` *code* `...) :after (...` *code* `...))`
+* `(before` *thing-wrapped* `(` *code* `) :after (` *code* `))`
    
    The two code blocks are executed before and after the *thing-wrapped*.  The `:after` and what follows can be omitted.
     The `:after` code is executed even if the *thing-wrapped* throws an exception.
 
-* `(after` *thing-wrapped* `(...` *code* `...))`
+* `(after` *thing-wrapped* `(` *code* `))`
   
-  The code block is executed after the *thing-wrapped*. Nothing's done before it. 
+  The code block is executed after the *thing-wrapped*, even if an exception was thrown. Nothing's done before it. 
 
 Zero or more wrappers can be found in three different forms:
 
 * `(against-background [` *wrappers* `] ...)`
+
   The wrappers apply to all the forms within the `against-background`.
 
 * `(fact ... (against-background ` *wrappers* `) ...)`
+
   Semantically, this is the same as an `against-background` that wraps this single fact. 
   It's convenient if you use magical keypresses to send a whole fact to a REPL to be evaluated.
-  (But see also `background` below.) The `against-background` form can appear anywhere in a
-  `facts` top-level forms, and there can be more than one. Note that it's not surrounded by `[]`.
+  The `against-background` form can appear anywhere in a
+  `fact's` top-level forms, and there can be more than one. Note that it's not surrounded by `[]`.
 
 * `(background` *wrappers* ` ...)`
+
   The wrappers take effect immediately and apply until they're erased by another `background`.
 
-The following shows what different *things-wrapped* means:
+The following shows what different *things-wrapped* mean:
 
-     (against-background (before :contents (A))
-                                   (before :facts (B))
-                                   (before :checks (C))
+     (against-background [ (before :contents (A)) (before :facts (B)) (before :checks (C)) ]
         ; A is evaluated here.
-        
         ; B is evaluated here
         (fact 
-            ; C
+            ; C is evaluated here
             (f) => 1
-            ; C
+            ; C is evaluated here
             (g) => 2)
        
         ; B is evaluated here
-       (fact 
-           ; C
+        (fact 
+           ; C is evaluated here
            (f) => 1))
         
 ## The longer version
