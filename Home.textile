@@ -5,6 +5,7 @@ The "Sweet" Interface
 * [[Folded prerequisites]]
 * [[Prerequisites that apply to more than one fact|Background prerequisites]]
 * [[Pending work (future facts)|Future facts]]
+* [[Setup, Teardown, and State]]
 
 Reporting
 * [[lein test]]
