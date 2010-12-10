@@ -21,6 +21,6 @@ Emacs support
 * [[clojure-jump-to-file]]
 
 Future features
-* [[The Factual Background: default prerequisites, before/after/around state-setting|Factual Background]]
+* [[Roadmap]]
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
