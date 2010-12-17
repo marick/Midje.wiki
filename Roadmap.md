@@ -13,3 +13,12 @@
 
 # 1.0
 
+* Some notation that eliminates this:
+
+     ( (checker arg) (value-generator)) => falsey
+
+  I'm leaning toward 
+
+    (value-generator) =deny=> (checker arg)
+
+
