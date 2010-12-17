@@ -1,5 +1,9 @@
 # 0.9
 
+* Regexps can be usefully placed on the right-hand-side of an expectation:
+
+        (f) => #"a+"
+
 * Checkers for collection-like structures, as in:
         [3 2 1] => (contains [1])
         #{1 2 3} => (contains 1)
@@ -15,10 +19,10 @@
 
 * Some notation that eliminates this:
 
-     ( (checker arg) (value-generator)) => falsey
+         ( (checker arg) (value-generator)) => falsey
 
   I'm leaning toward 
 
-    (value-generator) =deny=> (checker arg)
+        (value-generator) =deny=> (checker arg)
 
 
