@@ -1,3 +1,5 @@
+*This section is useful only if the material in [[compound checkers]] is insufficient.*
+
 Suppose I'm working on a Clojure version of Ruby's [[Sequel|http://sequel.rubyforge.org/]] RDBMS facade. Sequel's `insert` function accepts seven different argument formats, and it'll be fun to replicate them in Clojure. Here's the first:
 
      (demo-insertion-style "Most convenient for typing"
