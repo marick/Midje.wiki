@@ -1,4 +1,4 @@
-Suppose you're writing a function, `two-hops`, that describes where you'd end up if you moved to one random location and then another. It gets the location by calling `random-location`. Problem: how do you say "if `random-location` returns [1 2] and then [5 10], `two-hops` should return [6 12]?
+Suppose you're writing a function, `two-hops`, that describes where you'd end up if you moved to one random location and then another. It gets the location by calling `random-location`. Problem: how do you say "if `random-location` returns [1 2] and then [5 10], `two-hops` should return [6 12]"?
 
 Like this:
 
