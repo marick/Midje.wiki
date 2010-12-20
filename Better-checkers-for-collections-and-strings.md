@@ -1,6 +1,6 @@
 *Scheduled for 0.9*
 
-Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, `quantify`, and `n-of` (and friends). They are most clearly described in the section on `sequential?` collections.
+Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, `quantifies`, and `n-of` (and friends). They are most clearly described in the section on `sequential?` collections.
 
 These checkers can be nested to form checks of tree-like structures.
 
@@ -86,3 +86,9 @@ Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any 
 As with `just`, `gaps-ok` doesn't mean anything.
 
 `has-suffix` is like `has-prefix`, except the match has to be at the very end of the actual results.
+
+### quantifies
+
+You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of sequence:
+
+     (f) => (quantifies every? odd?)
