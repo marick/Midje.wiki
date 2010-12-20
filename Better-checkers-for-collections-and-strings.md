@@ -1,0 +1,73 @@
+*Scheduled for 0.9*
+
+Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, `quantify`, and `n-of` (and friends). They are most clearly described in the section on `sequential?` collections.
+
+These checkers can be nested to form checks of tree-like structures.
+
+## "My function returns a map. What can I check?" 
+
+     (f) => (contains {:a 1, :b 2})  ;; Other key value pairs are allowed.
+     (f) => (contains {:a even?})  ;; :a must be present and have an even value.
+     (f) => (just {:a even? :b odd?})   ;; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
+
+Maps may also be represented with pairs or MapEntries:
+
+     (f) => (contains [ [:a 1] [:b 2] ])
+
+If there's only one pair, it needn't be contained in a list. That is, the following three all mean the same thing:
+
+     (f) => (contains {:a 1})
+     (f) => (contains [ [:a 1] ])
+     (f) => (contains [:a 1])
+
+You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
+
+     (f) => (quantifies every? odd?)
+
+## 'My function returns a `sequential?`. What can I check?
+
+The following searches for a subsequence:
+
+     (f) => (contains [4 5 6])
+
+A subsequence must be (1) contiguous and (2) in the same order as in the contains clause. Here are truth values that illustrate that:
+
+     [3 4 5 700] => (contains [4 5 700]) ; true
+     [4 700 5] => (contains [4 5 700]) ; false
+     [4 5 'hi 700] => (contains [4 5 700]) ; false
+
+The `:in-any-order` and `:gaps-ok` modifiers change that behavior:
+
+     ['hi 700 5 4] => (contains [4 5 700] :in-any-order) ; true
+     [4 5 'hi 700] => (contains [4 5 700] :in-any-order) ; still false because 'hi is in the middle
+
+     [4 700 5] => (contains [4 5 700] :gaps-ok) ; still false
+     [4 5 'hi 6] => (contains [4 5 6] :gaps-ok) ; true
+
+     [4 700 5] => (contains [4 5 700] :gaps-ok :in-any-order) ; true
+     [4 5 'hi 6] => (contains [4 5 6] :in-any-order gaps-ok) ; true
+
+Another way to indicate `:in-any-order` is to describe what's contained by a set. The following two are equivalent:
+
+     [700 4 5] => (contains [4 5 700] :in-any-order)
+     [700 4 5] => (contains #{4 5 700})
+
+A variant of `contains`, `just`, will fail if the left-hand-side contains any extra values:
+
+     [1 2 3]  => (just [1 2 3])
+
+The previous example seems senseless, since you could just use this:
+
+     [1 2 3] => [1 2 3]
+
+However, it's required if you want to use checkers in the expected result:
+
+     [1 2 3] => [odd? even? odd?]  ; false because second-level functions aren't normally treated as checkers.
+     [1 2 3] => (just [odd? even? odd?]) ; true
+
+`just` is also useful if you don't care about order:
+
+    [1 2 3] => (just [1 2 3] :in-any-order)
+    [1 2 3] => (just #{1 2 3})
+
+Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any effect on result.
