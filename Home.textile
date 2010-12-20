@@ -24,5 +24,6 @@ Emacs support
 
 Future features
 * [[Roadmap]]
+* [[Better checkers for collections and strings]]
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
