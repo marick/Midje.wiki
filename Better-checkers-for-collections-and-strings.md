@@ -1,28 +1,8 @@
 *Scheduled for 0.9*
 
-Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, `quantifies`, and `n-of` (and friends). They are most clearly described in the section on `sequential?` collections.
+Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `quantifies`. They are most clearly described in the section on `sequential?` collections.
 
 These checkers can be nested to form checks of tree-like structures.
-
-## "My function returns a map. What can I check?" 
-
-     (f) => (contains {:a 1, :b 2})  ;; Other key value pairs are allowed.
-     (f) => (contains {:a even?})  ;; :a must be present and have an even value.
-     (f) => (just {:a even? :b odd?})   ;; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
-
-Maps may also be represented with pairs or MapEntries:
-
-     (f) => (contains [ [:a 1] [:b 2] ])
-
-If there's only one pair, it needn't be contained in a list. That is, the following three all mean the same thing:
-
-     (f) => (contains {:a 1})
-     (f) => (contains [ [:a 1] ])
-     (f) => (contains [:a 1])
-
-You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
-
-     (f) => (quantifies every? odd?)
 
 ## 'My function returns a `sequential?`. What can I check?
 
@@ -90,5 +70,58 @@ As with `just`, `gaps-ok` doesn't mean anything.
 ### quantifies
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of sequence:
+
+     (f) => (quantifies every? odd?)
+
+### singletons
+
+If your expected result is only a single element, you don't have to enclose it in a collection. The following two mean the same thing:
+
+    (f) => (has-prefix [1])
+    (f) => (has-prefix 1)
+
+## "My function returns a string. What can I check?" 
+
+Any checker that makes sense for a `sequential?`collection makes sense for a string:
+
+     "abc" => (contains "bc") ; true
+     "abc" => (contains "ac" :gaps-ok) ; true
+     "abc" => (contains "ba" :in-any-order) ; true
+
+     "abc" => (has-suffix "bc") ; true
+
+     "123" => (quantifies every? #(Character/isDigit %))
+
+Strings can also be compared to regular expressions. A regular expression is normally processed as with `re-find`, not `re-matches`:
+
+    "123" => #"\d"
+
+If you want to be explicit, you can type this:
+
+     "123" => (contains #"\d")
+
+If you want exact matching, use `just`:
+
+     "123" => (just #"\d\d\d")
+
+:in-any-order and :gaps-ok don't make any send for regular expressions. At least, I don't care to make sense of them.
+
+## "My function returns a map. What can I check?" 
+
+     (f) => (contains {:a 1, :b 2})  ;; Other key value pairs are allowed.
+     (f) => (contains {:a even?})  ;; :a must be present and have an even value.
+     (f) => (just {:a even? :b odd?})   ;; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
+
+Maps may also be represented with pairs or MapEntries:
+
+     (f) => (contains [ [:a 1] [:b 2] ])
+
+If there's only one pair, it needn't be contained in a list. That is, the following three all mean the same thing:
+
+     (f) => (contains {:a 1})
+     (f) => (contains [ [:a 1] ])
+     (f) => (contains [:a 1])
+
+You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
 
      (f) => (quantifies every? odd?)
