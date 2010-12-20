@@ -15,7 +15,7 @@ Reporting
 Tips
 * [[Production mode]]
 * [[More than one check per checker|Compound Checkers]]
-* [[Using stateful functions]]
+* [[Prerequisite functions that don't always return the same value|Using stateful functions]]
 * [[Line numbers in helper functions]]
 
 Emacs support
