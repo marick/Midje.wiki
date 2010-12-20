@@ -26,6 +26,7 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
 
 ## 'My function returns a `sequential?`. What can I check?
 
+### contains
 The following searches for a subsequence:
 
      (f) => (contains [4 5 6])
@@ -52,6 +53,7 @@ Another way to indicate `:in-any-order` is to describe what's contained by a set
      [700 4 5] => (contains [4 5 700] :in-any-order)
      [700 4 5] => (contains #{4 5 700})
 
+### just
 A variant of `contains`, `just`, will fail if the left-hand-side contains any extra values:
 
      [1 2 3]  => (just [1 2 3])
@@ -71,3 +73,16 @@ However, it's required if you want to use checkers in the expected result:
     [1 2 3] => (just #{1 2 3})
 
 Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any effect on result.
+
+### has-prefix and has-suffix
+
+`has-prefix` requires whatever matches the expected result to be at the beginning of the actual result:
+
+    [1 2 3] => (has-prefix [1 2]) ; true
+    [1 2 3] => (has-prefix [2 1]) ; false - order matters
+    [1 2 3] => (has-prefix [2 1] :in-any-order) ; true
+    [1 2 3] => (has-prefix #{2 1}) ; true
+
+As with `just`, `gaps-ok` doesn't mean anything.
+
+`has-suffix` is like `has-prefix`, except the match has to be at the very end of the actual results.
