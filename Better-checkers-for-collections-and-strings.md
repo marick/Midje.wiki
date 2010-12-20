@@ -106,6 +106,15 @@ If you want exact matching, use `just`:
 
 :in-any-order and :gaps-ok don't make any send for regular expressions. At least, I don't care to make sense of them.
 
+## "My function returns a set. What can I check?" 
+
+`contains` checks for a subset, except that it uses Midje's extended notion of equality:
+
+     #{"1" "12" "123"} => (contains [#"1" #"2" #"3"])
+
+Note that you don't have to use a set on the right-hand-side. `:in-any-order` is implicitly true whenever you're checking a set.
+
+
 ## "My function returns a map. What can I check?" 
 
      (f) => (contains {:a 1, :b 2})  ;; Other key value pairs are allowed.
