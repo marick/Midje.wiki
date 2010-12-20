@@ -114,6 +114,10 @@ If you want exact matching, use `just`:
 
 Note that you don't have to use a set on the right-hand-side. `:in-any-order` is implicitly true whenever you're checking a set.
 
+`just` is set equality, but it also uses Midje's notion of equality:
+
+    #{1 2 3} => (just [odd? odd? even?])
+
 
 ## "My function returns a map. What can I check?" 
 
