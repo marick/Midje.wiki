@@ -1,4 +1,4 @@
-Midje check's the right-hand side of a `=>` using *extended equality*. That adds some special cases onto Clojure's `=`:
+Midje checks the right-hand side of a `=>` using *extended equality*. That adds some special cases onto Clojure's `=`:
 
 * When the right-hand-side is a function, it's applied to the actual result:
 
