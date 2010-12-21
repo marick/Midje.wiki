@@ -32,8 +32,8 @@ The `:gaps-ok` modifier loosens the first:
 The two modifiers can be used at the same time:
 
      [4 700 5] => (contains [4 5 700] :gaps-ok :in-any-order) ; true
-     [4 5 'hi 700] => (contains [4 5 700] :in-any-order gaps-ok) ; true
-     [700 'hi 4 5 'hi] => (contains [4 5 700] :in-any-order gaps-ok) ; true
+     [4 5 'hi 700] => (contains [4 5 700] :in-any-order :gaps-ok) ; true
+     [700 'hi 4 5 'hi] => (contains [4 5 700] :in-any-order :gaps-ok) ; true
 
 Another way to indicate `:in-any-order` is to describe what's contained by a set. The following two are equivalent:
 
