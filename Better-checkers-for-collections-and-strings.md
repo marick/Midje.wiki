@@ -1,8 +1,10 @@
 *Scheduled for 0.9*
 
-Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `quantifies`. They are most clearly described in the section on `sequential?` collections.
+Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
 
 These checkers can be nested to form checks of tree-like structures.
+
+These checkers will be [[chatty|chatty checkers]]. That is, they'll print extra information to help you diagnose a failure.
 
 ## 'My function returns a `sequential?`. What can I check?
 
@@ -11,34 +13,42 @@ The following searches for a subsequence:
 
      (f) => (contains [4 5 6])
 
-A subsequence must be (1) contiguous and (2) in the same order as in the contains clause. Here are truth values that illustrate that:
+To check out, `f`'s result must be (1) contiguous and (2) in the same order as in the `contains` clause. Here are examples:
 
      [3 4 5 700] => (contains [4 5 700]) ; true
      [4 700 5] => (contains [4 5 700]) ; false
      [4 5 'hi 700] => (contains [4 5 700]) ; false
 
-The `:in-any-order` and `:gaps-ok` modifiers change that behavior:
+The `:in-any-order` modifier loosens the second requirement:
 
      ['hi 700 5 4] => (contains [4 5 700] :in-any-order) ; true
      [4 5 'hi 700] => (contains [4 5 700] :in-any-order) ; still false because 'hi is in the middle
 
-     [4 700 5] => (contains [4 5 700] :gaps-ok) ; still false
-     [4 5 'hi 6] => (contains [4 5 6] :gaps-ok) ; true
+The `:gaps-ok` modifier loosens the first:
+
+     [4 5 'hi 700] => (contains [4 5 700] :gaps-ok) ; true
+     [4 700 'hi' 5] => (contains [4 5 700] :gaps-ok) ; false because of bad order
+
+The two modifiers can be used at the same time:
 
      [4 700 5] => (contains [4 5 700] :gaps-ok :in-any-order) ; true
-     [4 5 'hi 6] => (contains [4 5 6] :in-any-order gaps-ok) ; true
+     [4 5 'hi 700] => (contains [4 5 700] :in-any-order gaps-ok) ; true
+     [700 'hi 4 5 'hi] => (contains [4 5 700] :in-any-order gaps-ok) ; true
 
 Another way to indicate `:in-any-order` is to describe what's contained by a set. The following two are equivalent:
 
      [700 4 5] => (contains [4 5 700] :in-any-order)
      [700 4 5] => (contains #{4 5 700})
 
+`:gaps-ok` can be used with a set. (So can `:in-any-order`, but it has no effect.)
+
 ### just
 A variant of `contains`, `just`, will fail if the left-hand-side contains any extra values:
 
-     [1 2 3]  => (just [1 2 3])
+     [1 2 3] => (just [1 2 3])  ; true
+     [1 2 3] => (just [1 2 3 4]) ; false
 
-The previous example seems senseless, since you could just use this:
+The first of those seems senseless, since you could just use this:
 
      [1 2 3] => [1 2 3]
 
@@ -67,15 +77,16 @@ As with `just`, `gaps-ok` doesn't mean anything.
 
 `has-suffix` is like `has-prefix`, except the match has to be at the very end of the actual results.
 
-### quantifies
+### has
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of sequence:
 
-     (f) => (quantifies every? odd?)
+     (f) => (has some odd?)
+     (f) => (has every? odd?)
 
 ### singletons
 
-If your expected result is only a single element, you don't have to enclose it in a collection. The following two mean the same thing:
+If your expected result is only a single element, you don't have to enclose it in a collection. The following two examples mean the same thing:
 
     (f) => (has-prefix [1])
     (f) => (has-prefix 1)
@@ -90,7 +101,7 @@ Any checker that makes sense for a `sequential?`collection makes sense for a str
 
      "abc" => (has-suffix "bc") ; true
 
-     "123" => (quantifies every? #(Character/isDigit %))
+     "123" => (has every? #(Character/isDigit %))
 
 Strings can also be compared to regular expressions. A regular expression is normally processed as with `re-find`, not `re-matches`:
 
@@ -106,13 +117,18 @@ If you want exact matching, use `just`:
 
 :in-any-order and :gaps-ok don't make any send for regular expressions. At least, I don't care to make sense of them.
 
+When a string is used to check a collection, it is applied to each element of the collection. The following two examples mean the same thing:
+
+     [1 2 3] => "f"
+     [1 2 3] => [ "f" ]
+
 ## "My function returns a set. What can I check?" 
 
-`contains` checks for a subset, except that it uses Midje's extended notion of equality:
+`contains` checks for a subset, except that it uses Midje's [[extended equality]]:
 
      #{"1" "12" "123"} => (contains [#"1" #"2" #"3"])
 
-Note that you don't have to use a set on the right-hand-side. `:in-any-order` is implicitly true whenever you're checking a set.
+Note that you don't have to use a set on the right-hand-side. `:in-any-order` and `gaps-ok` don't mean anything for sets, but you can use them if you want to confuse people.
 
 `just` is set equality, but it also uses Midje's notion of equality:
 
@@ -121,7 +137,7 @@ Note that you don't have to use a set on the right-hand-side. `:in-any-order` is
 
 ## "My function returns a map. What can I check?" 
 
-     (f) => (contains {:a 1, :b 2})  ;; Other key value pairs are allowed.
+     (f) => (contains {:a 1, :b 2})  ;; These two key-value pairs are allowed. Others may be present.
      (f) => (contains {:a even?})  ;; :a must be present and have an even value.
      (f) => (just {:a even? :b odd?})   ;; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
 
@@ -131,10 +147,10 @@ Maps may also be represented with pairs or MapEntries:
 
 If there's only one pair, it needn't be contained in a list. That is, the following three all mean the same thing:
 
-     (f) => (contains {:a 1})
      (f) => (contains [ [:a 1] ])
      (f) => (contains [:a 1])
+     (f) => (contains {:a 1})
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
 
-     (f) => (quantifies every? odd?)
+     (f) => (has every? odd?)
