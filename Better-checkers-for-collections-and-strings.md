@@ -13,7 +13,7 @@ The following searches for a subsequence:
 
      (f) => (contains [4 5 6])
 
-To check out, `f`'s result must be (1) contiguous and (2) in the same order as in the `contains` clause. Here are examples:
+To succeed, `f`'s result must be (1) contiguous and (2) in the same order as in the `contains` clause. Here are examples:
 
      [3 4 5 700] => (contains [4 5 700]) ; true
      [4 700 5] => (contains [4 5 700]) ; false
