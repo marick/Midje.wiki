@@ -12,7 +12,7 @@
 * throws and other checkers become "checker-aware", so that you can say:
        (f) => (throws Error (contains #"part of a message"))
 
-# 0.10.0
+# 1.0.0
 
 * Caught exceptions contain some guess about where they came from, rather than just
       {"this Throwable was captured by midje:" #<Error java.lang.Error: If {:a 1} is a map, [{:a 1}] should be too.>}
@@ -21,7 +21,7 @@
 
 * `cake midje` 
 
-# 1.0
+# 1.1
 
 * Some notation that eliminates this:
 
@@ -31,4 +31,6 @@
 
         (value-generator) =deny=> (checker arg)
 
+* A [[=streams=>|using stateful functions]] notation
 
+* [[Folded prerequisites]] that work on more than one argument (but still only on one).
