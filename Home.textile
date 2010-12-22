@@ -7,13 +7,14 @@ Features
 * [[Folded prerequisites]]
 * [[Prerequisites that apply to more than one fact|Background prerequisites]]
 * [[Pending work (future facts)|Future facts]]
-* [[Setup, Teardown, and State]]
+* [[Setup, teardown, and state]]
 * [[Production mode]]
 
 Integration and migration
+* [[Migrating from clojure.test]]
 * [[lein test]]
 * [[lein midje]]
-* [[Midje-mode (emacs)|Midje-mode]]
+* [[midje-mode (emacs)|Midje-mode]]
 * [[clojure-jump-to-file (emacs, nice if you use M-x shell)|clojure-jump-to-file]]
 
 Tips
