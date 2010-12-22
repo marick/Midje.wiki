@@ -18,6 +18,7 @@ Integration and migration
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
 Tips
+* [[Top-down testing]] "Programming by wishful thinking"
 * [[More than one check per checker|Compound Checkers]]
 * [[Prerequisite functions that don't always return the same value|Using stateful functions]]
 * [[Line numbers in helper functions]]
