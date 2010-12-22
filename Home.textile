@@ -1,21 +1,21 @@
 Features
-* [[Facts]]
-* [[Extended equality]]
-* [[Checkers]]
-* [[Chatty checkers]]
-* [[Metaconstants]]
-* [[Folded prerequisites]]
-* [[Prerequisites that apply to more than one fact|Background prerequisites]]
-* [[Pending work (future facts)|Future facts]]
-* [[Setup, teardown, and state]]
-* [[Production mode]]
+* [[Facts]]: How you describe claims about your code.
+* [[Extended equality]]: `=` extended for regular expressions, functions, etc.
+* [[Checkers]]: Prepackaged functions that perform common checks.
+* [[Chatty checkers]]: Checkers that explain more about a failure.
+* [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
+* [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
+* [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
+* [[Future facts]] "Commenting out" facts in a way that prevents you from forgetting about them.
+* [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
+* [[Production mode]]: Preventing Midje code from being compiled into production code.
 
 Integration and migration
 * [[Migrating from clojure.test]]
-* [[lein test]]
-* [[lein midje]]
-* [[midje-mode (emacs)|Midje-mode]]
-* [[clojure-jump-to-file (emacs, nice if you use M-x shell)|clojure-jump-to-file]]
+* [[lein test]]: It works with Midje.
+* [[lein midje]]: It works better.
+* [[Midje-mode]]: Emacs mode for using Midje with a REPL.
+* [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
 Tips
 * [[More than one check per checker|Compound Checkers]]
