@@ -1,4 +1,4 @@
-Namespace `midje.semi-sweet` has less syntactic sugaring than `midje.sweet`. `midje.sweet` is built on top of it.
+Namespace `midje.semi-sweet` contains macros that provide less syntactic sugaring than those from `midje.sweet`. `midje.sweet` is built on top of it.
 
 Here's a simple semi-sweet test:
        
