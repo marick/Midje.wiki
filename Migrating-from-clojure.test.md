@@ -23,7 +23,7 @@ The easiest way to migrate from clojure.test to Midje is just to add new `deftes
         (fact (+ 1 1) => even?))
 ```
 
-You can then run the tests however you like. For example, `lein test` works as [[shown here||lein-test]].
+You can then run the tests however you like. For example, `lein test` works as [[shown here|lein-test]].
 
 You can use midje's [[background prerequisites]] and [[setup/teardown|setup, teardown, and state]] around `deftests`. In fact, you should. That was nontrivial to implement.
 
@@ -56,4 +56,4 @@ You can also dispense with deftests for new tests. For example, the output from 
 
 Notice, though, that Midje failures (and successes) don't contribute to lein-test's summary line. So if you have a script that checks for "0 failures", it'll be misled. It should check for FAIL instead.
 
-The [[midje|midje-test]] leiningen plugin counts Midje results correctly, but it doesn't run clojure.test tests. Making it do so is on the [[roadmap]].
+The [[midje|Lein-midje]] leiningen plugin counts Midje results correctly, but it doesn't run clojure.test tests. Making it do so is on the [[roadmap]].
