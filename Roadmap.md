@@ -12,14 +12,16 @@
 * throws and other checkers become "checker-aware", so that you can say:
        (f) => (throws Error (contains #"part of a message"))
 
-* `lein midje` runs clojure.test `deftests` and integrates the results into the summary.
+# 0.10.0
 
 * Caught exceptions contain some guess about where they came from, rather than just
       {"this Throwable was captured by midje:" #<Error java.lang.Error: If {:a 1} is a map, [{:a 1}] should be too.>}
 
-# 1.0
+* `lein midje` runs clojure.test `deftests` and integrates the results into the summary.
 
 * `cake midje` 
+
+# 1.0
 
 * Some notation that eliminates this:
 
