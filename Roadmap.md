@@ -4,7 +4,7 @@
 
         (f) => #"a+"
 
-* Checkers for collection-like structures, as in: 
+* [[Checkers for collection-like structures|Better-checkers-for-collections-and-strings]], as in: 
         [3 2 1] => (contains [1])
         #{1 2 3} => (contains 1)
         "abc" => (contains #"bc")
