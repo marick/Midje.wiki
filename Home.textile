@@ -27,3 +27,7 @@ Future features
 * [[Better checkers for collections and strings]]
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
+
+* Variants
+* [[midje.semi-sweet]]: Less syntactic sugar.
+* [[midje.unprocessed]]: No syntactic sugar.
