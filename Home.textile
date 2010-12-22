@@ -1,27 +1,25 @@
-The "Sweet" Interface
+Features
 * [[Facts]]
 * [[Extended equality]]
 * [[Checkers]]
+* [[Chatty checkers]]
 * [[Metaconstants]]
 * [[Folded prerequisites]]
 * [[Prerequisites that apply to more than one fact|Background prerequisites]]
 * [[Pending work (future facts)|Future facts]]
 * [[Setup, Teardown, and State]]
+* [[Production mode]]
 
-Reporting
+Integration and migration
 * [[lein test]]
 * [[lein midje]]
-* [[Chatty checkers]]
+* [[Midje-mode (emacs)|Midje-mode]]
+* [[clojure-jump-to-file (emacs, nice if you use M-x shell)|clojure-jump-to-file]]
 
 Tips
-* [[Production mode]]
 * [[More than one check per checker|Compound Checkers]]
 * [[Prerequisite functions that don't always return the same value|Using stateful functions]]
 * [[Line numbers in helper functions]]
-
-Emacs support
-* [[Midje-mode]]
-* [[clojure-jump-to-file]]
 
 Future features
 * [[Roadmap]]
