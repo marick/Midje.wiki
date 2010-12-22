@@ -14,9 +14,9 @@ Interpretation of Computer
 Programs*|http://groups.csail.mit.edu/mac/classes/6.001/abelson-sussman-lectures/]]. In
 that style, while writing `numerical-reverser`, I'd say to
 myself "I'm going to assume a function 
-`string-reverser` exists. That'll make it easy to write `numerical-reverser`. When I've finished that, I'll implement `numerical-reverser` if it happens not to exist. Long journeys are made from small steps."
+`string-reverser` exists. That'll make it easy to write `numerical-reverser`. When I've finished that, I'll implement `string-reverser` if it happens not to exist. Long journeys are made from small steps."
 
-The Midje fact that makes that process test-driven would look like this:
+The Midje fact that makes that coding test-driven would look like this:
 
      (fact 
        (numerical-reverser 103) => 301
