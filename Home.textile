@@ -29,5 +29,5 @@ Future features
 * [[Testing inner functions]]
 
 * Variants
-* [[midje.semi-sweet]]: Less syntactic sugar.
+* [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
