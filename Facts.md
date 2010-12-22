@@ -1,4 +1,4 @@
-Midje's metaphor is that you state certain facts about a future version of your program, then write the code to make those facts true. You enable Midje with `(use midje.sweet)`.
+Midje's metaphor is that you state certain facts about a future version of your program, then write the code to make those facts true. You enable Midje with `(:use midje.sweet)`.
 
 Here's the simplest form of fact:
 
