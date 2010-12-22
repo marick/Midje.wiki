@@ -1,13 +1,17 @@
 Midje [[Facts]] can have functions on the right-hand side of assertions. Like this:
 
+```clojure
     (fact (f 33) => even?)
+```
 
 The function is called with the result of the left-hand side. Checkers can also be used to check which arguments apply when trying to match a prerequisite:
 
+```clojure
     (fact 
       (f 33) => 3
       (provided
          (g even?) => 3))
+```
 
 Here are some predefined functions:
 
@@ -60,9 +64,11 @@ Here are some predefined functions:
 
   `maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
+```clojure
     (maps-containing {:a 1 :b 2} {:a 3 :b 4})
     
     (maps-containing [ {:a 1 :b 2} {:a 3 :b 4}) ]
+```
 
 * **(only-maps-containing** *map-or-maplist* **)**
 
@@ -72,6 +78,8 @@ Here are some predefined functions:
 
   `only-maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
+```clojure
     (only-maps-containing {:a 1 :b 2} {:a 3 :b 4})
     
     (only-maps-containing [ {:a 1 :b 2} {:a 3 :b 4}) ]
+```
