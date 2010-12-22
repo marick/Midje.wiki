@@ -6,7 +6,7 @@ Features
 * [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
 * [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
 * [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
-* [[Future facts]] "Commenting out" facts in a way that prevents you from forgetting about them.
+* [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them.
 * [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
 * [[Production mode]]: Preventing Midje code from being compiled into production code.
 
