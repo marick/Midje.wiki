@@ -28,6 +28,6 @@ Future features
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
 
-* Variants
+Variants
 * [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
