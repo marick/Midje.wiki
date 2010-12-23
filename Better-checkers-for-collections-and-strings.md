@@ -59,8 +59,8 @@ However, it's required if you want to use checkers in the expected result:
 
 `just` is also useful if you don't care about order:
 
-    [1 2 3] => (just [1 2 3] :in-any-order)
-    [1 2 3] => (just #{1 2 3})
+    [1 3 2] => (just [1 2 3] :in-any-order)
+    [1 3 2] => (just #{1 2 3})
 
 Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any effect on result.
 
