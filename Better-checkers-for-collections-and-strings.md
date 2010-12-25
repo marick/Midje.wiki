@@ -150,12 +150,14 @@ Maps may also be represented with pairs or MapEntries:
 
      (f) => (contains [ [:a 1] [:b 2] ])
 
-If there's only one pair, it needn't be contained in a list. That is, the following three all mean the same thing:
+In contrast to examples above, a single pair (or MapEntry) is *not* interpreted as being in a list. Consider
 
-     (f) => (contains [ [:a 1] ])
-     (f) => (contains [:a 1])
-     (f) => (contains {:a 1})
+      [ [:a :b] [1 2] ]   
+
+Is this a single map entry whose key and value are both arrays? Or is it two map entries? Midje interprets it as two map entries.
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
 
      (f) => (has every? odd?)
+
+`:in-any-order` and `gaps-ok` have no meaning for maps.
