@@ -124,8 +124,8 @@ You can also use `has-prefix` and `has-suffix`:
 
 When a string is used to check a collection, it is applied to each element of the collection. The following two examples mean the same thing:
 
-     [1 2 3] => "f"
-     [1 2 3] => [ "f" ]
+     ["1" "2" "3"] => (contains "f")
+     ["1" "2" "3"] => (contains [ "f" ])
 
 ## "My function returns a set. What can I check?" 
 
