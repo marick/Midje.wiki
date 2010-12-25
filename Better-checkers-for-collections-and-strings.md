@@ -115,7 +115,12 @@ If you want exact matching, use `just`:
 
      "123" => (just #"\d\d\d")
 
-:in-any-order and :gaps-ok don't make any send for regular expressions. At least, I don't care to make sense of them.
+You can also use `has-prefix` and `has-suffix`:
+
+    "12x" => (has-prefix #"\d+")
+    "x12" => (has-suffix #"\d+")
+
+:in-any-order and :gaps-ok don't make any sense for regular expressions. At least, I don't care to make sense of them.
 
 When a string is used to check a collection, it is applied to each element of the collection. The following two examples mean the same thing:
 
