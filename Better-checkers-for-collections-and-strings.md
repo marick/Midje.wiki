@@ -127,6 +127,14 @@ When a string is used to check a collection, it is applied to each element of th
      ["1" "2" "3"] => (contains "f")
      ["1" "2" "3"] => (contains [ "f" ])
 
+At the moment, strings can't be compared to collections of characters. The following is *not* true:
+
+     "s" => (contains \s)
+
+To compare strings to one or more characters, convert the string. That is, the following *is* true:
+
+      (vec "s") => (contains \s)
+
 ## "My function returns a set. What can I check?" 
 
 `contains` checks for a subset, except that it uses Midje's [[extended equality]]:
