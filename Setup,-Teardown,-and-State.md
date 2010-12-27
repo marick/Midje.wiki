@@ -37,6 +37,7 @@ Zero or more wrappers can be found in three different forms:
 
 The following shows what different *things-wrapped* mean:
 
+```clojure
      (against-background [ (before :contents (A)) (before :facts (B)) (before :checks (C)) ]
         ; A is evaluated here.
         ; B is evaluated here
@@ -50,57 +51,74 @@ The following shows what different *things-wrapped* mean:
         (fact 
            ; C is evaluated here
            (f) => 1))
+```
         
 ## The longer version
 
 The following defines setup for each fact that follows it in the file. An atom is initialized to zero, and a database connection is made available in a local variable. 
 
+```clojure
      (background (before :facts (swap! my-atom (constantly 0)))
                         (around :facts (sql/with-connection db ?form)))
+```
 
 The same can be done to a selected group of facts by wrapping them with `against-background`:
 
+```clojure
      (against-background [ (before :facts (swap! my-atom (constantly 0)))
                                      (around :facts (sql/with-connection db ?form))) ]
          (fact...)
          (fact ....)
+```
 
 An `against-background` can also be placed within a single fact:
 
+```clojure
      (fact 
         (swap! my-atom inc) => 1
         (swap! my-atom inc) => 2
         (against-background (before :facts (swap! my-atom (constantly 0)))))
+```
 
 This means the same thing as an `against-background` that surrounds the fact. It's convenient if you use magical keypresses to send a whole fact to a REPL to be evaluated. You can put the `against-background` at the start of the fact or the end (or the middle): wherever you think is clearest.
 
 Notice in the above that the `before` code only executes once, at the beginning of the fact. The state change made by the first check is retained at the start of the second. You can also have code that executes before each of the checks:
 
+```clojure
      (fact 
         (swap! my-atom inc) => 1
         (swap! my-atom dec) => -1
         (against-background (before :checks (swap! my-atom (constantly 0)))))
+```
 
 `before` takes another form:
 
+```clojure
       (before :checks (swap! my-atom (constantly 0)) :after (swap! my-atom (constantly 33)))
+```
 
 The after code executes no matter if a check fails or an exception is thrown "through it".
 
 If you only want code to execute after a :check or :fact, use this:
 
+```clojure
       (after :checks (... code ....))
+```
 
 In addition to `:facts` and `:checks`, you can also use `:contents`. Suppose you want a database connection to be established for several facts, not for each of them separately. That would be done like this:
 
+```clojure
      (against-background [(around :contents  (sql/with-connection db ?form))]
           (fact ...)
           (fact ...)
           (fact....))
+```
 
 You can also use `:contents` in a `background` that applies to the whole file, like this:
 
+```clojure
     (against-background (before :contents (...code...)))
+```
 
 This is exactly the same thing as executing the code directly, except that the execution doesn't happen if you're in [[production mode]]. 
 
@@ -108,23 +126,29 @@ This is exactly the same thing as executing the code directly, except that the e
 
 You can think of all of this as doing a kind of macroexpansion. Consider this setup:
 
+```clojure
       (background (around :facts (let [x 1] ?form))
                          (around :checks (let [y (+ x 2)] ?form)))
       (fact (+ x y) => 3))
+```
 
 This means the same thing as the following:
 
+```clojure
       (let [x 1]
          (fact
             (let [y (+ x 2)] 
                (+ x y) => 3))
+```
 
 Variables visible *at the point the background is defined* are not visible when it's used to expand a fact. The following will _not_ work:
 
+```clojure
      (let [x 1]
         (background (around :fact (swap! my-atom (constantly x))))
      ...
      (fact @my-atom => 1)
+```
 
 ### Limited expansion
 
@@ -134,6 +158,7 @@ I said above that background expansion is *like* macroexpansion. Only Midje-rela
 
 The following works:
 
+```clojure
       (background (around :facts (sql/with-connection db ?form))
                          (before :facts (create-country-table) :after (sql/drop-table :countries)))
 
@@ -145,6 +170,7 @@ The following works:
          (fact "maps are easier for programs"
             (-> (datastate :countries) (insert { :region "North America", :name "USA"}))
             (datastate :countries) => (rows-matching {:region "North America", :name "USA"})))
+```
 
 It works even though `deftest's` macroexpansion actually just shoves its body - unexpanded - into metadata, to be expanded later. 
 
@@ -152,8 +178,10 @@ It works even though `deftest's` macroexpansion actually just shoves its body - 
 
 Since both [[default prerequisite facts|Background-prerequisites] and state wrappers use `background` and `against-background`, they can be mixed:
 
+```clojure
       (background (around :facts (sql/with-connection db ?form))
                          (gerund ...verb...) => 33)
+```
 
  
 If you want to play games with background prerequisites referring to variables set up by wrappers, consider the background prerequisites to be scoped with `:checks`
