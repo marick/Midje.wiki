@@ -27,12 +27,6 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
    Use `falsey?` when you care that the value is either `nil` or `false`, but don't care which.
 
-* **(in-any-order** *seq***)**
-
-   `(fact (f) => (in-any-order [1 2 3])` or    `(provided (f (in-any-order 1 2 3]) => 3)`
-
-   Use `in-any-order` when a *seq* result is to contain a particular set of values, but you don't  care about their order.
-
 * **anything**
 
    `(fact (f) => anything` or `(provided (f anything) => 3`
@@ -55,6 +49,12 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 ### Deprecated checkers
 
 The following are deprecated in favor of the [[checkers for collections and strings]].
+
+* **(in-any-order** *seq***)**
+
+   `(fact (f) => (in-any-order [1 2 3])` or    `(provided (f (in-any-order 1 2 3]) => 3)`
+
+   Use `in-any-order` when a *seq* result is to contain a particular set of values, but you don't  care about their order.
 
 * **(map-containing** *expected-hashmap* **)**
 
