@@ -13,7 +13,7 @@ The function is called with the result of the left-hand side. Checkers can also 
          (g even?) => 3))
 ```
 
-Here are some predefined functions:
+The rest of this page describes the simpler predefined checkers. See also [[checkers for collections and strings]].
 
 * **truthy** 
   
@@ -50,6 +50,11 @@ Here are some predefined functions:
    `fact (explosion) => (throws Exception "boom!")`
 
   Use `throws` when you expect the function to raise an exception. The *message* argument is optional.
+
+
+### Deprecated checkers
+
+The following are deprecated in favor of the [[checkers for collections and strings]].
 
 * **(map-containing** *expected-hashmap* **)**
 
