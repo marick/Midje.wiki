@@ -6,6 +6,8 @@ These checkers can be nested to form checks of tree-like structures.
 
 These checkers will be [[chatty|chatty checkers]]. That is, they'll print extra information to help you diagnose a failure.
 
+[[Some quick examples|collection examples]]
+
 ## 'My function returns a `sequential?`. What can I check?
 
 ### contains
