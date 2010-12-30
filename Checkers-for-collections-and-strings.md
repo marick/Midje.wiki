@@ -1,6 +1,6 @@
-*Scheduled for 0.9*
+*Available in 0.9*
 
-Midje comes with some general-purpose checkers that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
+Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
 
 These checkers can be nested to form checks of tree-like structures.
 
