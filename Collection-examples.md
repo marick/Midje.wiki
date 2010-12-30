@@ -1,3 +1,5 @@
+
+
 ```clojure
      ;; The container checkers work on strings:
      
@@ -37,4 +39,4 @@
      user> (fact {:notes ["Behold! The value is 5"] :actual 3}
      	            => (contains {:notes (just [#"value is 5]")}))
      true
- ```    
+ ```
