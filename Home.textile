@@ -32,3 +32,5 @@ Future features
 Variants
 * [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
+
+[[Why is it called "Midje"?|Why Midje]]
