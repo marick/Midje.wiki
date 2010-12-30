@@ -1,5 +1,5 @@
 Features
-* [[Facts]]: How you describe claims about your code.
+* [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
    ** [[Chatty checkers]]: Checkers that explain more about a failure.
