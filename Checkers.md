@@ -71,7 +71,7 @@ The following are deprecated in favor of the [[checkers for collections and stri
   `(maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
   It would also accept `[ {:a 1 :b 2} {:something :else}]`
 
-  Deprecated in favor of `(contains [ (contains {:a 1 :b 3}) ]`
+  Deprecated in favor of `(contains [ (contains {:a 1 :b 2}) ]`
 
   `maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
@@ -87,7 +87,7 @@ The following are deprecated in favor of the [[checkers for collections and stri
   `(only-maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
   It would not accept `[ {:a 1 :b 2} {:something :else}]`
 
-  Deprecated in favor of:  `(just [ (contains {:a 1 :b 2}) (contains {:a 3 :b 4}) ])`
+  Deprecated in favor of:  `(just [ (contains {:a 1 :b 2}) ])`
 
   `only-maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
