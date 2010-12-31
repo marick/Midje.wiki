@@ -56,16 +56,22 @@ The following are deprecated in favor of the [[checkers for collections and stri
 
    Use `in-any-order` when a *seq* result is to contain a particular set of values, but you don't  care about their order.
 
+   Deprecated in favor of `(just [1 2 3] :in-any-order)`.
+
 * **(map-containing** *expected-hashmap* **)**
 
   Accepts a map that contains all the keys and values in `expected-hashmap`. Other keys and values are allowed.
   `(map-containing {:a 1 :b 2})` would accept `{:a 1 :b 2}` and also `{:a 1 :b 2 :c 3}`.
+
+  Deprecated in favor of `(contains {:a 1 :b 2})`
 
 * **(maps-containing** *map-or-maplist* **)**
 
   Each map in the argument(s) contains contains some map in the actual result. There may be extra maps in the actual result. 
   `(maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
   It would also accept `[ {:a 1 :b 2} {:something :else}]`
+
+  Deprecated in favor of `(contains [ (contains {:a 1 :b 3}) ]`
 
   `maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
@@ -81,6 +87,8 @@ The following are deprecated in favor of the [[checkers for collections and stri
   `(only-maps-containing {:a 1 :b 2}` would consider `[ {:a 1 :b 2 :c 3} ]` a match.
   It would not accept `[ {:a 1 :b 2} {:something :else}]`
 
+  Deprecated in favor of:  `(just [ (contains {:a 1 :b 2}) (contains {:a 3 :b 4}) ])`
+
   `only-maps-containing` can be called in two ways. It can be given N arguments, or it can be given a sequence of arguments:
 
 ```clojure
@@ -88,3 +96,4 @@ The following are deprecated in favor of the [[checkers for collections and stri
     
     (only-maps-containing [ {:a 1 :b 2} {:a 3 :b 4}) ]
 ```
+
