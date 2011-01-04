@@ -14,6 +14,11 @@
 
 # 1.0.0
 
+* Allow, where unambiguous, collection checkers to have multiple element arguments:
+
+      (just 1 2 3) ;; same as...
+      (just [1 2 3])
+
 * Caught exceptions contain some guess about where they came from, rather than just
       {"this Throwable was captured by midje:" #<Error java.lang.Error: If {:a 1} is a map, [{:a 1}] should be too.>}
 
