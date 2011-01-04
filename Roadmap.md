@@ -39,3 +39,9 @@
 * A [[=streams=>|using stateful functions]] notation
 
 * [[Folded prerequisites]] that work on more than one argument (but still only on one).
+
+# Unscheduled
+
+* Doc strings
+
+* A thoroughgoing effort to provide good error messages for syntax (etc.) errors.
