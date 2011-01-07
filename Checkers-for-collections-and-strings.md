@@ -84,7 +84,7 @@ However, it's required if you want to use checkers in the expected result:
     [1 3 2] => (just #{1 2 3})
 ```
 
-Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any effect on result.
+Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any effect on the result.
 
 ### has-prefix and has-suffix
 
