@@ -1,17 +1,3 @@
-# 0.9
-
-* Regexps can be usefully placed on the right-hand-side of an expectation:
-
-        (f) => #"a+"
-
-* [[Checkers for collection-like structures|Better-checkers-for-collections-and-strings]], as in: 
-        [3 2 1] => (contains [1])
-        #{1 2 3} => (contains 1)
-        "abc" => (contains #"bc")
-
-* throws and other checkers become "checker-aware", so that you can say:
-       (f) => (throws Error (contains #"part of a message"))
-
 # 1.0.0
 
 * Allow, where unambiguous, collection checkers to have multiple element arguments:
