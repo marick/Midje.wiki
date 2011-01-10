@@ -15,7 +15,7 @@ Integration and migration
 * [[Migrating from clojure.test]]
 * [[lein test]]: It works with Midje.
 * [[lein midje]]: It works better.
-* [[cake midje]]: There's a Cake task for Midje.
+* [[cake midje|cake-midje]]: There's a Cake task for Midje.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
