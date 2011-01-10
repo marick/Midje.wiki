@@ -31,3 +31,7 @@
 * Doc strings
 
 * A thoroughgoing effort to provide good error messages for syntax (etc.) errors.
+
+* A way of marking individual facts as pending, rather than a whole fact statement. Perhaps
+
+        (f 33) =someday=> 3
