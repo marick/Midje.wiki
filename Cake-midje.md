@@ -41,6 +41,6 @@ If your files have both Midje and clojure.test tests, both will be run:
     >>> Midje summary:
     FAILURE: 1 fact was not confirmed. 
 
-It'll be separate from the Midje summary because the two tools count different things and count them differently.
+The `clojure.test` summary is separate from the Midje summary because the two tools count different things and count them differently.
 
 *Note: as of early January, 2011, `cake test` sometimes produces prints some failure output twice. I'm looking into that.*
