@@ -8,8 +8,7 @@ I'm going to assume your test file looks like this:
      (deftest some-test ...)
 ```
 
-The easiest way to migrate from clojure.test to Midje is just to add new `deftests` that contain `facts`:
-
+Leave those old tests alone and just add facts to your test files:
 
 ```clojure
      (ns my.test.ns
@@ -19,41 +18,40 @@ The easiest way to migrate from clojure.test to Midje is just to add new `deftes
      (deftest some-test ...)
      (deftest some-test ...)
 
-     (deftest my-midje-test
-        (fact (+ 1 1) => even?))
+     (fact (+ 1 1) => even?)  ;; adding on...
 ```
 
-You can then run the tests however you like. For example, `lein test` works as [[shown here|lein-test]].
+If you use Leiningen, copy [[the leiningen plugin|https://github.com/marick/Midje/raw/master/leiningen/midje.clj]] into `leiningen/midje.clj` under your project root. If you use Cake, copy [[the cake task||https://github.com/marick/Midje/raw/master/examples/cake-midje/tasks.clj]] into tasks.clj in your project root. You can then run either `lein midje` or `cake midje` to see output like this:
 
-You can use midje's [[background prerequisites]] and [[setup/teardown|setup, teardown, and state]] around `deftests`. In fact, you should. That was nontrivial to implement.
+    
+    +++ The following shows how 'cake midje' checks facts in test files.
+    +++ The failure is intentional.
+    
+    FAIL at (t_core.clj:13)
+        Expected: "I am a test file fact"
+          Actual: 3
+    
+    +++ The following shows how 'cake midje' checks facts in source files.
+    +++ The failure is intentional.
+    
+    FAIL at (core.clj:7)
+        Expected: "I am a source-file fact."
+          Actual: 3
+    
+    +++ The following shows how 'cake midje' runs clojure.test deftests.
+    +++ The failure is intentional.
+    >>> Output from clojure.test tests:
+    
+    FAIL in (a-clojure-test-test) (t_core.clj:8)
+    expected: (= 1 "I am a deftest expected result.")
+      actual: (not (= 1 "I am a deftest expected result."))
+    
+    >>> clojure.test summary:
+    Ran 1 tests containing 1 assertions.
+    1 failures, 0 errors.
+    >>> Midje summary:
+    FAILURE: 2 facts were not confirmed. 
 
-You can also dispense with deftests for new tests. For example, the output from this code:
+Notice that both kinds of tests are run, and that summary results are reported correctly for both.
 
-```clojure
-     (ns midje.util.m
-       (:use [clojure.test])
-       (:use [midje.sweet]))
-
-     (deftest my-test
-       (is (= 3 (+ 1 1))))
-
-     (fact "addition doesn't work on this planet"
-       (+ 1 1) => 3)
-```
-
-... will contain failures from both:
-
-     % lein test midje.util.m
-     FAIL at (m.clj:9)
-     Expected: 3
-       Actual: 2
-     Testing midje.util.m
-     FAIL in (my-test) (m.clj:6)
-      expected: (= 3 (+ 1 1))
-        actual: (not (= 3 2))
-     Ran 1 tests containing 1 assertions.
-     1 failures, 0 errors.
-
-Notice, though, that Midje failures (and successes) don't contribute to lein-test's summary line. So if you have a script that checks for "0 failures", it'll be misled. It should check for FAIL instead.
-
-The [[midje|Lein-midje]] leiningen plugin counts Midje results correctly, but it doesn't run clojure.test tests. Making it do so is on the [[roadmap]].
+I don't recommend rewriting existing tests unless you are already changing them for some other reason.
