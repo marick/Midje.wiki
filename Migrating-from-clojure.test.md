@@ -13,7 +13,7 @@ Leave those old tests alone and just add facts to your test files:
 ```clojure
      (ns my.test.ns
        (:use clojure.test)
-       (:use midje.sweet))
+       (:use midje.sweet))    ;; adding on...
 
      (deftest some-test ...)
      (deftest some-test ...)
