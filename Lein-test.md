@@ -27,3 +27,5 @@ The output looks as you'd expect if you were using `clojure.test`:
     4 failures, 0 errors.
     
 The above snippets were taken from a [[project|http://github.com/marick/Midje/tree/master/examples/sweet-examples/leiningen-test/]] that shows the use of lein test.
+
+The summary `lein test` prints won't contain information about Midje failures. Therefore, I recommend you use the [[lein midje]] plugin.
