@@ -20,7 +20,7 @@ The following searches for a subsequence:
 To succeed, `f`'s result must be (1) contiguous and (2) in the same order as in the `contains` clause. Here are examples:
 
 ```clojure
-     [3 4 5 700]  => (contains [4 5 700]) ; true
+     [3 4 5 700]   => (contains [4 5 700]) ; true
      [4 700 5]     => (contains [4 5 700]) ; false
      [4 5 'hi 700] => (contains [4 5 700]) ; false
 ```
@@ -80,7 +80,7 @@ However, it's required if you want to use checkers in the expected result:
 `just` is also useful if you don't care about order:
 
 ```clojure
-    [1 3 2] => (just [1 2 3] :in-any-order)
+    [1 3 2] => (just   [1 2 3] :in-any-order)
     [1 3 2] => (just #{1 2 3})
 ```
 
@@ -91,9 +91,9 @@ Midje won't complain if you use `:gaps-ok` with `just`, but it doesn't have any 
 `has-prefix` requires whatever matches the expected result to be at the beginning of the actual result:
 
 ```clojure
-    [1 2 3] => (has-prefix [1 2]) ; true
-    [1 2 3] => (has-prefix [2 1]) ; false - order matters
-    [1 2 3] => (has-prefix [2 1] :in-any-order) ; true
+    [1 2 3] => (has-prefix   [1 2]) ; true
+    [1 2 3] => (has-prefix   [2 1]) ; false - order matters
+    [1 2 3] => (has-prefix   [2 1] :in-any-order) ; true
     [1 2 3] => (has-prefix #{2 1}) ; true
 ```
 
