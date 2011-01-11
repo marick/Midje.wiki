@@ -1,5 +1,7 @@
 To check the facts in one or more namespaces, you can use `cake midje`. 
 
+## Howto
+
 By way of preparation, place [[this file|https://github.com/marick/Midje/raw/master/examples/cake-midje/tasks.clj]] as `tasks.clj` in your project's root directory. (Alternately, use one of the other two methods described in the [[cake documentation|https://github.com/ninjudd/cake]].)
 
 After that, you can type `cake midje` or `cake midje namespace...` to get this kind of output:
@@ -43,4 +45,6 @@ If your files have both Midje and clojure.test tests, both will be run:
 
 The `clojure.test` summary is separate from the Midje summary because the two tools count different things and count them differently.
 
-*Note: as of early January, 2011, `cake test` sometimes produces prints some failure output twice. I'm looking into that.*
+## Issues
+
+In Cake 0.6.0, it reloads changed source files before running every command. That include `midje cake`. To check facts, `midje cake` requires each file that might contain them (both source and tests). The result is that some files may be loaded twice, and some test failures may be printed twice. The summary counts will still be correct.
