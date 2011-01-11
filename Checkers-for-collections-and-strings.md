@@ -1,4 +1,4 @@
-*Available in 0.9*
+*Available in 0.9* *eliding brackets shorthand available in 1.0*
 
 Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
 
@@ -110,13 +110,26 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
      (f) => (has every? odd?)
 ```
 
-### singletons
+### Eliding brackets
 
-If your expected result is only a single element, you don't have to enclose it in a collection. The following two examples mean the same thing:
+Most often the expected result is a sequential collection. In that case, you can leave off the surrounding brackets. The following two are equivalent:
 
 ```clojure
-    (f) => (has-prefix [1])
-    (f) => (has-prefix 1)
+     (f) => (has-prefix [1 2] :in-any-order)
+     (f) => (has-prefix 1 2 :in-any-order)
+```
+
+You can't, however, leave off the brackets if you mean "a singleton list containing a collection". That is, these two are different:
+
+```clojure
+     (f) => (contains   #{1 2})    ; (f) contains 1 and 2, in any order.
+     (f) => (contains [ #{1 2} ] ) ; (f) contains the set #{1 2}
+```
+
+You can drop the brackets when you expect two or more collections, since that's unambiguous:
+
+```clojure
+     (f) => (contains #{1 2} #{3 4}) ; (f) contains two sets.
 ```
 
 ## "My function returns a string. What can I check?" 
@@ -173,6 +186,7 @@ Strings can be compared to individual characters or collections of characters.
      "s" => (just \s)
      "s" => (contains \s)
      "as" => (contains [\s \a] :in-any-order)
+     "as" => (contains \s \a :in-any-order) ; brackets can be dropped
      "afs" => (contains [\s \a] :in-any-order :gaps-ok)
 ```
 
@@ -218,15 +232,16 @@ Maps may also be represented with pairs or MapEntries:
 
 ```clojure
      (f) => (contains [ [:a 1] [:b 2] ])
+     (f) => (contains   [:a 1] [:b 2]  ) ; Brackets can be dropped.
 ```
 
-In contrast to examples above, a single pair (or MapEntry) is *not* interpreted as being in a list. Consider
+Although, as is shown just above, brackets can be dropped, don't do that if you wish to speak of a single map entry. Consider this:
 
 ```clojure
-      [ [:a :b] [1 2] ]   
+      (f) => (just [:a :b])
 ```
 
-Is this a single map entry whose key and value are both arrays? Or is it two map entries? Midje interprets it as two map entries.
+That's interpreted as "`f` contains two entries, `:a` and `:b`", not as "`f` contains a single key-value pair."
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
 
