@@ -1,4 +1,4 @@
-*Available in 0.9* *eliding brackets shorthand available in 1.0*
+*Available in 0.9*; *dropping brackets shorthand available in 1.0*
 
 Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
 
@@ -20,8 +20,8 @@ The following searches for a subsequence:
 To succeed, `f`'s result must be (1) contiguous and (2) in the same order as in the `contains` clause. Here are examples:
 
 ```clojure
-     [3 4 5 700] => (contains [4 5 700]) ; true
-     [4 700 5] => (contains [4 5 700]) ; false
+     [3 4 5 700]  => (contains [4 5 700]) ; true
+     [4 700 5]     => (contains [4 5 700]) ; false
      [4 5 'hi 700] => (contains [4 5 700]) ; false
 ```
 
@@ -35,15 +35,15 @@ The `:in-any-order` modifier loosens the second requirement:
 The `:gaps-ok` modifier loosens the first:
 
 ```clojure
-     [4 5 'hi 700] => (contains [4 5 700] :gaps-ok) ; true
+     [4 5 'hi 700]  => (contains [4 5 700] :gaps-ok) ; true
      [4 700 'hi' 5] => (contains [4 5 700] :gaps-ok) ; false because of bad order
 ```
 
 The two modifiers can be used at the same time:
 
 ```clojure
-     [4 700 5] => (contains [4 5 700] :gaps-ok :in-any-order) ; true
-     [4 5 'hi 700] => (contains [4 5 700] :in-any-order :gaps-ok) ; true
+     [4 700 5]         => (contains [4 5 700] :gaps-ok :in-any-order) ; true
+     [4 5 'hi 700]     => (contains [4 5 700] :in-any-order :gaps-ok) ; true
      [700 'hi 4 5 'hi] => (contains [4 5 700] :in-any-order :gaps-ok) ; true
 ```
 
@@ -110,19 +110,19 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
      (f) => (has every? odd?)
 ```
 
-### Eliding brackets
+### Dropping brackets
 
-Most often the expected result is a sequential collection. In that case, you can leave off the surrounding brackets. The following two are equivalent:
+Most often, the expected result can be described as a vector. In that case, you can leave off the surrounding brackets. The following two are equivalent:
 
 ```clojure
      (f) => (has-prefix [1 2] :in-any-order)
-     (f) => (has-prefix 1 2 :in-any-order)
+     (f) => (has-prefix  1 2  :in-any-order)
 ```
 
 You can't, however, leave off the brackets if you mean "a singleton list containing a collection". That is, these two are different:
 
 ```clojure
-     (f) => (contains   #{1 2})    ; (f) contains 1 and 2, in any order.
+     (f) => (contains   #{1 2}     ; (f) contains 1 and 2, in any order.
      (f) => (contains [ #{1 2} ] ) ; (f) contains the set #{1 2}
 ```
 
@@ -176,17 +176,17 @@ You can also use `has-prefix` and `has-suffix`:
 When a string is used to check a collection, it is applied to each element of the collection. The following two examples mean the same thing:
 
 ```clojure
-     ["1" "2" "3"] => (contains "f")
+     ["1" "2" "3"] => (contains   "f"  )
      ["1" "2" "3"] => (contains [ "f" ])
 ```
 
 Strings can be compared to individual characters or collections of characters. 
 
 ```clojure
-     "s" => (just \s)
-     "s" => (contains \s)
-     "as" => (contains [\s \a] :in-any-order)
-     "as" => (contains \s \a :in-any-order) ; brackets can be dropped
+     "s"   => (just \s)
+     "s"   => (contains \s)
+     "as"  => (contains [\s \a] :in-any-order)
+     "as"  => (contains  \s \a :in-any-order) ; brackets can be dropped
      "afs" => (contains [\s \a] :in-any-order :gaps-ok)
 ```
 
@@ -200,7 +200,7 @@ Note the the reverse is not true: you can't directly compare a collection of cha
 All string and character comparisons are case-sensitive. If you want case-insensitive comparisons, use regular expressions:
 
 ```clojure
-      "AB" =>  (just "ab") ; false
+      "AB" => (just "ab") ; false
       "AB" => #"(?i)ab" ; true
 ```
 
@@ -223,9 +223,9 @@ Note that you don't have to use a set on the right-hand-side. `:in-any-order` an
 ## "My function returns a map. What can I check?" 
 
 ```clojure
-     (f) => (contains {:a 1, :b 2})  ;; These two key-value pairs are allowed. Others may be present.
-     (f) => (contains {:a even?})  ;; :a must be present and have an even value.
-     (f) => (just {:a even? :b odd?})   ;; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
+     (f) => (contains {:a 1, :b 2})     ; These two key-value pairs are allowed. Others may be present.
+     (f) => (contains {:a even?})      ; :a must be present and have an even value.
+     (f) => (just {:a even? :b odd?}) ; The map may only have two entries, :a (whose value is even) and :b (whose value is odd)
 ```
 
 Maps may also be represented with pairs or MapEntries:
@@ -241,7 +241,7 @@ Although, as is shown just above, brackets can be dropped, don't do that if you 
       (f) => (just [:a :b])
 ```
 
-That's interpreted as "`f` contains two entries, `:a` and `:b`", not as "`f` contains a single key-value pair."
+That's interpreted as "`(f)` contains two entries, `:a` and `:b`", not as "`(f)` contains a single key-value pair."
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the *values* of the map:
 
