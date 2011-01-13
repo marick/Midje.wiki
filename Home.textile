@@ -42,5 +42,6 @@ h3. Variants
 
 h3. Project
 * [[Roadmap]]
-* [[Help Wanted]]
+* [[Help wanted]]
+* [[Error message improvements]]
 * [[Why is it called "Midje"?|Why Midje]]
