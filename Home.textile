@@ -1,4 +1,4 @@
-Features
+Features (Only [[Facts and prerequisites|facts]], [[Extended equality]], and [[Checkers]] are needed to get started.)
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
