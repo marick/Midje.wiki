@@ -26,6 +26,7 @@ Tips
 * [[More than one check per checker|Compound Checkers]]
 * [[Prerequisite functions that don't always return the same value|Using stateful functions]]
 * [[Line numbers in helper functions]]
+* [[Tabular tests]] Like clojure.test's `are`, for example.
 
 Future features
 * [[Recursive functions, multiple arglists, and multimethods]]
