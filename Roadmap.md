@@ -35,3 +35,10 @@
 * A way of marking individual facts as pending, rather than a whole fact statement. Perhaps
 
         (f 33) =someday=> 3
+
+* Typed metaconstants
+  A problem with metaconstants is that you can't say something like
+
+         (f ...n...) => (* 2 ...n...)
+
+  because `...n...`'s value is a symbol. It'd be nice if you could give it a type Integer, meaning it'd be assigned an arbitrary (random?) integer. 
