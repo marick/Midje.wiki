@@ -1,9 +1,13 @@
-Features (Only [[Facts and prerequisites|facts]], [[Extended equality]], and [[Checkers]] are needed to get started.)
+h3. Core features 
+
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
-   ** [[Chatty checkers]]: Checkers that explain more about a failure.
-   ** [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
+
+h3. Other features
+
+* [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
+* [[Chatty checkers]]: Checkers that explain more about a failure.
 * [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
 * [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
 * [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
@@ -11,7 +15,7 @@ Features (Only [[Facts and prerequisites|facts]], [[Extended equality]], and [[C
 * [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
 * [[Production mode]]: Preventing Midje code from being compiled into production code.
 
-Integration and migration
+h3. Integration and migration
 * [[Migrating from clojure.test]]
 * [[lein test]]: It works with Midje.
 * [[lein midje]]: It works better.
@@ -19,7 +23,7 @@ Integration and migration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
-Tips
+h3. Tips
 * [[not-called]]: Checking that functions are not called
 * [[Caching]]: Checking memoization and caching.
 * [[Top-down testing]]: "Programming by wishful thinking"
@@ -28,15 +32,15 @@ Tips
 * [[Line numbers in helper functions]]
 * [[Tabular tests]] Like clojure.test's `are`, for example.
 
-Future features
+h3. Future features
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
 
-Variants
+h3. Variants
 * [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
 
-Project
+h3. Project
 * [[Roadmap]]
 * [[Help Wanted]]
 * [[Why is it called "Midje"?|Why Midje]]
