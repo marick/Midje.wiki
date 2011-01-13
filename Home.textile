@@ -28,7 +28,6 @@ Tips
 * [[Line numbers in helper functions]]
 
 Future features
-* [[Roadmap]]
 * [[Recursive functions, multiple arglists, and multimethods]]
 * [[Testing inner functions]]
 
@@ -36,4 +35,7 @@ Variants
 * [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
 
-[[Why is it called "Midje"?|Why Midje]]
+Project
+* [[Roadmap]]
+* [[Help Wanted]]
+* [[Why is it called "Midje"?|Why Midje]]
