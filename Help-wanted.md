@@ -4,6 +4,12 @@ I welcome your help.
 
     * Some of the **minor features in the Issues list** might be a good place to start. That's especially true if they depend on Clojure's use of the JVM (protocols, for example), since I'm JVM-ignorant.
 
+    * The code that handles `(contains ... :in-any-order)` has a tricky constraint. Consider this fact:
+
+           ["123" "12" "1"] => (contains [#"1" #"2" #"3"] :in-any-order)
+
+      In a naive implementation, "123" would match #"1", "12" would match #"2", and then "1" would mismatch #"3". However, there's another order of matching that works (the reverse order). My slightly-less-naive implementation handles that. However, it's brute force and awfully inefficient. If you're an algorithms person, I bet you could do better. 
+
     * Midje was originally written to be compatible with Clojure 1.1, so it uses maps heavily instead of **new-fangled Clojure 1.2 data structures**. Maybe parts of it could benefit from them.
 
 * One of my long-term goals for Midje is that most **syntax errors** by users will be met by something more useful than "Argh! Fail! Here's 3000 lines of stack trace." **[[Error message improvements]]** could be added piecemeal, and be a way to learn the code.
