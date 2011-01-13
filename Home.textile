@@ -23,6 +23,12 @@ h3. Integration and migration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
+h3. Project
+* [[Roadmap]]
+* [[Help wanted]]
+* [[Error message improvements]]
+* [[Why is it called "Midje"?|Why Midje]]
+
 h3. Tips
 * [[not-called]]: Checking that functions are not called
 * [[Caching]]: Checking memoization and caching.
@@ -40,8 +46,3 @@ h3. Variants
 * [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
 * [[midje.unprocessed]]: No syntactic sugar.
 
-h3. Project
-* [[Roadmap]]
-* [[Help wanted]]
-* [[Error message improvements]]
-* [[Why is it called "Midje"?|Why Midje]]
