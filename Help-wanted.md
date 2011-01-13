@@ -6,6 +6,8 @@ One of my long-term goals for Midje is that most syntax errors by users will be 
 
 My days as an Emacs elisp hacker are far behind me. I'm not familiar with current conventions and helper libraries. I bet Midje-mode could be greatly improved, both in how it does what it does now, and by adding new features. My style is to work on tests in the source file, not in a separate test file, so it could probably be greatly improved for those with a different style. It does coexist with clojure-test mode, but awkwardly. (I used the same key bindings for similar functions, but clojure-test mode sometimes keeps hold of them when I'd expect it not to.) There are clojure-test mode features that could be ported over. 
 
+I'd love to see Midje support added to other IDEs/editors.
+
 Both `lein midje` and `cake midje` are fairly limited. There are probably abilities that `lein test` and `cake test` have that could be ported over. 
 
 There's a double-loading problem in cake - see the Issues section of the [[Cake-midje]] page.
