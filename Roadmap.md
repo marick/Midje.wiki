@@ -36,9 +36,22 @@
 
         (f 33) =someday=> 3
 
+# Wishlist
+
 * Typed metaconstants
   A problem with metaconstants is that you can't say something like
 
          (f ...n...) => (* 2 ...n...)
 
   because `...n...`'s value is a symbol. It'd be nice if you could give it a type Integer, meaning it'd be assigned an arbitrary (random?) integer. 
+
+* Reversible checkers.
+
+     ...movie... => has-favorite-actor?  ; instead of
+     (has-favorite-actor? ...movie...) => truthy
+
+     (recommendations) => (just ...movie...)  ; instead of 
+     (recommendations) => [...movie...]
+
+     
+
