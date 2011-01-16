@@ -23,6 +23,11 @@ h3. Integration and migration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
+h3. Videos
+* [[An introduction to Midje for clojure.test users||http://www.youtube.com/watch?v=a7YtkcIiLGI]]
+* [[An Emacs minor mode for Midje|http://www.youtube.com/watch?v=HK2HG9U3anA]]
+* [[Emacs code to jump to a particular location in a Clojure file|http://www.youtube.com/watch?v=EA7zjWNoB0I]]
+
 h3. Project
 * [[Roadmap]]
 * [[Help wanted]]
