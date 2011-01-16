@@ -1,3 +1,5 @@
+[[A short video|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
+
 I'm going to assume your test file looks like this:
 
 ```clojure
