@@ -1,6 +1,6 @@
 clojure-jump-to-file lets you put your cursor on a line that contains a filename/line-number, press a single keystroke, and jump to that line in that file.
 
-[Video](https://github.com/marick/Midje-videos/raw/master/jumping-to-location.mov)
+[Video](http://www.youtube.com/watch?v=EA7zjWNoB0I)
 
 The magic keypress is C-h j.
 
