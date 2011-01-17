@@ -36,6 +36,8 @@
 
         (f 33) =someday=> 3
 
+* XML/TAP format output, like this: [[https://github.com/arohner/lein-test-out]]
+
 # Wishlist
 
 * Typed metaconstants
