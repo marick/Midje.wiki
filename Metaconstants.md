@@ -1,18 +1,27 @@
-Were Midje a theorem prover, it could operate with statements like `for all integers i, (f i) < 3`. Since it is but a humble testing framework, it can only work with constants. However, you can make those constants look like variables with *metaconstants*, constant values that are about--or stand in for--a range of constant values. They have a particular notation in Midje:
+When designing, one of the things you have to decide is what to put off until later. The exact "shape" of the data is often a good thing to put off. Clojure helps you with that. You can decide you need to access elements of a collection in first-to-last order without having to settle on whether that collection is a list, a vector, or a lazy sequence. You can decide to write `(:key thing)` without deciding whether the `thing` is a map or a record. 
 
-    (fact (f ...integer...) => #(< % 3))
+More generally, you can invent the functions you need and worry later about which organization of data makes those functions easy to write and run fast enough (possibly tweaking your early decisions when "later" comes). We've known about this style of design for [a zillion years](http://en.wikipedia.org/wiki/Abstract_data_type). Why bring it up now?
 
-(You don't actually have to use three dots in metaconstants, just so long as you have at least one on either side.)
+It's because things break down when it comes to tests. Tests require real data---constant, completely defined values for the code to operate on. That can force you to make decisions earlier than you might like. And, especially as the data gets complicated (maps of sequences of maps...), tests take longer to write and update.
 
-Metaconstants play an important role in deferring decisions. Here, for example, is a fact that has to do with historical medical procedures:
+**Metaconstants** help with that problem. They let you say to the test "this symbol here---it *stands in for* the constant data you'd otherwise expect. Instead of calling actual functions on that data, I'll tell you what those functions would have returned if they'd been called for real. Use those values." 
 
-    (fact
-       (key-dates (procedures)) => {"bleeding" 1738, "cupping" 532}
+As an example, suppose I were working on a program to decide for me what movie to watch this weekend. Some of my program's rating should depend on those of my favorite critics, but I also want to bump the rating up a bit if the movie has one of my favorite actors in it. Here's a test:
+
+```clojure
+     (fact
+       (my-rating ...movie...) => (roughly (* 3 1.2))
        (provided
-           (procedures) => [...bleeding... ...cupping...]
-           (print-name ...bleeding...) => "bleeding"
-           (print-name ...cupping...) => "cupping"))
+         (critical-rating ...movie...) => 3
+         (has-favorite-actor? ...movie...) => truthy))
+```
 
-I've put off saying anything about the argument to `key-dates` except that it's a sequence of *somethings* that can usefully have `print-name` applied to them. I'll be able to code for a long time without committing to any particular data structure for procedures.
+Here, `...movie...` is a metaconstant. The only way the test restricts the real data is to declare that `critical-rating` and `has-favorite-actor?` must apply to it. You could use anything as a standin---in Ruby, I use strings---but I like the way the metaconstants stand out.
 
-It's common for metaconstants to be, essentially, the name of a type (`...procedure...`) and have the prerequisites of facts that mention it be... constraints on?... requirements for?... hints about?... an API for?... that type.
+The only special property of metaconstants is that Midje will define them for you when it sees them in your test. You don't need to write something like this before the test:
+
+```clojure
+     (def ...movie... "...movie...")
+```
+
+Midje considers any symbol beginning and ending with a period as a metaconstant. So if three dots are too garish for you, use can use one or two.
