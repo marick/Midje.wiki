@@ -1,5 +1,3 @@
-*Available in 0.9*; *dropping brackets shorthand available in 1.0*
-
 Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
 
 These checkers can be nested to form checks of tree-like structures.
@@ -250,3 +248,28 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
 ```
 
 `:in-any-order` and `gaps-ok` have no meaning for maps.
+
+## "My function returns a record. What can I check?" 
+
+Records can be compared to either records of the same type or to maps. A record means you want to check the type as well as the key-value pairs. A map means any type that has the specified key-value pairs is OK.
+
+```clojure
+     (defrecord AB [a b])
+     (defrecord AB-different-class [a b])
+
+     (facts "about comparing records to records"
+        (AB. 1 2) => (just (AB. 1 2))                      ; true.
+        (AB-different-class. 1 2) => (just (AB. 1 2))   ; false: types do not match.
+        (AB. 1 2) => (just (AB. odd? even?))              ; true: Checkers are used when found as record values.
+        (assoc (AB. 1 2) :c 3) => (contains (AB. 1 2)))  ; true: Left-hand side is still an AB.
+
+     (facts "about comparing records to maps"
+        (AB. 1 2) => (contains {:a 1})                   ; true because record type is ignored.
+        (AB. 1 2) => (just {:a odd?, :b even?}))         ; true
+```
+
+Records can be compared to map entries, using the same rules as for maps:
+
+```clojure
+      (fact (AB. 1 2) => (just [[:a 1] [:b 2]]))
+```
