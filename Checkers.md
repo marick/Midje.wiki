@@ -39,6 +39,10 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
   Use `exactly` when you want to talk about a particular function as a value, rather than applying it as a checker.
 
+* **(roughly** *number* *range* **)** [in versions > 1.0.1]
+
+  True if the actual value is within `number` ± the `range`. If `range` is not given, it's taken to be 1/1000th of `number`. 
+
 * **(throws** *class* *message* **)**
 
    `fact (explosion) => (throws Exception "boom!")`
