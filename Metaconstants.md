@@ -1,3 +1,5 @@
+(A [[video|http://www.vimeo.com/19404746]] that uses metaconstants)
+
 When designing, one of the things you have to decide is what to put off until later. The exact "shape" of the data is often a good thing to put off. Clojure helps you with that. You can decide you need to access elements of a collection in first-to-last order without having to settle on whether that collection is a list, a vector, or a lazy sequence. You can decide to write `(:key thing)` without deciding whether the `thing` is a map or a record. 
 
 You can also make up your own functions that have to work with your as-yet-undefined data structure. Below, I'll show an example of movie data. Instead of saying what a "movie" is, I'll just say it's something that works with the functions `has-favorite-actor?` and `critics-rating`. I'll worry later about what organization of data makes those functions easy to write and run fast enough (accepting that the need for speed might force me to invent different functions). 
