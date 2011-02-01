@@ -1,3 +1,5 @@
+([[Video|http://www.vimeo.com/19404746]])
+
 In Midje's [[readme|https://github.com/marick/Midje/blob/master/README.md]], I showed this fact:
 
       (fact
