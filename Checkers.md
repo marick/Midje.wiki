@@ -4,25 +4,7 @@ Midje [[Facts]] can have functions on the right-hand side of assertions. Like th
     (fact (f 33) => even?)
 ```
 
-The function is called with the result of the left-hand side. Checkers can also be used to check which arguments apply when trying to match a prerequisite. In versions of Midje up through 1.0.x, that's done by simply using the function:
-
-```clojure
-    (fact 
-      (f 33) => 3
-      (provided
-         (g even?) => 3))  ;; 3 is returned anytime g is called with an even argument.
-```
-
-In later versions of Midje, the behavior has changed. The behavior of cases like `(filter even? collection) => [true false]`) was too surprising. Only functions that have been specifically tagged as being checkers are so treated within prerequisites. This example shows tagging:
-
-```clojure
-    (fact 
-      (f 33) => 3
-      (provided
-         (g (as-checker even?)) => 3))  ;; 3 is returned anytime g is called with an even argument.
-```
-
-You don't have to tag predefined checkers or ones you [[define yourself|Defining Checkers]].
+The function is called with the result of the left-hand side. 
 
 The rest of this page describes the simpler predefined checkers. See also [[checkers for collections and strings]].
 
