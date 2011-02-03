@@ -1,17 +1,3 @@
-# 1.0.0
-
-* Allow, where unambiguous, collection checkers to have multiple element arguments:
-
-      (just 1 2 3) ;; same as...
-      (just [1 2 3])
-
-* Caught exceptions contain some guess about where they came from, rather than just
-      {"this Throwable was captured by midje:" #<Error java.lang.Error: If {:a 1} is a map, [{:a 1}] should be too.>}
-
-* `lein midje` runs clojure.test `deftests` and integrates the results into the summary.
-
-* `cake midje` 
-
 # 1.1
 
 * Some notation that eliminates this:
