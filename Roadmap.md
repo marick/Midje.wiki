@@ -24,6 +24,8 @@
 
 * XML/TAP format output, like this: [[https://github.com/arohner/lein-test-out]]
 
+* Colorized test output, perhaps using Lazytest's runners.
+
 # Wishlist
 
 * Typed metaconstants
