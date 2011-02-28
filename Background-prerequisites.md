@@ -3,18 +3,18 @@ Background prerequisites are a way of describing default prerequisites so that y
 ##The short version##
 
 ``` clojure
-      (fact
-         (against-background (f 1) => 2 ...)     ; as in a #'provided clause
-         (function-that-may-call-f 2) => 33
-         ....)
+     (fact
+       (against-background (f 1) => 2 ...)     ; as in a #'provided clause
+       (function-that-may-call-f 2) => 33
+       ....)
 
      (against-background [(f 1) => 2 ...]
-         (fact ...)         ; the background prerequisites optionally apply to each fact.
-         (fact ...)
-         ....
-
-       (background (f 1) => 2) ; applies to the rest of the file.
+       (fact ...)         ; the background prerequisites optionally apply to each fact.
        (fact ...)
+       ....)
+
+     (background (f 1) => 2) ; applies to the rest of the file.
+     (fact ...)
 ```
 ##Details##
 
