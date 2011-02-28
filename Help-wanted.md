@@ -4,6 +4,20 @@ I welcome your help.
 
     * Some of the **minor features in the Issues list** might be a good place to start. That's especially true if they depend on Clojure's use of the JVM (protocols, for example), since I'm JVM-ignorant.
 
+    * A tabular format would probably be a relatively easy way to dive into the code. I'm thinking of this format:
+
+             (fact-table "temperature conversions"
+               (de-anachronize fahrenheit) => (roughly celsius 1.0)
+               [fahrenheit celsius]  
+                  32         0   
+                  70        21
+                  85        29     "Min. temperature for iguanas to digest properly"
+                  90        32
+                 100        38
+                 212       100 )
+
+       The challenge would be getting the line numbers close to right (using existing mechanism), and it would have to obey per-fact and per-check "background" (setup/teardown).
+
     * The code that handles `(contains ... :in-any-order)` has a tricky constraint. Consider this fact:
 
            ["123" "12" "1"] => (contains [#"1" #"2" #"3"] :in-any-order)
