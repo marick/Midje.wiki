@@ -13,7 +13,7 @@ Background prerequisites are a way of describing default prerequisites so that y
          (fact ...)
          ....
 
-       (against background (f 1) => 2) ; applies to the rest of the file.
+       (background (f 1) => 2) ; applies to the rest of the file.
        (fact ...)
 ```
 ##Details##
