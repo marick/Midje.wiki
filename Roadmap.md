@@ -10,7 +10,7 @@
 
 * A [[=streams=>|using stateful functions]] notation
 
-* [[Folded prerequisites]] that work on more than one argument (but still only on one).
+* [[Folded prerequisites]] that work on more than first argument (but still only on one).
 
 # Unscheduled
 
