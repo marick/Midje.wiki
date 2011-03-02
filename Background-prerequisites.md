@@ -21,7 +21,7 @@ Background prerequisites are a way of describing default prerequisites so that y
 Here's a silly little function to illustrate the idea:
 
 ``` clojure
-    (defn ready
+    (defn ready []
        (and (pilot-ready) (copilot-ready) (flight-engineer-ready)))
 ```
 
