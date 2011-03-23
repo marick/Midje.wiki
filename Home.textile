@@ -7,7 +7,7 @@ h3. Core features
 h3. Other features
 
 * More about facts
-    ** [[=not=> and =deny=>|Negating arrows]]: A convenient way to describe what's *not* true. 
+    ** [[Negating arrows]]: A convenient way to describe what's *not* true. 
     ** [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them.
 * More about checkers
     ** [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
