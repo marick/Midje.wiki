@@ -17,7 +17,40 @@ That's less clear than I like, so Midje can also do this:
 
 That "folds" together the two earlier prerequisites into one. When a fact is checked, the folded prerequisite becomes two prerequisites that are individually checked. If `no-exclusions` doesn't use `procedures`, you'll get a message about that. If it doesn't apply `procedure-names` to the result of `(procedures)`, you'll get a message about that. The message will say that `procedure-names` was never given the value of the [[metaconstant||Metaconstants]] `...procedures-value-1...`. Both messages would refer to the line number of the folded procedure.
 
-Currently, the inner function must be the first argument to its caller. 
+Before version 1.1-preview-3, the inner function had to be the first argument to its caller. With that version:
+
+* the inner function can be any argument.
+```clojure
+       (provided (procedure-names "core" (procedures 9)) => ...))
+```
+* there can be more than one inner function.
+```clojure
+       (provided (procedure-names (procedures) (country-code)) => ...))
+```
+* inner functions can be nested within inner functions.
+```clojure
+       (provided (procedure-names (procedures (veterinary (core 1)))) => ...))
+```
+* inner functions can be repeated. 
+```clojure
+       (provided 
+          (procedure-names (procedures)) => ...
+          (pricing (procedures)) => ...)
+```
+
+## Don't duplicate manually what's done automatically
+
+Since Midje creates a prerequisite for each inner function, something like the following doesn't make sense:
+
+```clojure
+(fact
+ (oopsie 1) => 2
+ (provided
+   (h 1) => 8        ; Make (h 1) produce 8.
+   (f (h 1)) => 2))  ; Make (h 1) produce something like ...h-value-1...
+```
+
+One of the two prerequisites won't be used, so the fact will fail.
 
 ## A note on checkers
 
