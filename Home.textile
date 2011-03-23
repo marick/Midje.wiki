@@ -6,16 +6,18 @@ h3. Core features
 
 h3. Other features
 
-* More on checkers
+* More about facts
+    ** [[=not=> and =deny=>|Negating arrows]]: A convenient way to describe what's *not* true. 
+    ** [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them.
+* More about checkers
     ** [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
     ** [[Chatty checkers]]: Checkers that explain more about a failure.
     ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
 * [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
-* More on prerequisites
+* More about prerequisites
     ** [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
     ** [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
     ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
-* [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them.
 * [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
 * [[Production mode]]: Preventing Midje code from being compiled into production code.
 
