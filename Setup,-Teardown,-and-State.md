@@ -117,7 +117,7 @@ In addition to `:facts` and `:checks`, you can also use `:contents`. Suppose you
 You can also use `:contents` in a `background` that applies to the whole file, like this:
 
 ```clojure
-    (against-background (before :contents (...code...)))
+    (background (before :contents (...code...)))
 ```
 
 This is exactly the same thing as executing the code directly, except that the execution doesn't happen if you're in [[production mode]]. 
