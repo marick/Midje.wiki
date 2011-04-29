@@ -1,5 +1,3 @@
-This description is valid for Midje 0.8.1 and following.
-
 ## The short version
 
 Read *thing-wrapped* as `:checks`, `:facts`, or `:contents`. Note these are all keys. They're explained below.
@@ -59,14 +57,14 @@ The following defines setup for each fact that follows it in the file. An atom i
 
 ```clojure
      (background (before :facts (swap! my-atom (constantly 0)))
-                        (around :facts (sql/with-connection db ?form)))
+                  (around :facts (sql/with-connection db ?form)))
 ```
 
 The same can be done to a selected group of facts by wrapping them with `against-background`:
 
 ```clojure
      (against-background [ (before :facts (swap! my-atom (constantly 0)))
-                                     (around :facts (sql/with-connection db ?form))) ]
+                              (around :facts (sql/with-connection db ?form))) ]
          (fact...)
          (fact ....)
 ```
@@ -128,7 +126,7 @@ You can think of all of this as doing a kind of macroexpansion. Consider this se
 
 ```clojure
       (background (around :facts (let [x 1] ?form))
-                         (around :checks (let [y (+ x 2)] ?form)))
+                   (around :checks (let [y (+ x 2)] ?form)))
       (fact (+ x y) => 3))
 ```
 
@@ -160,7 +158,7 @@ The following works:
 
 ```clojure
       (background (around :facts (sql/with-connection db ?form))
-                         (before :facts (create-country-table) :after (sql/drop-table :countries)))
+                   (before :facts (create-country-table) :after (sql/drop-table :countries)))
 
       (deftest different-types-of-insertion
          (fact "easiest for typing"
@@ -180,8 +178,8 @@ Since both [[default prerequisite facts|Background-prerequisites] and state wrap
 
 ```clojure
       (background (around :facts (sql/with-connection db ?form))
-                         (gerund ...verb...) => 33)
+                    (gerund ...verb...) => 33)
 ```
 
  
-If you want to play games with background prerequisites referring to variables set up by wrappers, consider the background prerequisites to be scoped with `:checks`
+If you want to play games with background prerequisites referring to variables set up by wrappers, consider the background prerequisites to be scoped with `:facts`
