@@ -19,6 +19,7 @@ h3. Other features
     ** [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
     ** [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
     ** [[Using stateful functions as prerequisites]]
+    ** [[Specifying call counts]]: Saying the function-under-test calls another function N times.
     ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
 * [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
 * [[Production mode]]: Preventing Midje code from being compiled into production code.
@@ -44,12 +45,10 @@ h3. Project
 * [[Why is it called "Midje"?|Why Midje]]
 
 h3. Tips
-* [[not-called]]: Checking that functions are not called
 * [[Caching]]: Checking memoization and caching.
 * [[Top-down testing]]: "Programming by wishful thinking"
 * [[More than one check per checker|Compound Checkers]]
 * [[Line numbers in helper functions]]
-* [[Tabular tests]]: Like clojure.test's `are`, for example.
 
 h3. Future features
 * [[Recursive functions, multiple arglists, and multimethods]]
