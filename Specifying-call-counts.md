@@ -1,3 +1,5 @@
+*This feature is experimental. It's available in 1.2-alpha2.*
+
 Since most Clojure functions always return the same value for the same arguments, Midje (by default) doesn't care how often a function-under-test calls its prerequisites. For example, in the following `called` is called three times. That's fine by Midje: as long as a prerequisite is called at least once, it checks out.
 
 ```clojure
@@ -45,3 +47,16 @@ Prerequisites don't just say that a function was called. They say that it was ca
        (provided
          (called anything) => 1 :times even?))
 ```
+
+## Describing that a function is not called
+
+One of the common uses of `:times` is to claim that a prerequisite is never called. In that case, the notation is slightly awkward:
+
+```clojure
+    (fact
+      ....
+      (provided
+        (called anything) => 1 :times 0))
+```
+
+This says that the function-under-test does not call `called`, but _if it did_, `called` would produce 1. That's silly, but it's an unfortunate consequence of how focused Midje is on arrows.
