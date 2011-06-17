@@ -48,7 +48,7 @@ Prerequisites don't just say that a function was called. They say that it was ca
          (called anything) => 1 :times even?))
 ```
 
-## Describing that a function is not called
+## Claiming that a function is not called
 
 One of the common uses of `:times` is to claim that a prerequisite is never called. In that case, the notation is slightly awkward:
 
