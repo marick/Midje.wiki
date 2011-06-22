@@ -1,10 +1,10 @@
-Midje-mode is a minor mode that adds onto SLIME. It aims to provide a tight 
+[Midje-mode](https://github.com/dnaumov/midje-mode) is a minor mode that adds onto SLIME. It aims to provide a tight 
 feedback loop between writing tests ("facts") and the code that passes them. 
 It tries to conserve your attention by putting facts, code, and output of the interpreter all in the same buffer.
 
 [A video](http://www.youtube.com/watch?v=HK2HG9U3anA) 
 
-To use midje-mode, put the contents of the [emacs directory](http://github.com/marick/Midje/tree/master/emacs/) somewhere where your emacs can find it, then add this to .emacs:
+To use midje-mode, put the contents of the [emacs directory](https://github.com/dnaumov/midje-mode) somewhere where your emacs can find it, then add this to .emacs:
 
     (require 'clojure-mode)
     (add-to-list 'auto-mode-alist '("\\.clj$" . clojure-mode))
