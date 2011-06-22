@@ -4,7 +4,9 @@ It tries to conserve your attention by putting facts, code, and output of the in
 
 [A video](http://www.youtube.com/watch?v=HK2HG9U3anA) 
 
-To use midje-mode, put the contents of the [emacs directory](https://github.com/dnaumov/midje-mode) somewhere where your emacs can find it, then add this to .emacs:
+To use midje-mode, put the contents of the [download](https://github.com/dnaumov/midje-mode/zipball/master) somewhere where your emacs can find it. Or, if you use [el-get](https://github.com/dimitri/el-get), just add `midje-mode` to your `el-get-sources`.
+
+Here's a sample of what you might add to your `.emacs` file:
 
     (require 'clojure-mode)
     (add-to-list 'auto-mode-alist '("\\.clj$" . clojure-mode))
