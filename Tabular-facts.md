@@ -78,6 +78,6 @@ You can have many checks within the `fact`. (That is, you're not limited to a si
 `tabular` is a macro whose arguments should look like this:   
 (tabular _target-form_ & _headers+values_)
 
-The header consists of 0 or more _?-variables_. The remaining values must be an even multiple of the number of ?-variables; you can consider them divided into _rows_.
+The header consists of 0 or more _?-variables_. The remaining values must be a whole-number multiple of the number of ?-variables; you can consider them divided into _rows_.
 
 `tabular` expands _number-of-rows_ copies of its target-form, each with the ?-variables substituted with their corresponding row values. A ?variable can appear more than once in the target-form. It's not an error if a ?-variable doesn't appear in the target-form.
