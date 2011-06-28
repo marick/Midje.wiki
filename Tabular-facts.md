@@ -39,6 +39,19 @@ In case of a failure, the line number points to the check (the arrow form), as u
              Actual result: false
          Checking function: truthy
 ```
+## Alternate Syntax
+
+In a nod to Groovy's [Spock](http://code.google.com/p/spock/) test framework, vertical bars are treated as white space (like commas are throughout Clojure) and `:where` can be used to separate the fact from the table of substitutions:
+
+```clojure
+(tabular
+ (fact 
+   (inc ?int) => ?expected)
+ :where
+ | ?int | ?expected  
+ |   1  |    2        
+ |   2  |    4        )
+```
 
 ## Details
 
