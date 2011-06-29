@@ -1,8 +1,9 @@
 # 1.2
 
 * Tabular facts (Done)
-* Describe how often prerequisites can be called.
-* `fact`'s return value is appropriately true or false.
+* Describe how often prerequisites can be called. (Done)
+* `fact`'s return value is appropriately true or false. (Done)
+* Protocol functions can be used in prerequisites. (Done)
 
 # Unscheduled
 
