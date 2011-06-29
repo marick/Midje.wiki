@@ -29,7 +29,7 @@ By way of example, suppose you've decided to do arithmetic without using the bui
 The sensible thing to do now would be to decide how to represent a number *n*. One way would be to say that *n* is a list of *n* nils, so that:
 
 * `pzero?` is `empty?`
-* `psuccessor` is `(partial cons)`
+* `psuccessor` is `(partial cons nil)`
 * ... and so on.
 
 But let's say you want to see how far you can get without deciding on a representation. You proceed with this record:
@@ -62,7 +62,7 @@ That fails, as expected:
         Expected: #:behaviors.t-protocols.Peano{:representation ...n...}
           Actual: :unfinished
 
-Code that should make this pass looks like this:
+Code that should make that pass looks like this:
 
 ```clojure
   (padd [this that]
