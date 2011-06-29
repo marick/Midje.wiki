@@ -9,4 +9,30 @@ So: if you make a mistake typing a Midje form, and you had to puzzle to figure o
     (fact (disassemble-folded original => [original])) ; typo
     (fact (disassemble-folded original) => [original]) ; correct
 
-Perhaps some message complaining that an => was observed in an odd place? But will have to take care not to break a zillion of Midje's own tests.
+Perhaps some message complaining that an => was observed in an odd place? But will have to take care not to break a zillion of Midje's own tests. *Later: As far as I can tell, it would be very hard, if not impossible, to avoid giving false warnings*
+
+--------------
+
+This makes sense:
+
+```clojure
+(fact (f 3) => zero?)
+```
+
+Because of that, I often find myself putting checkers on the right side of prerequisites:
+
+
+```clojure
+(fact 
+   (f 3) => zero?)
+   (provided
+      (g 3) => zero?))
+```
+
+That doesn't do what I expect. It should be
+
+```clojure
+     (zero? (g 3)) => true
+```
+
+But, once again, the problem is that sometimes you would want a prerequisite to return a function. (Mark that case with `exactly`? Only complain about checkers on the right-hand side?)
