@@ -44,7 +44,7 @@ But let's say you want to see how far you can get without deciding on a represen
   (pmult [this that] :unfinished))
 ```
 
-Your next step is to state a fact about `psuccessor`:
+Your next step is to state a fact about `padd`:
 
 ```clojure
 (fact
@@ -89,3 +89,14 @@ To fix this, you have to use a special version of `defrecord`:
 
 `defrecord-openly` is defined in namespace `midje.open-protocols`. You must `use` it in addition to `midje.sweet`.
 
+## Details
+
+The example above shows a fact about one protocol function (`padd`) that uses a prerequisite fact for another (`pzero`). The same would be true if `padd` were defined outside the `defrecord`:
+
+```clojure
+(defrecord Peano [representation] ...)
+
+(defn padd [number1 number2] ...)
+```
+
+Even in the outside function, a protocol function can't be replaced unless you use `defrecord-openly`.
