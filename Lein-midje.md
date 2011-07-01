@@ -1,4 +1,4 @@
-Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, add a Midje plugin to Leiningen. The following makes it available to all your projects:
+Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, add the [Lein-Midje plugin](https://github.com/marick/lein-midje) to Leiningen. The following makes it available to all your projects:
 
       $ lein plugin install lein-midje 1.0.0
 
@@ -22,3 +22,4 @@ You can then get this sort of summary:
 If, as I do, you like using facts as annotations in your source code, you'll be happy to know that `lein midje` also checks any facts in the `src` directory.
 
 If your tests also contain `clojure.test` deftests, they'll be run, you'll get detailed failure information, and the end of the output will show the usual `clojure.test` summary. It'll be separate from the Midje summary because Midje doesn't make the same distinctions as `clojure.test` does (between errors and failures and between checks and tests).
+
