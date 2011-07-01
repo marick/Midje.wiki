@@ -1,17 +1,23 @@
-Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, add a Midje plugin to Leiningen. Place [[this file|https://github.com/marick/Midje/raw/master/leiningen/midje.clj]] in `leiningen/midje.clj` under your project root directory, as shown [[in this example|http://github.com/marick/Midje/tree/master/examples/leiningen-midje/]].
+Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, add a Midje plugin to Leiningen. The following makes it available to all your projects:
+
+      $ lein plugin install lein-midje 1.0.0
+
+Or you can include it in a single project's `project.clj`:
+
+```clojure
+      :dev-dependencies [[lein-midje "1.0.0"]])
+```
 
 You can then get this sort of summary:
 
-    $ lein midje leiningen-midje.t-core
-    FAIL for (t_core.clj:10)
-    You claimed the following was needed, but it was never used:
-    (g 1)
-    FAIL at (t_core.clj:8)
-    Expected: 1
-      Actual: nil
-    FAILURE: 2 facts were not confirmed. 
-
-(Notice that a single `fact` statement is counted as containing two unconfirmed facts: one that the function-under-test didn't return the right value, and the other that it doesn't use a prerequisite fact you claimed it required.)
+     $ lein midje
+     FAIL at (core.clj:7)
+         Expected: 1
+           Actual: 2
+     FAIL at (timecop.clj:5)
+         Expected: 3
+           Actual: 2
+     FAILURE: 2 facts were not confirmed. 
 
 If, as I do, you like using facts as annotations in your source code, you'll be happy to know that `lein midje` also checks any facts in the `src` directory.
 
