@@ -86,6 +86,17 @@ They obey [[background prerequisites]], [[setup, teardown, and state]], and so o
 
 You can have many checks within the `fact`. (That is, you're not limited to a single arrow.)
 
+As of 1.2-alpha5, `tabular` can take a doc string:
+
+```clojure
+     (tabular "increment works"
+      (fact (inc ?int) => ?int)
+      ?int
+      1)
+```
+
+This is convenient when using `M-x midje-hide-facts` in [[Midje mode]].
+
 ## How it works
 
 `tabular` is a macro whose arguments should look like this:   
