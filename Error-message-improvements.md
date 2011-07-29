@@ -35,4 +35,19 @@ That doesn't do what I expect. It should be
      (zero? (g 3)) => true
 ```
 
-But, once again, the problem is that sometimes you would want a prerequisite to return a function. (Mark that case with `exactly`? Only complain about checkers on the right-hand side?)
+But, once again, the problem is that sometimes you would want a prerequisite to return a function. (Mark ---that case with `exactly`? Only complain about checkers on the right-hand side?)
+
+---------------
+
+```clojure
+
+(defn f [n])
+(unfinished g)
+
+(fact
+  (let [something 'some-value]
+    (f [3]) => 3
+    (against-background (g 3) => 3))) ;; incorrectly within the let body instead of at top level
+```
+
+Error message is "This doesn't look like part of a background: [midje.semi-sweet/expect (g 3) => 3 :position (midje.util.file-position/line-number-known 1)]"  Which is not as helpful as it could be.
