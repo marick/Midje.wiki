@@ -14,7 +14,7 @@ A single `fact` can have multiple clauses:
        (* 1 1) => 1)
 ```
 
-(You can use "facts" if you prefer.) To distinguish these clauses from the whole `fact` expression, we'll call them *assertions*.
+(You can use `facts` if you prefer.) To distinguish these clauses from the whole `fact` expression, we'll call them *assertions*.
 
 Facts can have documentation strings, though nothing is done with them yet.
 
@@ -40,7 +40,7 @@ The right-hand-side of an assertion can be a function:
     (fact 1 => odd?)
 ```
 
-The result of evaluating the left-hand-side is passed as the single argument to the right-hand-side function. The fact "checks out" if the result of the function is anything other than `false` or `nil`. Midje comes with some predefined [[Checkers]].
+The result of evaluating the left-hand-side is passed as the single argument to the right-hand-side function. The assertion "checks out" if the result of the function is anything other than `false` or `nil`. Midje comes with some predefined [[Checkers]].
 
 Often, one fact will depend on another. Here's a way of saying that:
 
@@ -51,6 +51,6 @@ Often, one fact will depend on another. Here's a way of saying that:
             (animals) => ["cow" "horse"]))
 ```
 
-The expressions within the `provided` clause apply to the previous assertion. They're called *prerequisites*. Prerequisites let you program top-down, implementing `animal-set` before worrying about the implementation of `animals`. 
+The expressions within the `provided` clause apply to the previous assertion. They're called *prerequisites*. Prerequisites let you program [[top-down|Top-down testing]], implementing `animal-set` before worrying about the implementation of `animals`. 
 
 For more examples of facts, see [[the sweet examples|http://github.com/marick/Midje/blob/master/examples/basic/test/basic/core_test.clj]].
