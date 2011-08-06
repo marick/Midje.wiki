@@ -2,7 +2,7 @@ _This is an experimental feature in Midje 1.3-alpha1 and after._
 
 ##Short version
 
-[[Metaconstants]] can be assigned values that are accessed in the normal way for a map or record:
+[[Metaconstants]] can be assigned values that are accessed as if the metaconstant were a map or record:
 
 ```clojure
 (fact 
@@ -75,7 +75,7 @@ Here's what you can rely on within `f`:
 
 * `keys`, `values`, `contains?`, `map`, and `reduce` all work in the normal way. 
 
-* * `assoc` and `merge` work, but they produce maps as their output, rather than a new instance of the metaconstant with the same name. (It seems creepy for one name to refer to different values.)
+* `assoc` and `merge` work, but they produce maps as their output, rather than a new instance of the metaconstant with the same name. (It seems creepy for one name to refer to different values.)
 
 * Two metaconstants with different names are equal iff their contents are equal. I think it's dubious to depend on that, though. Metaconstants are supposed to be _partial_ descriptions of the real structure. That's why the arrow you use to create them is called `=contains=>`. Once this fact checks out, what will happen when real objects with more content get passed to the function? Remember: in Clojure, unless you go to some lengths to avoid it, equality checks compare all fields, not just the ones you mentioned in your facts.
 
@@ -111,6 +111,26 @@ Here's what you can rely on within `f`:
     (provided ..m.. => {:a 1})           ; =contains=> is required
     ```
 
-* M
+* Don't write this:
 
-(...foo... m)
+    ```clojure
+    (fact
+      (..m.. 1) => 2   ; <== oops
+      (provided
+        ..m.. =contains=> {1 2}))
+    ```
+
+    Clojure's reader will transform the `oops` line into this:
+
+    ```clojure
+      (. .m.. 1) => 2
+    ```
+
+    Hilarity ensues. A metaconstant symbol can't be used in the functional position.
+
+* To create a metaconstant without relying on Midje's behind-the-scenes interpretation of a `..name..`:
+
+    ```clojure
+         (:import midje.ideas.metaconstants.Metaconstant))
+         (Metaconstant. '...name... {:key "value"}) 
+    ```
