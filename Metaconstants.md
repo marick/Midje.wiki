@@ -31,6 +31,24 @@ Here's an implementation that passes the test:
 
 You can see that the metaconstants and the implementation's variables are at the same level of abstraction.
 
+### An alternate notation
+
+As of Midje 1.3-alpha2, metaconstants can also be surrounded with dashes as in `--metaconstant--`. Although I prefer the dot notation, dashes allow metaconstants to stand in for functions:
+
+```clojure
+(fact 
+  (function-under-test --f-- [1 2 3]) => 8
+  (provided
+    (--f-- 1 2 3) => 8))
+```
+
+If `--f--` were named `..f..`, the Clojure reader would interpret the last line above as an attempted method call:
+
+```clojure
+You type:  (..f.. 1 2 3) => 8))
+You get:   (. .f.. 1 2 3) => 8))
+```
+
 ### Details
 
 * In the above example, there's no need for `critics-rating` and `has-favorite-actor?` to be implemented before you check the fact. You can see more about that style in [[top-down testing]].
