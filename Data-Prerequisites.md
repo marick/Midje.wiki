@@ -1,4 +1,4 @@
-_This is an experimental feature in Midje 1.3-alpha1 and after._
+_This is an experimental feature in Midje 1.3-alpha2 and after._
 
 ##Short version
 
@@ -20,6 +20,8 @@ You can also use these *data prerequisites* with [[against-background|background
   (contains? ..m.. :a) => truthy
   (contains? ..m.. :c) => falsey)
 ```
+
+Use data prerequisites when you want to describe code that acts on containers that contain _at least_ particular key-value pairs. Like all metaconstants, data prerequisites are used when you want to say _just enough_ to make facts true and leave other information to be described later or or elsewhere. 
 
 ##The longer version
 
@@ -75,9 +77,9 @@ Here's what you can rely on within `f`:
 
 * `keys`, `values`, `contains?`, `map`, and `reduce` all work in the normal way. 
 
-* `assoc` and `merge` work, but they produce maps as their output, rather than a new instance of the metaconstant with the same name. (It seems creepy for one name to refer to different values.)
+* `assoc` and `merge` do not work. (What would the name of the resulting metaconstant be?)
 
-* Two metaconstants with different names are equal iff their contents are equal. I think it's dubious to depend on that, though. Metaconstants are supposed to be _partial_ descriptions of the real structure. That's why the arrow you use to create them is called `=contains=>`. Once this fact checks out, what will happen when real objects with more content get passed to the function? Remember: in Clojure, unless you go to some lengths to avoid it, equality checks compare all fields, not just the ones you mentioned in your facts.
+* Two metaconstants with different names are never equal. Metaconstants are supposed to be _partial_ descriptions of the real structure. That's why the arrow you use to create them is called `=contains=>`. Once this fact checks out, what will happen when real objects with more content get passed to the function? Remember: in Clojure, unless you go to some lengths to avoid it, equality checks compare all fields, not just the ones you mentioned in your facts.
 
 * Equality on metaconstants has been defined so that a data-full metaconstant can be compared to a symbol and compare equal if the names are the same. That frees you from most worries about quoting:
 
@@ -100,37 +102,15 @@ Here's what you can rely on within `f`:
         ..m.. =contains=> {:b 2})
     ```
 
-    The contents are merged together. (As with `merge`, in case of conflicts, the later value takes precedence.)
-    
-    *Exception*: As of 1.3-alpha1, `..m.. =contains=>` in a `provided` clause completely wipes out the effect of an `..m.. =contains=>` in an `against-background`. That'll be fixed.
+    The contents are merged together. (As with `merge`, in case of conflicts, the later value takes precedence.)     
+    Prerequisite metaconstants described in `background` and `against-background` forms are also merged with those from `provided` clauses. The `provided` keys take precedence.
 
-* Handling of user errors is not helpful enough. Here are two cases that might confuse you:
-
-    ```clojure
-    (provided (..m.. =contains=> {:a 1}) ; There should be no parenthesis before ..m..
-    (provided ..m.. => {:a 1})           ; =contains=> is required
-    ```
-
-* Don't write this:
+* You can describe both a metaconstant's contents and how it's used in functions:
 
     ```clojure
     (fact
-      (..m.. 1) => 2   ; <== oops
+      (fullname ...person...) => "Mr. Brian Marick"
       (provided
-        ..m.. =contains=> {1 2}))
-    ```
-
-    Clojure's reader will transform the `oops` line into this:
-
-    ```clojure
-      (. .m.. 1) => 2
-    ```
-
-    Hilarity ensues. A metaconstant symbol can't be used in the functional position.
-
-* To create a metaconstant without relying on Midje's behind-the-scenes interpretation of a `..name..`:
-
-    ```clojure
-         (:import midje.ideas.metaconstants.Metaconstant))
-         (Metaconstant. '...name... {:key "value"}) 
+        ...person... =contains=> {:given "Brian", :family "Marick"}
+        (salutation ...person...) => "Mr. "))
     ```
