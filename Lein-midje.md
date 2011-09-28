@@ -5,7 +5,7 @@ Loading files containing Midje facts, or using `lein test`, doesn't produce usef
 Or you can include it in a single project's `project.clj`:
 
 ```clojure
-      :dev-dependencies [[lein-midje "1.0.3"]])
+      :dev-dependencies [ [lein-midje "1.0.3"] ])
 ```
 
 You can then get this sort of summary:
