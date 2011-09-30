@@ -34,6 +34,8 @@ h3. Integration and migration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
+* [[Cascalog functions|https://github.com/sritchie/midje-cascalog]]
+
 h3. Videos
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
 * An [[example|http://www.vimeo.com/19404746]] showing [[top-down testing]] using [[metaconstants]] ([[alternate download|https://github.com/marick/Midje-videos/raw/master/robozzle.mov]])
