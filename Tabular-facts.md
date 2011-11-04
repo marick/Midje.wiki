@@ -37,19 +37,6 @@ In case of a failure, the line number points to the check (the arrow form), as u
              Actual result: false
          Checking function: truthy
 ```
-## Alternate Syntax
-
-In a nod to Groovy's [Spock](http://code.google.com/p/spock/) test framework, vertical bars are treated as white space (like commas are throughout Clojure) and `:where` can be used to separate the fact from the table of substitutions:
-
-```clojure
-(tabular
- (fact 
-   (inc ?int) => ?expected)
- :where
- | ?int | ?expected  
- |   1  |    2        
- |   2  |    4        )
-```
 
 ## Details
 
@@ -84,7 +71,7 @@ They obey [[background prerequisites]], [[setup, teardown, and state]], and so o
 
 You can have many checks within the `fact`. (That is, you're not limited to a single arrow.)
 
-As of 1.2-alpha5, `tabular` can take a doc string:
+`tabular` can take a doc string:
 
 ```clojure
      (tabular "increment works"
