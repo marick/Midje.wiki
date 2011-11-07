@@ -20,6 +20,7 @@ h3. Other features
 * More about prerequisites
     ** [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
     ** [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
+    ** [[Partial prerequisites]]: Undescribed function calls can go to the real function.
     ** [[Using stateful functions as prerequisites]]
     ** [[Specifying call counts]]: Saying the function-under-test calls another function N times.
     ** [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
