@@ -48,6 +48,9 @@ If `--f--` were named `..f..`, the Clojure reader would interpret the last line 
 You type:  (..f.. 1 2 3) => 8))
 You get:   (. .f.. 1 2 3) => 8))
 ```
+### Typo tolerance
+
+Experience has shown that it's easy to type `..mc...` when you meant to type `...mc...`. As of Midje 1.3-alpha5, the two are resolved to the same metaconstant. The same is true of `--mc---` and `---mc---`. It is *not* the case, however, that `..mc..` is the same metaconstant as `--mc--`.
 
 ### Details
 
