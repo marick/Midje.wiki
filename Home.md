@@ -33,6 +33,7 @@ h3. Integration and migration
 * [[lein test]]: It works with Midje.
 * [[lein midje]]: It works better.
 * [[cake midje|cake-midje]]: There's a [[Cake|https://github.com/ninjudd/cake#readme]] task for Midje.
+* [[Colorizing]]: Highlight failing and future facts.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
 
