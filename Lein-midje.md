@@ -1,11 +1,11 @@
 Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, add the [Lein-Midje plugin](https://github.com/marick/lein-midje) to Leiningen. The following makes it available to all your projects, provided you use Leiningen 1.5.2 or later:
 
-      $ lein plugin install lein-midje 1.0.3
+      $ lein plugin install lein-midje 1.0.6
 
 Or you can include it in a single project's `project.clj`:
 
 ```clojure
-      :dev-dependencies [ [lein-midje "1.0.3"] ])
+      :dev-dependencies [ [lein-midje "1.0.6"] ])
 ```
 
 You can then get this sort of summary:
