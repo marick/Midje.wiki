@@ -1,5 +1,9 @@
-Be default, Midje colorizes its output. Failures are in red. Future facts are in cyan. If you use [[Lein-midje]], it will color its summary lines so that you can easily check whether all facts passed or some failed.
+As of version 1.3, Midje (and [[Lein-midje]]) obey the `MIDJE_COLORING` environment variable.
 
-Colorizing can be turned off by setting the environment variable `MIDJE_COLORING` to `false`. 
+`true` turns coloring on. Failures are in red. Future facts are in cyan. [[Lein-midje]] colors summary lines either red or green so that you can easily check whether all facts passed or some failed.
 
-If you use dark text on a light background, you may find `MIDJE_COLORING=reverse` more readable.
+`false` turns coloring off.
+
+`reverse` colors the background behind the letters, rather than the letters themselves. That can be more readable if you use dark text on a light background.
+
+On Unix systems, the default is `true`. On Windows systems, it's `false`. (By default, the Windows shell doesn't obey ANSI terminal control characters. [[This article|http://support.microsoft.com/kb/101875]] may help you change that default, though it's rather out of date.)
