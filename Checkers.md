@@ -10,23 +10,23 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
 * **truthy** 
   
-  `(fact (f) => truthy` or  `(provided (f truthy) => 3)`
+  `(fact (f) => truthy)` or  `(provided (f truthy) => 3)`
 
   Use `truthy?` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
 * **falsey**
 
-   `(fact (f) => falsey` or  `(provided (f falsey) => 3)`
+   `(fact (f) => falsey)` or  `(provided (f falsey) => 3)`
 
    Use `falsey?` when you care that the value is either `nil` or `false`, but don't care which.
 
 * **anything**
 
-   `(fact (f) => anything` or `(provided (f anything) => 3`
+   `(fact (f) => anything)` or `(provided (f anything) => 3)`
 
    `anything` is usually used for "don't care" arguments in prerequisites but you could also use it to say that you make no assertions about the result of a function. `irrelevant` is a synonym.
 
-* **(exactly** *fn***)**
+* **(exactly** *fn* **)**
 
   `(fact (function-generator 3) => (exactly odd?)` or `(provided (f (exactly odd?)) => 3)`
 
@@ -47,7 +47,7 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
 The following are deprecated in favor of the [[checkers for collections and strings]].
 
-* **(in-any-order** *seq***)**
+* **(in-any-order** *seq* **)**
 
    `(fact (f) => (in-any-order [1 2 3])` or    `(provided (f (in-any-order [1 2 3]) => 3)`
 
