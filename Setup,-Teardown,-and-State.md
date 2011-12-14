@@ -56,14 +56,14 @@ The following shows what different *things-wrapped* mean:
 The following defines setup for each fact that follows it in the file. An atom is initialized to zero, and a database connection is made available in a local variable. 
 
 ```clojure
-     (background (before :facts (swap! my-atom (constantly 0)))
+     (background (before :facts (reset! my-atom 0))
                   (around :facts (sql/with-connection db ?form)))
 ```
 
 The same can be done to a selected group of facts by wrapping them with `against-background`:
 
 ```clojure
-     (against-background [ (before :facts (swap! my-atom (constantly 0)))
+     (against-background [ (before :facts (reset! my-atom 0))
                               (around :facts (sql/with-connection db ?form))) ]
          (fact...)
          (fact ....)
@@ -75,7 +75,7 @@ An `against-background` can also be placed within a single fact:
      (fact 
         (swap! my-atom inc) => 1
         (swap! my-atom inc) => 2
-        (against-background (before :facts (swap! my-atom (constantly 0)))))
+        (against-background (before :facts (reset! my-atom 0))))
 ```
 
 This means the same thing as an `against-background` that surrounds the fact. It's convenient if you use magical keypresses to send a whole fact to a REPL to be evaluated. You can put the `against-background` at the start of the fact or the end (or the middle): wherever you think is clearest.
@@ -86,13 +86,13 @@ Notice in the above that the `before` code only executes once, at the beginning 
      (fact 
         (swap! my-atom inc) => 1
         (swap! my-atom dec) => -1
-        (against-background (before :checks (swap! my-atom (constantly 0)))))
+        (against-background (before :checks (reset! my-atom 0))))
 ```
 
 `before` takes another form:
 
 ```clojure
-      (before :checks (swap! my-atom (constantly 0)) :after (swap! my-atom (constantly 33)))
+      (before :checks (reset! my-atom 0) :after (reset! my-atom 33))
 ```
 
 The after code executes no matter if a check fails or an exception is thrown "through it".
@@ -143,7 +143,7 @@ Variables visible *at the point the background is defined* are not visible when 
 
 ```clojure
      (let [x 1]
-        (background (around :fact (swap! my-atom (constantly x))))
+        (background (around :fact (reset! my-atom x)))
      ...
      (fact @my-atom => 1)
 ```
