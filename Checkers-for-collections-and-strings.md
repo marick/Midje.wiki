@@ -113,22 +113,23 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
 Can check if a sequence contains *precisely* n results, that all match the checker.
 
 ```clojure
+     ;; There are n-of checkers from one-of up to ten-of.
      ["a"] => (one-of "a")
      [:k :w] => (two-of keyword?)
      ;; ...
      [1 3 5 7 9 11 13 15 17] => (nine-of odd?)
      ["a" "b" "c" "d" "e" "f" "g" "h" "i" "j"] => (ten-of string?)
-
-     ;; counts must be exactly n
-     ["a" "a" "a"] =not=> (one-of "a")
-     [:k :w :extra :keywords] =not=> (two-of keyword?)
-     ;; ...
-     [1 3 5 7 9 11 13 15 17 19 21 23] =not=> (nine-of odd?)
-     ["a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o"] =not=> (ten-of string?)
+     
+     ;; to go above ten-of
+     (repeat 100 "a") => (n-of "a" 100)
 ```
 
-There are n-of checkers from one-of up to ten-of.
+Counts must be exactly n.
 
+```clojure
+     ["a" "a" "a"] =not=> (one-of "a")
+     [:k :w :extra :keywords] =not=> (two-of keyword?)
+```
 
 ### Dropping brackets
 
