@@ -108,6 +108,28 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
      (f) => (has every? odd?)
 ```
 
+### n-of checkers
+
+Can check if contains *precisely* n results, that all match the checker.
+
+```clojure
+     ["a"] => (one-of "a")
+     [:k :w] => (two-of keyword?)
+     ;; ...
+     [1 3 5 7 9 11 13 15 17] => (nine-of odd?)
+     ["a" "b" "c" "d" "e" "f" "g" "h" "i" "j"] => (ten-of string?)
+
+     ;; counts must be exactly n
+     ["a" "a" "a"] =not=> (one-of "a")
+     [:k :w :extra :keywords] =not=> (two-of keyword?)
+     ;; ...
+     [1 3 5 7 9 11 13 15 17 19 21 23] =not=> (nine-of odd?)
+     ["a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o"] =not=> (ten-of string?)
+```
+
+There are n-of checkers from one-of up to ten-of.
+
+
 ### Dropping brackets
 
 Most often, the expected result can be described as a vector. In that case, you can leave off the surrounding brackets. The following two are equivalent:
@@ -135,13 +157,14 @@ You can drop the brackets when you expect two or more collections, since that's 
 Any checker that makes sense for a `sequential?`collection makes sense for a string:
 
 ```clojure
-     "abc" => (contains "bc") ; true
-     "abc" => (contains "ac" :gaps-ok) ; true
-     "abc" => (contains "ba" :in-any-order) ; true
+     "abc" => (contains "bc")
+     "abc" => (contains "ac" :gaps-ok)
+     "abc" => (contains "ba" :in-any-order)
 
-     "abc" => (has-suffix "bc") ; true
+     "abc" => (has-suffix "bc")
 
      "123" => (has every? #(Character/isDigit %))
+     "11"   => (two-of \\1)
 ```
 
 Strings can also be compared to regular expressions. A regular expression is normally processed as with `re-find`, not `re-matches`:
@@ -272,4 +295,4 @@ Records can be compared to map entries, using the same rules as for maps:
 
 ```clojure
       (fact (AB. 1 2) => (just [[:a 1] [:b 2]]))
-```
+``` 
