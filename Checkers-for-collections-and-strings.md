@@ -110,7 +110,7 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
 
 ### n-of checkers
 
-Can check if contains *precisely* n results, that all match the checker.
+Can check if a sequence contains *precisely* n results, that all match the checker.
 
 ```clojure
      ["a"] => (one-of "a")
@@ -164,7 +164,7 @@ Any checker that makes sense for a `sequential?`collection makes sense for a str
      "abc" => (has-suffix "bc")
 
      "123" => (has every? #(Character/isDigit %))
-     "11"   => (two-of \\1)
+     "11"  => (two-of \\1)
 ```
 
 Strings can also be compared to regular expressions. A regular expression is normally processed as with `re-find`, not `re-matches`:
