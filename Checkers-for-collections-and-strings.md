@@ -212,7 +212,7 @@ Strings can be compared to individual characters or collections of characters.
      "afs" => (contains [\s \a] :in-any-order :gaps-ok)
 ```
 
-Note the the reverse is not true: you can't directly compare a collection of characters to an expected string. To do that, convert the string into a vector:
+Note that the reverse is not true: you can't directly compare a collection of characters to an expected string. To do that, convert the string into a vector:
 
 ```clojure
       [\a \b] => (just "ab")      ; false
