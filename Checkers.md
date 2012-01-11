@@ -12,13 +12,13 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
   
   `(fact (f) => truthy)` or  `(provided (f truthy) => 3)`
 
-  Use `truthy?` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
+  Use `truthy` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
 * **falsey**
 
    `(fact (f) => falsey)` or  `(provided (f falsey) => 3)`
 
-   Use `falsey?` when you care that the value is either `nil` or `false`, but don't care which.
+   Use `falsey` when you care that the value is either `nil` or `false`, but don't care which.
 
 * **anything**
 
