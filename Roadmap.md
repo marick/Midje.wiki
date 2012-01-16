@@ -7,13 +7,13 @@
 
 # Unscheduled
 
-* Doc strings
+* Doc strings (Done)
 
-* A thoroughgoing effort to provide good error messages for syntax (etc.) errors.
+* A thoroughgoing effort to provide good error messages for syntax (etc.) errors. (Done)
 
 * XML/TAP format output, like this: [[https://github.com/arohner/lein-test-out]]
 
-* Colorized test output, perhaps using Lazytest's runners.
+* Colorized test output, perhaps using Lazytest's runners. (Done, and Done)
 
 # Wishlist
 
