@@ -1,19 +1,20 @@
-# 1.2
+# 1.3
 
-* Tabular facts (Done)
-* Describe how often prerequisites can be called. (Done)
-* `fact`'s return value is appropriately true or false. (Done)
-* Protocol functions can be used in prerequisites. (Done)
+* Continue to improve error messages, checker output and documentation.
 
 # Unscheduled
 
-* Doc strings (Done)
-
-* A thoroughgoing effort to provide good error messages for syntax (etc.) errors. (Done)
-
 * XML/TAP format output, like this: [[https://github.com/arohner/lein-test-out]]
 
-* Colorized test output, perhaps using Lazytest's runners. (Done, and Done)
+# Possibilities in Discussion (which you are encouraged to join)
+
+* Allow more clojure.core functions to be faked: [[https://github.com/marick/Midje/issues/64]]
+* Mocking Java Methods: [[https://github.com/marick/Midje/issues/55]]
+* Taggable Facts: [[https://github.com/marick/Midje/issues/71]]
+* Alternate Report Formatters: [[https://github.com/marick/Midje/issues/81]]
+* QuickCheck-like Fact Support: [[https://github.com/marick/Midje/issues/82]]
+* Mocking Java Static Methods: [[https://github.com/marick/Midje/issues/84]]
+* Ability to Test ClojureScript Code: [[https://github.com/marick/Midje/issues/92]]
 
 # Wishlist
 
