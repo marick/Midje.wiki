@@ -38,7 +38,7 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
 * **(throws** *class* *message* **)**
 
-   `fact (explosion) => (throws Exception "boom!")`
+   `(fact (explosion) => (throws Exception "boom!"))`
 
   Use `throws` when you expect the function to raise an exception. The *message* argument is optional.
 
