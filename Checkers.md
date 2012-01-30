@@ -43,7 +43,7 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
    `(fact (explosion) => (throws trace-of-c4?))`    
    `(fact (explosion) => (throws #"boo"))`
 
-  Use `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression. [The `predicate` argument is new in Midje 1.4.2.]
+  Use `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression. [The `predicate` argument is new in Midje 1.3.2.]
 
 
 ### Deprecated checkers
