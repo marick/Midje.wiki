@@ -32,15 +32,18 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
   Use `exactly` when you want to talk about a particular function as a value, rather than applying it as a checker.
 
-* **(roughly** *number* *range* **)** [in versions > 1.0.1]
+* **(roughly** *number* *range* **)** 
 
   True if the actual value is within `number` ± the `range`. If `range` is not given, it's taken to be 1/1000th of `number`. 
 
-* **(throws** *class* *message* **)**
+* **(throws** *class* *message* *predicate* **)**
 
-   `(fact (explosion) => (throws Exception "boom!"))`
+   `(fact (explosion) => (throws Exception))`    
+   `(fact (explosion) => (throws Exception "boom!"))`     
+   `(fact (explosion) => (throws trace-of-c4?))`    
+   `(fact (explosion) => (throws #"boo"))`
 
-  Use `throws` when you expect the function to raise an exception. The *message* argument is optional.
+  Use `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression. [The `predicate` argument is new in Midje 1.4.2.]
 
 
 ### Deprecated checkers
