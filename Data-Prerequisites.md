@@ -1,5 +1,3 @@
-_This is an experimental feature in Midje 1.3-alpha2 and after._
-
 ##Short version
 
 [[Metaconstants]] can be assigned values that are accessed as if the metaconstant were a map or record:
