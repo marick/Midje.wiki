@@ -1,7 +1,5 @@
 Because protocol functions are compiled so they're called by the JVM, not by the Clojure dispatching mechanism, using them in prerequisites requires a little extra work.
 
-*This is an experimental feature, available after 1.2-alpha4.* 
-
 ## The short version
 
 * `use` `midje.open-protocols` in addition to `midje.sweet`
