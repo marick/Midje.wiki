@@ -1,6 +1,6 @@
-Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. They are most clearly described in the section on `sequential?` collections.
+Midje comes with some general-purpose [[checkers]] that apply to datatypes that "look like" collections. (For these purposes, a string looks like a collection.) They are `just`, `contains`, `has-prefix`, `has-suffix`, and `has`. 
 
-These checkers can be nested to form checks of tree-like structures.
+These checkers can be nested to form checks of tree-like structures. That can lead to confusion, so see [[this.|Nested checkers]]
 
 These checkers will be [[chatty|chatty checkers]]. That is, they'll print extra information to help you diagnose a failure.
 
@@ -74,6 +74,8 @@ However, it's required if you want to use checkers in the expected result:
      [1 2 3] => [odd? even? odd?]  ; false because second-level functions aren't normally treated as checkers.
      [1 2 3] => (just [odd? even? odd?]) ; true
 ```
+
+Note that this behavior [[is not recursive.|Nested checkers]]
 
 `just` is also useful if you don't care about order:
 
