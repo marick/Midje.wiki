@@ -18,6 +18,8 @@
 
 # Wishlist
 
+* Something like a .midjerc that allows some configuration of behavior.
+* Rework the idea of "background" [[Background prerequisites]] and [[Setup, teardown, and state]]
 * Typed metaconstants
   A problem with metaconstants is that you can't say something like
 
