@@ -1,4 +1,4 @@
-As of version 1.3, Midje (and [[Lein-midje]]) obey the `MIDJE_COLORING` environment variable.
+As of version 1.3, Midje (and [[Lein-midje]]) obey the `MIDJE_COLORIZE` environment variable.
 
 `true` turns coloring on. Failures are in red. Future facts are in cyan. [[Lein-midje]] colors summary lines either red or green so that you can easily check whether all facts passed or some failed.
 
