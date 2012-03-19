@@ -1,5 +1,3 @@
-*This feature is experimental. It's available in 1.2-alpha2.*
-
 Since most Clojure functions always return the same value for the same arguments, Midje (by default) doesn't care how often a function-under-test calls its prerequisites. For example, in the following `called` is called three times. That's fine by Midje: as long as a prerequisite is called at least once, it checks out.
 
 ```clojure
