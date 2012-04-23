@@ -68,6 +68,21 @@ Actual result did not agree with the checking function.
 
 These rules are intended to balance the annoyance of too much output against the annoyance of not having the information you need.
 
+## An ever-so-slightly-better way to define chatty checkers
+
+It's marginally useful to [[define checkers|writing your own checkers]] in a way that tells Midje that a checker is not just any old function. `chatty-checker` automatically does that when you use it like this:
+
+```clojure
+(def my-checker (chatty-checker [actual] ...)
+```
+
+When defining a checker that takes arguments, use `defchecker` as well as `chatty-checker`:
+
+```clojure
+(defchecker my-checker [expected]
+     (chatty-checker [actual] ...))
+```
+
 -----
 
 <sup><a name="footnote_1">1</a></sup> It would be better to special-case `and` and `or` so that they short-circuit in chatty checkers the same way they do in ordinary Clojure code. An [[issue|https://github.com/marick/Midje/issues/128]] has been filed.
