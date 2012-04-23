@@ -20,7 +20,7 @@ Actual result did not agree with the checking function.
 
 That's not hugely helpful. Did it fail because it's not prime or because it's not Marsenne? You really want to see the results of each condition in the `and` expression. That's done like this:
 
-```clojure```
+```clojure
 (def marsenne-prime
      (chatty-checker [actual]
        (and (= prime? actual)
@@ -39,7 +39,7 @@ Actual result did not agree with the checking function.
        (marsenne-number? actual) => true
 ```
 
-Notice that all the `and`-conditions are printed out. That's because chatty-checkers are a general-purpose mechanism<sup><a href="#footnote_1">1</a></sup>. They work with any top-level form and print out the values of its "interesting" direct descendants. To be more specific, consider this checker:
+Notice that all the `and`-conditions are printed out. That's because chatty-checkers are a general-purpose mechanism<sup><a href="#footnote_1">1</a></sup>. They work with any top-level form and print out the values of its "interesting" direct descendants. For example, consider this checker:
 
 ```clojure
 (defn my-checker [expected]
@@ -70,6 +70,6 @@ These rules are intended to balance the annoyance of too much output against the
 
 -----
 
-<sup><a name="footnote_1">1</a></sup> 
+<sup><a name="footnote_1">1</a></sup> It would be better to special-case `and` and `or` so that they short-circuit in chatty checkers the same way they do in ordinary Clojure code. An [[issue|https://github.com/marick/Midje/issues/128]] has been filed.
 
-<sup><a name="footnote_2">2</a></sup>
+<sup><a name="footnote_2">2</a></sup> If a base symbol refers to a dynamically-bound var, the value might not be obvious. I could be talked into making symbols (perhaps only those with \*earmuffs\*?) "interesting".
