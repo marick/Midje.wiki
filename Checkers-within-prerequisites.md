@@ -1,5 +1,3 @@
-*This page applies to Midje 1.2 and later. For earlier versions, read this, then [[go here|transitional prerequisite checkers]].*
-
 Suppose you want a prerequisite function to return 3 no matter what its argument. That's done like this:
 
 ```clojure
