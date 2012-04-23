@@ -1,63 +1,75 @@
-Suppose I'm writing a Clojure version of Ruby's [[Sequel|http://sequel.rubyforge.org/]] RDBMS facade, and it's time to make INSERT work. Here's a first test:
+Suppose you want a [[checker|checkers]] that checks integers to see if they're not only primes, but specifically [[Marsenne primes|http://en.wikipedia.org/wiki/Mersenne_prime]]. Such a checker might look like this:
 
 ```clojure
-      (fact
-        (-> (datastate :countries) (insert {:region "North America" :name "USA"})) => anything
-        (datastate :countries) => (SOME-CHECKER {:region "North America", :name "USA"}))
+(defn marsenne-prime [actual]
+  (and (= prime? actual)
+       (marsenne-number? actual)))
 ```
 
-I want the as-yet unwritten [[checker|Checkers]] to check the entire `:countries` "datastate" (table) against its argument, except that it should ignore unmentioned columns. (For this test, I don't care about the `:id` column.) 
-
-Astoundingly enough, there's a built-in checker that's almost what I want. It's called `only-maps-containing`. *The name is not great. Suggestions for a better one? There's also a `maps-containing` which allows both extra keys and extra maps. This one insists that there be no maps not mentioned in the expected result.* There's a problem using it, though. A datastate isn't the contents of the table. Think of it as an as-yet-unexecuted query. To execute the query, I can call `all` on the datastate. Like this:
+Here's a false `fact` and its failure report:
 
 ```clojure
-        (all (datastate :countries)) => (only-maps-containing {:region "North America", :name "USA"}))
+(fact 131071 => marsenne-prime)
+```
+```
+FAIL at (t_bug.clj:27)
+Actual result did not agree with the checking function.
+        Actual result: 131071
+    Checking function: marsenne-prime
 ```
 
-That works, but I'm going to have a zillion tests that use `all`, and I'd rather bury that away in a helper function. That is, in this:
+That's not hugely helpful. Did it fail because it's not prime or because it's not Marsenne? You really want to see the results of each condition in the `and` expression. That's done like this:
+
+```clojure```
+(def marsenne-prime
+     (chatty-checker [actual]
+       (and (= prime? actual)
+            (marsenne-number? actual))))
+```
+
+With such a checker, the result has additional information:
+
+```
+FAIL at (t_bug.clj:32)
+Actual result did not agree with the checking function.
+        Actual result: 131071
+    Checking function: marsenne-prime
+    During checking, these intermediate values were seen:        <<<=== additional information
+       (= prime? actual) => false
+       (marsenne-number? actual) => true
+```
+
+Notice that all the `and`-conditions are printed out. That's because chatty-checkers are a general-purpose mechanism<sup><a href="#footnote_1">1</a></sup>. They work with any top-level form and print out the values of its "interesting" direct descendants. To be more specific, consider this checker:
 
 ```clojure
-      (datastate :countries) => (rows-matching {:region "North America", :name "USA"}))
+(defn my-checker [expected]
+     (chatty-checker [actual]
+       (multicompare 3
+                     expected
+                     (f actual)
+                     (g (h actual)))))
 ```
-
-... where `rows-matching` looks like this:
-
-```clojure
-    (defn rows-matching [& expected-rows]
-       (fn [actual-datastate]
-          ( (only-maps-containing expected-rows) (all actual-datastate))))
+A failure might look like this:
 ```
-
-That works fine when the test passes. But here's what gets printed when it fails:
-
-    FAIL at (write.clj:41)
-    Actual result did not agree with the checking function.
-        Actual result: {:table :countries}
-    Checking function: (rows-matching {:region "North America", :name "USA"})
-    FAILURE: 1 fact was not confirmed. (But 1 was.)
-
-This isn't such a helpful message. We don't want to see dataset, we want to see `(all dataset)`. Chatty checkers make this possible. Just change the `fn` in the `rows-matching` definition to `chatty-checker`, like this:
-
-```clojure
-    (defn rows-matching [& expected-rows]
-       (chatty-checker [actual-datastate]
-          ( (only-maps-containing expected-rows) (all actual-datastate))))
-```
-
-Now we get this kind of error message:
-
-    FAIL at (write.clj:41)
-    Actual result did not agree with the checking function.
-        Actual result: {:table :countries}
-    Checking function: (rows-matching {:region "North America", :name "USA"})
+FAIL at (t_bug.clj:26)
+Actual result did not agree with the checking function.
+        Actual result: {:types [:vector :number], :base 3}
+    Checking function: (my-checker 3)
     During checking, these intermediate values were seen:
-       (all actual-datastate) => []
-
-
-## Details
-* Chatty checkers only print the results of top-level functions. That is, you'll get two lines of output from the following. The first will show the result of `(f 1)` and the second will show `(f (g 23))`. `*my-special-value*` and `(g 23)` won't be shown. I'm hoping that strikes a decent balance between the annoyance of noisy output and the annoyance of not seeing a value you need. (And the implementation's easier this way.) *Let me know.*
-
-```clojure
-       (chatty-checker [actual]
-           (truth-valued-function *my-special-value* (f 1) (f (g 23))))
+       (f actual) => [1 2 3]
+       (g (h actual)) => nil
 ```
+
+* The number `3` isn't printed because you would be bored to read that the value of `3` is 3.
+
+* The value of `expected` isn't printed because you already know that value from looking at the description of the checking function<sup><a href="#footnote_2">2</a></sup>. 
+
+* The value of `(h actual)` isn't printed because it's too deeply nested.
+
+These rules are intended to balance the annoyance of too much output against the annoyance of not having the information you need.
+
+-----
+
+<sup><a name="footnote_1">1</a></sup> 
+
+<sup><a name="footnote_2">2</a></sup>
