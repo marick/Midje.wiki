@@ -14,8 +14,8 @@ h3. Other features
 * More about checkers
     ** [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
        *** [[A note on checkers and deeply nested collections.|Nested checkers]]
-    ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
     ** [[Chatty checkers]]: Checkers that explain more about a failure.
+    ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
 * [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
     ** [[Metaconstants as partial packets of values|data prerequisites]]
 * More about prerequisites
