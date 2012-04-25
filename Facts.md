@@ -52,5 +52,3 @@ Often, one fact will depend on another. Here's a way of saying that:
 ```
 
 The expressions within the `provided` clause apply to the previous assertion. They're called *prerequisites*. Prerequisites let you program [[top-down|Top-down testing]], implementing `animal-set` before worrying about the implementation of `animals`. 
-
-For more examples of facts, see [[the sweet examples|http://github.com/marick/Midje/blob/master/examples/basic/test/basic/core_test.clj]].
