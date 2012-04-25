@@ -1,4 +1,4 @@
-*This is an experimental feature, available starting with Midje 1.3-alpha5*
+*This behavior will not be the default in a future version of Midje.*
 
 Suppose you have a function `external` that uses `internal`. You want to make `external` handle a new special case, which will require `internal` to handle its own new special case. Because you're working [[top-down|top down testing]], you want to work on `external` first while using a prerequisite to describe `internal`'s new behavior:
 
