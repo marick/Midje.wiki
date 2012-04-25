@@ -23,7 +23,7 @@ Leave those old tests alone and just add facts to your test files:
      (fact (+ 1 1) => even?)  ;; adding on...
 ```
 
-If you use Leiningen, copy [[the leiningen plugin|https://github.com/marick/Midje/raw/master/leiningen/midje.clj]] into `leiningen/midje.clj` under your project root. If you use Cake, copy [[the cake task|https://github.com/marick/Midje/raw/master/examples/cake-midje/tasks.clj]] into `tasks.clj` in your project root. You can then run either `lein midje` or `cake midje` to see output like this:
+If you use Leiningen, install [[the leiningen plugin|https://github.com/marick/lein-midje]]. You can then run `lein midje` to see output like this:
 
     
     +++ The following shows how 'cake midje' checks facts in test files.
