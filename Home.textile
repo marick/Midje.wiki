@@ -14,7 +14,7 @@ h3. Other features
 * More about checkers
     ** [[Checkers for collections and strings]]: Containment checking that allows gaps, arbitrary ordering, nested checkers, etc.
        *** [[A note on checkers and deeply nested collections.|Nested checkers]]
-    ** [[Compound checkers]]: Checkers that combine other checkers
+    ** [[Compound checkers]]: Checkers that combine other checkers.
     ** [[Writing your own checkers]]: It's simple.
     ** [[Chatty checkers]]: Checkers that explain more about a failure.
     ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
@@ -56,12 +56,4 @@ h3. Project
 h3. Tips
 * [[Caching]]: Checking memoization and caching.
 * [[Top-down testing]]: "Programming by wishful thinking"
-
-h3. Future features
-* [[Recursive functions, multiple arglists, and multimethods]]
-* [[Testing inner functions]]
-
-h3. Variants
-* [[midje.semi-sweet|Semi-sweet-mode]]: Less syntactic sugar.
-* [[midje.unprocessed]]: No syntactic sugar.
 
