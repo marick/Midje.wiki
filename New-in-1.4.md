@@ -43,7 +43,14 @@
 ### Prerequisites
 * [[The =throws=> arrow|Prerequisites that throw exceptions]] can be used to throw exceptions.
 
-* You can use vars as well as symbols in prerequisites.
+* You can use vars as well as symbols in prerequisites. This supports the Clojure idiom of using vars to reach functions declared private:
+
+```clojure
+        (fact
+          (counter 4) => 8
+          (provided
+            (#'scratch.core2/super-secret-function 4) => 4))
+```
 
 ### Other
 * `expose-testables` is another way to test private functions.
