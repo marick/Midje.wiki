@@ -26,7 +26,7 @@ h3. Other features
     ** [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
     ** [[Partial prerequisites]]: Undescribed function calls can go to the real function.
     ** [[Streaming prerequisites]]: Each call to a prerequisite returns a different value.
-    ** [[Prerequisites that throw exceptions]]
+    ** [[Prerequisites that throw exceptions]]: The `=throws=>` arrow.
     ** [[Specifying call counts]]: Saying the function-under-test calls another function N times.
     ** [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
     ** [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
