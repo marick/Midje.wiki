@@ -51,7 +51,7 @@ Prerequisites work by temporarily pointing vars at new functions. Therefore, in 
         (super-secret-function 4) => 4))
 ```
 
-... the prerequisite overrides the *test* namespace's var 
+... the prerequisite overrides the *test* namespace's var (`#'scratch.core-tests/super-secret-function`) while leaving the original var pointing to the original function. Since the code for `counter` is in the source namespace, its call to `super-secret-function` uses the un-overridden var (`#'scratch.core/super-secret-function`).
 
 ### expose-testables
 
