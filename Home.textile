@@ -59,4 +59,5 @@ h3. Project
 h3. Tips
 * [[Caching]]: Checking memoization and caching.
 * [[Top-down testing]]: "Programming by wishful thinking"
+* [[Testing private functions and their use|Private functions]]
 
