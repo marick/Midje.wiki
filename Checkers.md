@@ -36,6 +36,7 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
   True if the actual value is within `number` ± the `range`. If `range` is not given, it's taken to be 1/1000th of `number`. 
 
+<a name="throws"></a>
 * **(throws** *class* *message* *predicate* **)**
 
    `(fact (explosion) => (throws Exception))`    
@@ -43,5 +44,5 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
    `(fact (explosion) => (throws trace-of-c4?))`    
    `(fact (explosion) => (throws #"boo"))`
 
-  <a name="throws">Use</a> `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression.
+  Use `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression.
 
