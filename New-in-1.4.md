@@ -53,4 +53,4 @@
 ```
 
 ### Other
-* `expose-testables` is another way to test private functions.
+* `expose-testables` is another way to [[test private functions|Private functions]].
