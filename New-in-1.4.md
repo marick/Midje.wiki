@@ -37,11 +37,11 @@
 
 ```
 
-* Checker synonyms: `FALSEY`, `TRUTHY`, and `irrelevant` (for `anything`).
-* Chatty checkers can destructure their single argument.
+* [[Checker|Checkers]] synonyms: `FALSEY`, `TRUTHY`, and `irrelevant` (for `anything`).
+* [[Chatty checkers]] can destructure their single argument.
 
 ### Prerequisites
-* The =throws=> arrow can be used to throw exceptions.
+* [[The =throws=> arrow|Prerequisites that throw exceptions]] can be used to throw exceptions.
 
 * You can use vars as well as symbols in prerequisites.
 
