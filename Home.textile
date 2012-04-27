@@ -20,6 +20,7 @@ h3. Other features
     ** [[Checkers within prerequisites]] They're treated slightly differently than the normal case.
 * [[Metaconstants]]: A notation that avoids confusion between what's essential about data and what's accidental.
     ** [[Metaconstants as partial packets of values|data prerequisites]]
+    ** [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 * More about prerequisites
     ** [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
     ** [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
