@@ -36,7 +36,7 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
 
   True if the actual value is within `number` ± the `range`. If `range` is not given, it's taken to be 1/1000th of `number`. 
 
-<a name="throws"/></a>
+<a name="throws"/>
 * **(throws** *class* *message* *predicate* **)**
 
    `(fact (explosion) => (throws Exception))`    
