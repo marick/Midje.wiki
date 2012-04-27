@@ -1,4 +1,5 @@
 ### The hard-to-quantify
+* Compatible with Clojure 1.4. Still compatible with Clojure 1.2.0, 1.2.1, and 1.3.0.
 * Better reporting of test failures.
 * Better error reporting for many common test-writing mistakes.
 * Everything has doc strings.
