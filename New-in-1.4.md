@@ -12,11 +12,23 @@
 
 ### Checkers
 * The `throws` checker is [[much more flexible|https://github.com/marick/Midje/wiki/Checkers#wiki-throws]].
+
+```clojure
+        (fact
+           (/ 1 0) => (throws ArithmeticException "Divide by zero"))
+```
+
 * `every-checker` and `some-checker` can be used to [[combine other checkers|compound checkers]] while still getting helpful failure messages.
 
 ```clojure
-      (fact 19 => (every-checker odd?
-                                 #(> (count (str %)) 11)))
+        (fact 19 => (every-checker odd? (roughly 23)))
+        ;; FAIL at (core.clj:15)
+        ;; Actual result did not agree with the checking function.
+        ;;         Actual result: 19
+        ;;     Checking function: (every-checker odd? (roughly 23))
+        ;;     During checking, these intermediate values were seen:
+        ;;        (roughly 23) => false
+
 ```
 
 * Checker synonyms: `FALSEY`, `TRUTHY`, and `irrelevant` (for `anything`).
@@ -24,6 +36,7 @@
 
 ### Prerequisites
 * The =throws=> arrow can be used to throw exceptions.
+
 * You can use vars as well as symbols in prerequisites.
 
 ### Other
