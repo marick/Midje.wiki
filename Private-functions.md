@@ -58,10 +58,18 @@ Prerequisites work by temporarily pointing vars at new functions. Therefore, in 
 Consider that tests---while being clients of the code under test---are a *special* kind of client, one that can more reasonably be expected to have some (if not total) knowledge of a namespace's internals. We can formalize that distinction by declaring that an otherwise-private function should be available to tests. That's done with metadata:
 
 ```clojure
-   (defn- ^{:testable true } 
-      mockable-funcall? [x] ...)
+(defn- ^{:testable true}
+  not-so-secret-function [n] ...)
 ```
 
 Then, within the test namespace, all such "testables" can be interned:
 
+```clojure
+(use '[midje.util :only [expose-testables]])
+
+(expose-testables scratch.core2)
+
+(fact (not-so-secret-function 4) => 4)
 ```
+
+As with `testable-privates`, the vars created by `expose-testables` can't be used in prerequisites.
