@@ -8,19 +8,19 @@ The function is called with the result of the left-hand side.
 
 The rest of this page describes the simpler predefined checkers. See also [[checkers for collections and strings]].
 
-* **truthy** 
+* **truthy** or **TRUTHY**
   
   `(fact (f) => truthy)` or  `(provided (f truthy) => 3)`
 
   Use `truthy` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
-* **falsey**
+* **falsey** or **FALSEY**
 
    `(fact (f) => falsey)` or  `(provided (f falsey) => 3)`
 
    Use `falsey` when you care that the value is either `nil` or `false`, but don't care which.
 
-* **anything**
+* **anything** or **irrelevant**
 
    `(fact (f) => anything)` or `(provided (f anything) => 3)`
 
