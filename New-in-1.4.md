@@ -1,3 +1,8 @@
+### The hard-to-quantify
+* Better reporting of test failures.
+* Better error reporting for many common test-writing mistakes.
+* Everything has doc strings.
+
 ### Facts
 * Facts now report their doc strings. Nested facts report nested descriptions.
 
@@ -40,7 +45,4 @@
 * You can use vars as well as symbols in prerequisites.
 
 ### Other
-* Better reporting of test failures.
-* Better error reporting for many common test-writing mistakes.
-* Everything has doc strings.
 * `expose-testables` is another way to test private functions.
