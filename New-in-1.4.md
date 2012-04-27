@@ -19,8 +19,9 @@
 * The `throws` checker is [[much more flexible|https://github.com/marick/Midje/wiki/Checkers#wiki-throws]].
 
 ```clojure
-        (fact
-           (/ 1 0) => (throws ArithmeticException "Divide by zero"))
+       (fact
+         (/ 1 0) => (throws Exception #"Divide.+zero"))
+
 ```
 
 * `every-checker` and `some-checker` can be used to [[combine other checkers|compound checkers]] while still getting helpful failure messages.
