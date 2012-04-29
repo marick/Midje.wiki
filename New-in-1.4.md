@@ -55,3 +55,4 @@
 
 ### Other
 * `expose-testables` is another way to [[test private functions|Private functions]].
+* There are hooks for tool writers. Contact the authors for details.
