@@ -4,6 +4,12 @@
 * Better error reporting for many common test-writing mistakes.
 * Everything has doc strings.
 
+### A breaking change (obscure)
+
+* When a function-under-test makes a call to a prerequisite function and the given arguments don't match, Midje once again reports an error even if there's an implementation of the prerequisite function that it could call. The [[partial prerequisites]] behavior can still be enabled.
+
+    Sorry, [[semver|http://semver.org]] fans.
+
 ### Facts
 * Facts now report their doc strings. Nested facts report nested descriptions.
 
