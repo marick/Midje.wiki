@@ -82,3 +82,43 @@ Prerequisite groups are looked up by pattern matching (specifically, [[unificati
 
 ## Forced prerequisites
 
+To force a prerequisite to become true, you use `ensure-prerequisite`:
+
+```clojure
+(fact 
+  (ensure-prerequisite (log-contents) => empty?)
+  ...) 
+```
+
+* The code associated with `ensure-prerequisite` is run before each example.
+
+* `ensure-prerequisite` takes effect when it's executed. That means you *could* do this:
+
+    ```clojure
+
+       (fact
+         (f 1) => 2  ; log in undefined state
+         (ensure-prerequisite (log-contents) => empty?)
+         (f 1) => 2)  ; log is forced to be empty
+         ...)
+    ```
+
+* There's a subtle difference in the right-hand-side of the arrow. If an assumed prerequisite had `empty?` on its right-hand-side, that'd mean that the result of calling `log-contents` would be the *function* `empty?`. Here, it should be interpreted as saying, "Make it such that the checker `empty?` would return true if given the value of `(log-contents)`. It think this latter interpretation is more expressive. 
+
+     But it's really just a matter of convention. The "signature" `(log-contents) => empty?` is just used to look up the forcing function, and the implementation of that function can do whatever it wants.
+
+A forcing function is defined like this:
+
+```clojure
+  (to-ensure [(log-contents) => empty?]
+    (reset! log []))
+```
+
+Forcing functions are also looked up by unification and provide bindings to the function body:
+
+```clojure
+  (to-ensure [(log-contents) => (contains ?value)]
+    (reset! log (range 0 ?value)))
+```
+
+
