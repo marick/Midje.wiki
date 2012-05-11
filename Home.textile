@@ -55,6 +55,7 @@ h3. Project
 * [[Help wanted]]
 * [[Error message improvements]]
 * [[Why is it called "Midje"?|Why Midje]]
+* [[Thoughts about replacing background]]
 
 h3. Tips
 * [[Caching]]: Checking memoization and caching.
