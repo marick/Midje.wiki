@@ -10,6 +10,75 @@ My idea for replacing `background` is based on these ideas:
 
 ## Assumed prerequisites
 
+Here is how you assume prerequisites:
+
+```clojure
+  (fact "something"
+    (assume-prerequisites (ping 1) => 200          ;;;;
+                          (ping "1") => 200
+                          (ping 'symbol) => 404)
+    (f 'first) => 3     ; first example
+    (f 'second) => 5    ; second example
+    (provided 
+      (ping 1) => 8))
+
+```
+
+* The prerequisites are put into force before each example and checked after each one (so that :times) arguments are obeyed. There is no way to "wrap" a prerequisite around multiple examples inside a fact and have its call count checked at the end of the wrapping scope. [I don't think that's particularly useful, so I don't want to incur the cost in complexity.]
+
+* As is now the case, a `provided` prerequisite takes precedence over one created by `assume-prerequisites`. (As in the second example.)
+
+There's also no way to wrap assumed prerequisites around multiple facts. That is, there's nothing like this:
+
+```clojure
+  (with-assumed-prerequisites ...
+    (fact ...)
+    (fact ...)
+    (fact ...))
+```
+
+Instead, take advantage of nested `facts`:
+
+```clojure
+  (fact "big claim"
+    (assume-prerequisite (outer 1) => 5)
+    (fact "subclaim"
+      (assume-prerequisite (inner 1) => 5)
+      ;; examples here see both the inner and outer prerequisites
+      )
+    ;; An example here would see only the outer prerequisite.
+    (fact "another subclaim")
+      (assume-prerequisite (inner 1) => "55555555555555555555")
+      ;; examples here see both prerequisites, but note that
+      ;; `(inner 1)` returns a different value. 
+      ))
+```
+
+It is also possible to define **prerequisite groups** as shorthand for multiple prerequisites. Since a prerequisite group is just saying "this is true, and that is true, and also the other is true", they themselves use prerequisite notation:
+
+```clojure
+  (prerequisite-group [(only-numberish-values-succeed?) => true]
+    (ping 1) => 200
+    (ping "1") => 200
+    (ping 'symbol) => 404)
+
+  (fact "text"
+    (assume-prerequisite (only-numberish-values-succeed?) => true)
+    ...)
+```
+
+Prerequisite groups are looked up by pattern matching (specifically, [[unification|http://en.wikipedia.org/wiki/Unification_(computer_science)]]) with bindings made available to the body of the prerequisite group:
+
+```clojure
+  (prerequisite-group [(numberish-value-status) => ?desired-status]
+    (ping 1) => ?desired-status
+    (ping "1") => ?desired-status
+    (ping 'symbol) => 404)
+  
+  (fact "text"
+    (assume-prerequisite (numberish-value-status) => 200)
+    ...)
+```
 
 ## Forced prerequisites
 
