@@ -80,7 +80,7 @@ Prerequisite groups are looked up by pattern matching (specifically, [[unificati
     ...)
 ```
 
-## Forced prerequisites
+## Per-Example Forced prerequisites
 
 To force a prerequisite to become true, you use `ensure-prerequisite`:
 
@@ -121,4 +121,63 @@ Forcing functions are also looked up by unification and provide bindings to the 
     (reset! log (range 0 ?value)))
 ```
 
+Since the body of the function definition is just code, it can arrange to do its job however it wants. However, I hope that people will do something logic-programming-like. Here's a simple example:
 
+```clojure
+  (fact
+    (ensure-prerequisite (horse-count) => 5
+                         (cow-count) => 5)
+    ...)
+
+  ;; ... which depends on an earlier:
+
+  (to-ensure [(horse-count) => ?number]
+    (ensure-prerequisite (animal-count :species :horse) => ?number))
+
+  ;; ... which depends on an earlier:
+
+  (to-ensure [(animal-count :species ?species) => ?number]
+    (dotimes [n ?number]
+      (create-animal :species ?species
+                     :name  (str "horse-" n))))
+
+```
+
+More interesting would be to use `core.logic`, but I don't know much about it yet.
+
+
+## Forced prerequisites that span examples
+
+When testing a function that produces side-effects, you typically want more than one example of its effects:
+
+```clojure
+(fact "you can insert into the database"
+  (insert :table, :greeting "hi", :person "mom!") => truthy
+  (let [matches (select :table, :greeting "hi")
+        match (first matches)]
+    (count matches) => 1
+    (:greeting match) => "hi"
+    (:person match) => "mom!"))
+```
+
+If, say, an empty database were forced for each example, this test could not work. Instead, the empty database needs to be forced once. That's done like this:
+
+```clojure
+(fact "you can insert into the database"
+  (ensure-prerequisite-here (table :table) => empty?)    ; <<<<<<< 
+  (insert :table, :greeting "hi", :person "mom!") => truthy
+  ...)
+```
+
+Since `ensure-prerequisite-here` can be called anywhere, if you *absolutely need* for the database to be cleared at the end of your tests, you can do this:
+
+BEM: ICK!
+
+```clojure
+
+  (fact (ensure-prerequisite-here (table :table) => empty?) ...)
+  (fact (ensure-prerequisite-here (table :table) => empty?) ...)
+  (fact (ensure-prerequisite-here (table :table) => empty?)) ...)
+  (fact (ensure-prerequisite-here (table :table) => empty?) ...)
+  (ensure-prerequisite-here (ensure-prerequisite-here (table :table) => empty?))
+```
