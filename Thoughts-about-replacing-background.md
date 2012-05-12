@@ -1,6 +1,6 @@
 `background` and `against-background` are used for two things: letting you establish [[default prerequisites|Background prerequisites]] that apply to many examples or even facts, and doing [[setup and teardown|Setup, Teardown, and State]] around examples or facts. They've proven too hard to understand and awkward to implement. They need to be replaced.
 
-My idea for replacing `background` is based on these ideas:
+One idea for replacing `background` is based on these ideas:
 
 1. Setup/teardown is a procedural idea, whereas Midje's dominant metaphor is one of facts, truth statements. A better way to think of setup is to think of telling the runtime: here's a set of facts that I want you to *force* to be true (whereas the prerequisites of `provided` are about simply assuming facts are true).
 
