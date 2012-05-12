@@ -1,4 +1,4 @@
-`background` and `against-background` are used for two things: letting you establish [[default prerequisites|Background prerequisites]] that apply to many examples or even facts, and doing [[setup and teardown|Setup, Teardown, and State]] around examples or facts. They've proven too hard to understand and awkward to implement. They need to be replaced.
+`background` and `against-background` are used for two things: letting you establish [[default prerequisites|Background prerequisites]] that apply to many examples (arrow-forms, checks) or even facts, and doing [[setup and teardown|Setup, Teardown, and State]] around examples or facts. They've proven too hard to understand and awkward to implement. They need to be replaced.
 
 One idea for replacing `background` is based on these ideas:
 
@@ -8,7 +8,7 @@ One idea for replacing `background` is based on these ideas:
 
 3. It's useful to think of the setup (or fact-forcing) process as being backward chaining. That is, to establish the prerequisites the `fact` wants, you might need to establish other prerequisites, which might need to establish others, ... As more than one person has observed, Midje has something of a logic programming flavor to it, which is as I intended, and this would extend that metaphor. (I could even imagine using something like core.logic as an execution engine, which raises enticing possibilities I won't get into.)
 
-4. Scoping in Midje (the equivalent of "context" in other tools) is done with nested `facts`. (Note: this proposal doesn't properly grabble with this.)
+4. Scoping in Midje (the equivalent of "context" in other tools) is done with nested `facts`. (Note: this proposal doesn't properly grapple with this.)
 
 ## Assumed prerequisites
 
@@ -16,7 +16,7 @@ Here is how you assume prerequisites:
 
 ```clojure
   (fact "something"
-    (assume-prerequisites (ping 1) => 200          ;;;;
+    (assume-prerequisites (ping 1) => 200          ; <<<===
                           (ping "1") => 200
                           (ping 'symbol) => 404)
     (f 'first) => 3     ; first example
@@ -26,7 +26,7 @@ Here is how you assume prerequisites:
 
 ```
 
-* The prerequisites are put into force before each example and checked after each one (so that :times) arguments are obeyed. There is no way to "wrap" a prerequisite around multiple examples inside a fact and have its call count checked at the end of the wrapping scope. [I don't think that's particularly useful, so I don't want to incur the cost in complexity.]
+* The prerequisites are put into force before each example and checked after each one (so that :times arguments are obeyed). There is no way to "wrap" a prerequisite around multiple examples inside a fact and have its call count checked at the end of the wrapping scope. [I don't think that's particularly useful, given everything else, so I don't want to incur the cost in complexity.]
 
 * As is now the case, a `provided` prerequisite takes precedence over one created by `assume-prerequisites`. (As in the second example.)
 
@@ -56,7 +56,7 @@ Instead, take advantage of nested `facts`:
       ))
 ```
 
-It is also possible to define **prerequisite groups** as shorthand for multiple prerequisites. Since a prerequisite group is just saying "this is true, and that is true, and also the other is true", they themselves use prerequisite notation:
+It is also possible to define **prerequisite groups** as shorthand for multiple prerequisites. Since a prerequisite group is just saying "this is true, and that is true, and also the other is true", they themselves are titled with prerequisite notation:
 
 ```clojure
   (prerequisite-group [(only-numberish-values-succeed?) => true]
@@ -82,7 +82,7 @@ Prerequisite groups are looked up by pattern matching (specifically, [[unificati
     ...)
 ```
 
-## Per-Example Forced prerequisites
+## Per-example forced prerequisites
 
 To force a prerequisite to become true, you use `ensure-prerequisite`:
 
@@ -105,7 +105,9 @@ To force a prerequisite to become true, you use `ensure-prerequisite`:
          ...)
     ```
 
-* There's a subtle difference in the right-hand-side of the arrow. If an assumed prerequisite had `empty?` on its right-hand-side, that'd mean that the result of calling `log-contents` would be the *function* `empty?`. Here, it should be interpreted as saying, "Make it such that the checker `empty?` would return true if given the value of `(log-contents)`. It think this latter interpretation is more expressive. 
+    ... but I think it's probably too confusing.
+
+* There's a subtle difference in the right-hand-side of the arrow. If an assumed prerequisite had `empty?` on its right-hand-side, that'd mean that the result of calling `log-contents` would be the *function* `empty?`. Here, it should be interpreted as saying, "Make it such that the checker `empty?` would return true if given the value of `(log-contents)`. I think this latter interpretation is more expressive. 
 
      But it's really just a matter of convention. The "signature" `(log-contents) => empty?` is just used to look up the forcing function, and the implementation of that function can do whatever it wants.
 
@@ -120,7 +122,7 @@ Forcing functions are also looked up by unification and provide bindings to the 
 
 ```clojure
   (to-ensure [(log-contents) => (contains ?value)]
-    (reset! log (range 0 ?value)))
+    (reset! log (range 1 (inc ?value))))
 ```
 
 Since the body of the function definition is just code, it can arrange to do its job however it wants. However, I hope that people will do something logic-programming-like. Here's a simple example:
@@ -141,7 +143,7 @@ Since the body of the function definition is just code, it can arrange to do its
   (to-ensure [(animal-count :species ?species) => ?number]
     (dotimes [n ?number]
       (create-animal :species ?species
-                     :name  (str "horse-" n))))
+                     :name  (str (name ?species) "-" n))))
 
 ```
 
@@ -150,7 +152,7 @@ More interesting would be to use `core.logic`, but I don't know much about it ye
 
 ## Forced prerequisites that span examples
 
-When testing a function that produces side-effects, you typically want more than one example of its effects:
+When testing a function that produces side-effects, you typically want more than one example of its behavior. The following checks both the function's return value and its side-effect.:
 
 ```clojure
 (fact "you can insert into the database"
@@ -162,7 +164,7 @@ When testing a function that produces side-effects, you typically want more than
     (:person match) => "mom!"))
 ```
 
-If, say, an empty database were forced for each example, this test could not work. Instead, the empty database needs to be forced once. That's done like this:
+If, say, an empty table were forced for each example, this test could not work. The check of the count would be followed by the emptying of the table, which would break the next check. Instead, the empty table needs to be forced once. That's done like this:
 
 ```clojure
 (fact "you can insert into the database"
@@ -183,3 +185,9 @@ BEM: ICK!
   (fact (ensure-prerequisite-here (table :table) => empty?) ...)
   (ensure-prerequisite-here (ensure-prerequisite-here (table :table) => empty?))
 ```
+
+## Problems
+
+1. Repeating for each fact that you want the table to be empty is lame. It'd be better to have an enclosing fact describe what's to happen at the beginning of each enclosed fact. Have `ensure-prerequisite` take effect before each "thing" (example or fact) that's encountered, but not again before things enclosed in that thing?
+
+2. To simply reset an atom requires that you both name it `@log => empty?` and write a `to-ensure` description. Couldn't there be shorthand?
