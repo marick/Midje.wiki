@@ -8,6 +8,8 @@ One idea for replacing `background` is based on these ideas:
 
 3. It's useful to think of the setup (or fact-forcing) process as being backward chaining. That is, to establish the prerequisites the `fact` wants, you might need to establish other prerequisites, which might need to establish others, ... As more than one person has observed, Midje has something of a logic programming flavor to it, which is as I intended, and this would extend that metaphor. (I could even imagine using something like core.logic as an execution engine, which raises enticing possibilities I won't get into.)
 
+4. Scoping in Midje (the equivalent of "context" in other tools) is done with nested `facts`. (Note: this proposal doesn't properly grabble with this.)
+
 ## Assumed prerequisites
 
 Here is how you assume prerequisites:
