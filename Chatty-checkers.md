@@ -1,30 +1,30 @@
-Suppose you want a [[checker|checkers]] that checks integers to see if they're not only primes, but specifically [[Marsenne primes|http://en.wikipedia.org/wiki/Mersenne_prime]]. Such a checker might look like this:
+Suppose you want a [[checker|checkers]] that checks integers to see if they're not only primes, but specifically [[Mersenne primes|http://en.wikipedia.org/wiki/Mersenne_prime]]. Such a checker might look like this:
 
 ```clojure
-(defn marsenne-prime [actual]
+(defn mersenne-prime [actual]
   (and (= prime? actual)
-       (marsenne-number? actual)))
+       (mersenne-number? actual)))
 ```
 
 Here's a false `fact` and its failure report:
 
 ```clojure
-(fact 131071 => marsenne-prime)
+(fact 131071 => mersenne-prime)
 ```
 ```
 FAIL at (t_bug.clj:27)
 Actual result did not agree with the checking function.
         Actual result: 131071
-    Checking function: marsenne-prime
+    Checking function: mersenne-prime
 ```
 
-That's not hugely helpful. Did it fail because it's not prime or because it's not Marsenne? You really want to see the results of each condition in the `and` expression. That's done like this:
+That's not hugely helpful. Did it fail because it's not prime or because it's not Mersenne? You really want to see the results of each condition in the `and` expression. That's done like this:
 
 ```clojure
-(def marsenne-prime
+(def mersenne-prime
      (chatty-checker [actual]
        (and (= prime? actual)
-            (marsenne-number? actual))))
+            (mersenne-number? actual))))
 ```
 
 With such a checker, the result has additional information:
@@ -33,10 +33,10 @@ With such a checker, the result has additional information:
 FAIL at (t_bug.clj:32)
 Actual result did not agree with the checking function.
         Actual result: 131071
-    Checking function: marsenne-prime
+    Checking function: mersenne-prime
     During checking, these intermediate values were seen:        <<<=== additional information
        (= prime? actual) => false
-       (marsenne-number? actual) => true
+       (mersenne-number? actual) => true
 ```
 
 Notice that all the `and`-conditions are printed out. That's because chatty-checkers are a general-purpose mechanism<sup><a href="#footnote_1">1</a></sup>. They work with any top-level form and print out the values of its "interesting" direct descendants. For example, consider this checker:
