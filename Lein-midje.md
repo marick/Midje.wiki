@@ -1,4 +1,4 @@
-Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, use the Leiningen [Lein-Midje plugin](https://github.com/marick/lein-midje) plugin.
+Loading files containing Midje facts, or using `lein test`, doesn't produce useful overall summaries. To get summaries, use the Leiningen [Lein-Midje plugin](https://github.com/marick/lein-midje).
 
 Its summaries look like this:
 
