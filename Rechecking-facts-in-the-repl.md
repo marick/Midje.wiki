@@ -29,6 +29,20 @@ There should be some scoping mechanism that allows default metadata to be declar
 
 The fact's definition should be stored in its metadata.
 
+Note: I'm thinking that the metadata will be taken as literal (auto-quoted). That is, this:
+
+```clojure
+(fact cons {:tokens [foo bar]} ...)
+```
+
+... rather than:
+
+```clojure
+(fact 'cons {:tokens '[foo bar]} ...)
+```
+
+That means you can't play cute games with binding symbols in a scope around the `fact`. That doesn't exactly seem like a problem to me.
+
 ## Stashing facts
 
 When a fact is declared, it is turned into a zero-argument function and immediately applied.
