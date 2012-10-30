@@ -20,7 +20,7 @@ The fact's outermost doc-string, if given. It is the description that is printed
 The name of the fact. If a symbol is given in the metadata position, the string name of that symbol becomes the `name`. Otherwise, if a doc string is given, it becomes the name. Otherwise, there is no name. (In that case, Midje can't tell when a fact is redefined.)
 
 **:midje/file**, **:midje/line**, **midje/namespace**:     
-These identify the source of the fact. The line number is that of the beginning of the fact.
+These identify the source of the fact. The line number is that of the beginning of the fact. The namespace is the symbol name of the enclosing namespace, not the namespace itself.
 
 **:midje/source**: The original source of the fact.
 
