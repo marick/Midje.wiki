@@ -6,7 +6,8 @@ Every fact gets arbitrary metadata. It's described within the fact, near where t
 ;; A doc string is the :midje/description *AND* :midje/name of the fact.
 (fact "doc string" ...)
 
-;; A symbol can also be used as a :midje/name:
+;; A symbol can also be used as a :midje/name. To allow all names to be 
+;; searched with regular expressions, the symbol is converted to a string.
 (fact cons ...)
 ;; If both doc strings and symbols are given, 
 ;; the symbol takes precedence.
