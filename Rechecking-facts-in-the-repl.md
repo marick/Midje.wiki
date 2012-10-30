@@ -1,25 +1,73 @@
-## Facts
+Facts are checked as they are read. They are also stored in the repl so that you can recheck them after you make changes. You can do the following without any setup:
 
-Every fact gets arbitrary metadata. It's described within the fact, near where the doc string is now. Here are examples:
+* **recheck-fact**: Again checks the last fact checked.
+
+* **check-facts**: 
+With no arguments, checks all the facts again. Can take one or more namespace arguments to restrict checking to those namespaces. You can use symbols that name namespaces instead of true namespaces.
+
+* **forget-facts**: When Midje can tell that a fact is being redefined (see below), the old version is replaced with the new one. Otherwise, the old version stays around, and `check-facts` will check it. When that's undesirable, you can use `forget-facts` to forget all the facts from the current namespace. It's useful to put `forget-facts` just after a namespace's `ns` expression. You can also give one or more namespaces (or symbols) to forget facts in other namespaces. The keyword `:all` causes all facts in all namespaces to be forgotten.
+
+Another function, **check-matching**, works on fact metadata, which is described next.
+
+## Fact metadata
+
+Every fact can be assigned arbitrary metadata, as described below. All facts also get some predefined metadata: 
+
+**:midje/description**    
+The fact's outermost doc-string, if given. It is the description that is printed when a fact fails.
+
+**:midje/name**     
+The name of the fact. If a symbol is given in the metadata position, the string name of that symbol becomes the `name`. Otherwise, if a doc string is given, it becomes the name. Otherwise, there is no name. (In that case, Midje can't tell when a fact is redefined.)
+
+**:midje/file**, **:midje/line**, **midje/namespace**:     
+These identify the source of the fact. The line number is that of the beginning of the fact.
+
+**:midje/source**: The original source of the fact.
+
+**:midje/true-name**: A symbol that's a unique identifier.
+
+Here are examples of `:midje/description` and `:midje/name`:
 
 ```clojure
-;; A doc string is the :midje/description *AND* :midje/name of the fact.
+;; "doc string" is both the name and the description.
 (fact "doc string" ...)
 
-;; A symbol can also be used as a :midje/name. To allow all names to be 
-;; searched with regular expressions, the symbol is converted to a string.
+;; The string "cons" is the name. There is no description.
 (fact cons ...)
-;; If both doc strings and symbols are given, 
-;; the symbol takes precedence.
 
+;; The string "cons" is the name. "Cons tests" is the description.
+(fact "Cons tests" cons 
+  ...)
+```
+
+There are two ways to define metadata:
+
+```clojure
 ;; A map can be given:
-(fact {:group :core, :speed :slow} ...)
+(fact "My favorite fact"
+  {:group core, :speed slow} 
+  ...)
 
-;; Isolated keywords are taken to be metadata keys whose value is true:
+;; Isolated keywords are taken to be metadata keys whose value is `true`:
 (fact :integration ...)
 ```
 
-There should be some scoping mechanism that allows default metadata to be declared:
+Note that metadata is auto-quoted. In the first fact above, the metadata didn't need to be quoted. The same is true of symbols that name facts.
+
+### Nesting
+
+With the exception of the `:midje/description` (which is used to compose failure messages), metadata in nested facts is ignored. You cannot, for example, choose to run only one sub-fact of an outer fact.
+
+You might want a number of tests that are all integration tests. You might not want to put `:integration` metadata on each one. You can avoid that in two ways. First, you could wrap all the facts in an outermost fact:
+
+```clojure
+(fact :integration
+  (fact ...)
+  (fact ...)
+  ...)
+```
+
+That's a good solution if you only ever want to check all the integration facts together. It's not if you want to check individual facts. In such cases, use `fact-group`: 
 
 ```clojure
 (fact-group :integration
@@ -28,39 +76,54 @@ There should be some scoping mechanism that allows default metadata to be declar
 )
 ```
 
-The fact's definition should be stored in its metadata.
+The `fact-group` metadata is merged with the individual facts' metadata.
 
-Note: I'm thinking that the metadata will be taken as literal (auto-quoted). That is, this:
+### Tabular facts
 
-```clojure
-(fact cons {:tokens [foo bar]} ...)
-```
-
-... rather than:
+Tabular facts can take metadata. It can be placed either after the `tabular` token or the enclosed `fact` token. That is, the following two constructs mean the same thing:
 
 ```clojure
-(fact 'cons {:tokens '[foo bar]} ...)
+(tabular "arithmetic" :foundation
+  (fact 
+     (+ ?a ?b) => ?c)
+     ?a     ?b    ?c
+     1      2     3
+     2      2     4)
+
+(tabular 
+  (fact "arithmetic" :foundation
+     (+ ?a ?b) => ?c)
+     ?a     ?b    ?c
+     1      2     3
+     2      2     4)
 ```
 
-That means you can't play cute games with binding symbols in a scope around the `fact`. That doesn't exactly seem like a problem to me.
+## check-matching
 
-## Stashing facts
+*Note: `check-matching` provides the most general-purpose way to match metadata. In response to real use, I'll add other, special-case, check-matching functions.*
 
-When a fact is declared, it is turned into a zero-argument function and immediately applied.
-It's also stored away in a global "registry". Facts can be looked up by:
-* namespace
-* name (exact and regexp match)
-* any other metadata (such as "all integration tests")
-* any predicate you care to apply.
+`check-matching` takes a function argument. Each stashed fact's metadata is passed to the function. If the function returns a value that counts as true, the fact is checked. Here are examples:
 
-We'll want to make the common lookups easy to type and remember.
+```clojure
 
-Note: only named facts will be stashed. (Otherwise you couldn't know when a fact has been redefined and the old version should be removed.) 
+;; Check all integration facts 
+(check-matching-facts :integration)
 
-*Could editors (e.g., emacs) give names (filename+guids?) to unnamed facts (or even named ones)? That would both allow all facts to be stashed and provide a convenient way to link a failing fact back to its source. (Allowing emacs `next-error` behavior, or the current midje-mode annotation of failing facts with the failure output.)*
+;; Check all facts named "simple-fact"
+(check-matching-facts #(-> % :midje/name (= "simple-fact")))
 
-## Checking facts based on history
+;; Note that the above would match this fact, named with a symbol:
 
-Would it be useful to have a shorthand way to recheck the last fact checked? The last N facts checked? (Note that emacs midje-mode remembers the last fact checked in support of a "send a function redefinition to the repl and recheck it" keystroke.)
+(fact simple-fact ...)
+```
 
-What about a way to check the last (or last N) facts *defined*?
+## Other functions
+
+**last-fact-checked**    
+Return the last fact checked. A fact is stored as a function with metadata.
+
+**last-fact-checked**    
+The same as (:midje/source (last-fact-checked))
+
+**fetch-matching-facts**    
+Just like `check-matching-facts`, except that the facts are returned rather than checked.
