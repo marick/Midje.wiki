@@ -3,6 +3,7 @@ h3. Core features
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
+* [[Rechecking facts in the repl]]
 
 h3. Other features
 
@@ -56,7 +57,6 @@ h3. Project
 * [[Error message improvements]]
 * [[Why is it called "Midje"?|Why Midje]]
 * [[Thoughts about replacing background]]
-* [[Rechecking facts in the repl]]
 
 h3. Tips
 * [[Caching]]: Checking memoization and caching.
