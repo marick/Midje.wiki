@@ -1,3 +1,5 @@
+*This feature is available as of Midje 1.5-alpha1.*
+
 Facts are checked as they are read. They are also stored in the repl so that you can recheck them after you make changes. You can do the following without any setup:
 
 * **recheck-fact**: Again checks the last fact checked.
