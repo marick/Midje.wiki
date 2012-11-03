@@ -1,6 +1,8 @@
-*This feature is available as of Midje 1.5-alpha1.*
+*This feature is available as of Midje 1.5-alpha2.*
 
 Facts are checked as they are read. They are also stored in the repl so that you can recheck them after you make changes. You can do the following without any setup:
+
+* **load-facts**: Load all the namespaces in the `test` directory and check facts one.
 
 * **recheck-fact**: Again checks the last fact checked.
 
@@ -118,6 +120,16 @@ Tabular facts can take metadata. It can be placed either after the `tabular` tok
 
 (fact simple-fact ...)
 ```
+
+## Loading facts
+
+`(load-facts)` loads all the facts in all the namespaces in the `test` directory.
+
+`(load-facts "dir1" "dir2")` loads all the facts in all the namespaces in the given directories.
+
+`(load-facts ... :prefix "some.tests")` loads only the facts in the namespaces whose names begin with the given string.
+
+Note: `load-facts` will reload files/namespaces if they've previously been loaded. However, it will *not* reload namespaces those first-order namespaces depend on. (It uses `:reload`, not `:reload-all`.) The practical import is that if you want to reload all the facts that check a particular code-full namespace, you should first reload the code, then use `load-facts`. This suboptimal behavior is because Clojure's `(reload [..arg.. ..arg..] :reload-all)` function reloads all dependencies for *each* argument. That means that a `load-facts` of N fact files would take time proportional to roughly N^2, which is not acceptable.
 
 ## Other functions
 
