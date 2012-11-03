@@ -2,7 +2,7 @@
 
 Facts are checked as they are read. They are also stored in the repl so that you can recheck them after you make changes. You can do the following without any setup:
 
-* **load-facts**: Load all the namespaces in the `test` directory and check facts one.
+* **load-facts**: Load all the namespaces in the `test` directory and check facts.
 
 * **recheck-fact**: Again checks the last fact checked.
 
