@@ -136,7 +136,7 @@ Note: `load-facts` will reload files/namespaces if they've previously been loade
 **last-fact-checked**    
 Return the last fact checked. A fact is stored as a function with metadata.
 
-**last-fact-checked**    
+**source-of-last-fact-checked**    
 The same as (:midje/source (last-fact-checked))
 
 **fetch-matching-facts**    
