@@ -123,13 +123,17 @@ Tabular facts can take metadata. It can be placed either after the `tabular` tok
 
 ## Loading facts
 
-`(load-facts)` loads all the facts in all the namespaces in the `test` directory.
+**(load-facts)**     
+This loads all the facts in all the namespaces in the project's `test` directory.
 
-`(load-facts "dir1" "dir2")` loads all the facts in all the namespaces in the given directories.
+**(load-facts "fast-tests/dir1" "slow-tests")**     
+Load all the Clojure source below "fast-tests/dir1" and "slow-tests". The source is loaded with `require`, so the files must be in the classpath and follow the usual Clojure naming convention for namespaces.
+Even though `require` is used in the end, the arguments are partial filesystem pathnames, not namespace names. That is, `(load-facts "midje.ideas")` is incorrect. 
 
-`(load-facts ... :prefix "some.tests")` loads only the facts in the namespaces whose names begin with the given string.
+**(load-facts ... :prefix "slow-tests.circular")**     
+Loads only files whose namespace names begin with a given string. Note that the argument *does* use namespace dot notation, not filesystem pathname notation.
 
-Note: `load-facts` will reload files/namespaces if they've previously been loaded. However, it will *not* reload namespaces those first-order namespaces depend on. (It uses `:reload`, not `:reload-all`.) The practical import is that if you want to reload all the facts that check a particular code-full namespace, you should first reload the code, then use `load-facts`. This suboptimal behavior is because Clojure's `(reload [..arg.. ..arg..] :reload-all)` function reloads all dependencies for *each* argument. That means that a `load-facts` of N fact files would take time proportional to roughly N^2, which is not acceptable.
+Note: `load-facts` will reload namespaces if they've previously been `required`. However, it will *not* reload namespaces those first-order namespaces depend on. (It uses `:reload`, not `:reload-all`.) When there's more than one namespace to be loaded, I see no way to load shared dependencies only once. Reloading what is most likely the whole codebase for each fact namespace is not acceptable.
 
 ## Other functions
 
