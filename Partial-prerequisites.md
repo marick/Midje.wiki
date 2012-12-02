@@ -1,5 +1,3 @@
-*This behavior describes behavior of Midje 1.4-beta2 and higher.*
-
 By default, once you've established a prerequisite for a function, all calls to that function must match a prerequisite. For example, consider this code:
 
 ```clojure
