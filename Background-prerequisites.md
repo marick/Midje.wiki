@@ -106,7 +106,7 @@ You can also set a background that applies to the rest of the file:
 
 ``` clojure
         (background
-          (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true))
+          (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true)
         (fact ...)
 ```
 ##clojure.test##
