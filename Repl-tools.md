@@ -2,7 +2,7 @@
 
 ## In short
 
-By way of background: when facts are loaded, they're converted into values (functions with a particular calling convention) that are stored in a "compendium". By default, they're also checked as they're loaded. (Although that's a [[configuration setting|configuration files]].) The last fact checked is remembered specially. 
+By way of background: when facts are loaded, they're converted into values (functions with a particular calling convention) that are stored in a [compendium|the compendium]. By default, they're also checked as they're loaded. (Although that's a [[configuration setting|configuration files]].) The last fact checked is remembered specially. 
 
 The repl tools allow you to work with that compendium. They also support [[autotesting|autotest]], which tracks changes to files and reloads (and rechecks) them as needed. 
 
@@ -19,7 +19,20 @@ This page gives a brief summary of the various commands.
 (load-facts :all)  ;; Load everything.
 (load-facts 'proj.namespace 'proj.other.namespace)
 (load-facts 'proj.subdir.*)  ;; Load a namespace tree.
+```
 
+The `:all` argument replaces everything in the compendium. When explicit namespaces are given, they will replace themselves (if they were already present). However, other namespaces stay in the compendium. That is, suppose that you make the following two commands:
+
+```clojure
+(load-facts 'proj.util.*)
+(load-facts 'proj.chairs.*)
+```
+
+At the end of the second command, both sets of namespaces are in the compendium.
+
+Examples of other features:
+
+```clojure
 (load-facts 'namespace :print-facts)  ;; Adjust print verbosity while loading
 
 ;; Load facts works with metadata
