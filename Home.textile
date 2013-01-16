@@ -1,10 +1,11 @@
 h3. Core features 
 
-* [[Running Midje]]: Using `lein test`, `lein midje`, or `lein repl`.
+* [[Basic repl tools]]: To get started, use `lein repl`
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
-* [[Rechecking facts in the repl]]
+* [[Lein midje]]: Checking facts from the command line.
+    ** [[Lein midje options]]: More details
 
 h3. Other features
 
@@ -37,7 +38,7 @@ h3. Other features
 
 h3. Integration and migration
 * [[Migrating from clojure.test]]
-* [[lein midje]]: More about [[running midje]].
+* [[Lein midje options]]: More about [[lein midje]].
 * [[Colorizing]]: Highlight failing and future facts.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
@@ -63,3 +64,8 @@ h3. Tips
 * [[Top-down testing]]: "Programming by wishful thinking"
 * [[Testing private functions and their use|Private functions]]
 
+
+
+
+* [[Rechecking facts in the repl]]
+* [[Running Midje]]
