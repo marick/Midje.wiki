@@ -1,15 +1,5 @@
 *This feature is available as of Midje 1.5-alpha2.*
 
-Facts are checked as they are read. They are also stored in the repl so that you can recheck them after you make changes. You can do the following without any setup:
-
-* **load-facts**: Load all the namespaces in the `test` directory and check facts.
-
-* **recheck-fact**: Again checks the last fact checked.
-
-* **check-facts**: 
-With no arguments, checks all the facts again. Can take one or more namespace arguments to restrict checking to those namespaces. You can use symbols that name namespaces instead of true namespaces.
-
-* **forget-facts**: When Midje can tell that a fact is being redefined (see below), the old version is replaced with the new one. Otherwise, the old version stays around, and `check-facts` will check it. When that's undesirable, you can use `forget-facts` to forget all the facts from the current namespace. It's useful to put `forget-facts` just after a namespace's `ns` expression. You can also give one or more namespaces (or symbols) to forget facts in other namespaces. The keyword `:all` causes all facts in all namespaces to be forgotten.
 
 Another function, **check-matching**, works on fact metadata, which is described next.
 
@@ -145,3 +135,12 @@ The same as (:midje/source (last-fact-checked))
 
 **fetch-matching-facts**    
 Just like `check-matching-facts`, except that the facts are returned rather than checked.
+
+
+
+
+
+
+
+
+When Midje can tell that a fact is being redefined (see below), the old version is replaced with the new one. Otherwise, the old version stays around, and `check-facts` will check it. When that's undesirable, you can use `forget-facts` to forget all the facts from the current namespace. It's useful to put `forget-facts` just after a namespace's `ns` expression. You can also give one or more namespaces (or symbols) to forget facts in other namespaces. The keyword `:all` causes all facts in all namespaces to be forgotten.
