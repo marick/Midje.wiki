@@ -4,8 +4,8 @@ h3. Core features
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
-* [[Lein midje]]: Checking facts from the command line.
-    ** [[Lein midje options]]: More details
+* [[Command line]]: Checking facts from the command line: `lein midje` or `lein test`
+    ** [[Lein midje]]: More details
 
 h3. Other features
 
@@ -38,7 +38,7 @@ h3. Other features
 
 h3. Integration and migration
 * [[Migrating from clojure.test]]
-* [[Lein midje options]]: More about [[lein midje]].
+* [[Lein midje]]: Details beyond those given in [[Command Line]].
 * [[Colorizing]]: Highlight failing and future facts.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
