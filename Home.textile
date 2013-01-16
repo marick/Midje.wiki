@@ -1,3 +1,5 @@
+[[What's new in Midje 1.5]]
+
 h3. Core features 
 
 * [[Two words you need to know]]: The Midje terminology
@@ -60,7 +62,6 @@ h3. Videos
 * [[Emacs code to jump to a particular location in a Clojure file|http://www.youtube.com/watch?v=EA7zjWNoB0I]]
 
 h3. Project
-* [[New in 1.5]]
 * [[Roadmap]]
 * [[Help wanted]]
 * [[Error message improvements]]
