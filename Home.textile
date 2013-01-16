@@ -1,5 +1,6 @@
 h3. Core features 
 
+* [[Running Midje]]: Using `lein test`, `lein midje`, or `lein repl`.
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
