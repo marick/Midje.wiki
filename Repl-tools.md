@@ -82,8 +82,8 @@ Examples of other features:
 ### The most recently checked fact
 
 * **recheck-fact**: Check the last fact checked again. 
-* **last-checked-fact**: Provide previous fact as a value.
-* **source-of-last-checked-fact**: Show source of previous fact.
+* **last-fact-checked**: Provide previous fact as a value.
+* **source-of-last-fact-checked**: Show source of previous fact.
 
 ```clojure
 user=> (fact (+ 1 1) => 3)
