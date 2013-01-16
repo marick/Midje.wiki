@@ -18,7 +18,7 @@ See [repl tools] for brief example of each. Read on for the details.
 
 ## About the working set
 
-The working set is intended to track your focus of attention in an intuitive way such that giving commands with no arguments works on the facts you currently care about. In case what's intuitive to me isn't to you, here are the rules.
+The working set is intended to track your focus of attention in an intuitive way such that giving commands with no arguments works on the facts you currently care about. In case what's intuitive to me isn't to you, here are the basic rules. Individual commands may vary them slightly.
 
 At the beginning, Midje
 assumes you're interested in all facts in all namespaces. Therefore, these two ways of loading facts are equivalent:
@@ -45,12 +45,12 @@ As another example, consider the following:
 ```clojure
 (load-facts :all)  ;; 
 (check-facts 'scratch.util.fun)
-(load-facts)
+(check-facts)
 ```
 
-The `check-facts` restricts the working set to one namespace. The following `load-facts` will reload that namespace.
+The first `check-facts` restricts the working set to one namespace. The following `check-facts` will keep working on that namespace.
 
-### Print levels (verbosity)
+## Print levels (verbosity)
 
 Midje allows you to adjust its [[print level|print levels]] to adjust the verbosity of output. The new print levels are given as keyword arguments to compendium functions. For example, the following loads all namespaces and prints each namespace as it's loaded:
 
@@ -73,7 +73,7 @@ true
 
 Note that the namespace was printed even though the specific argument wasn't given.
 
-### Filtering facts
+## Filtering facts
 
 The compendium is organized by namespace. Except for the commands that work on a specific fact (such as `recheck-last-fact`), a command can take one or more namespace arguments. Its attention becomes restricted to those namespaces and, except for `forget-facts`, the working set is changed to match. 
 
@@ -138,4 +138,38 @@ What if the fact doesn't have a name? (They're not required.) Will loading chang
 1. Redefine the fact by giving it a name. That redefinition will replace the old one because the check for redefinition works on the body of the fact, which does not include its metadata. 
 2. Now that the fact has a stable name, change the body. 
 
-### The individual functions
+## The individual functions
+
+This section describes how the individual functions vary from the description above. See their doc strings for self-contained descriptions.
+
+### load-facts: move facts from disk into the compendium
+
+`load-facts` can take wildcard arguments, unlike all the other functions: `prog.util.*`. 
+
+When `load-facts` is given no arguments, it repeats the working set of the previous *load-facts*. That is, its working set is not affected by commands like `(check-facts)`. 
+
+Before loading new namespaces, `load-facts` clears them from the compendium. It leaves unmentioned namespaces alone. 
+
+### check-facts: check compendium facts
+
+When `check-facts` is given no arguments, it repeats the working set of the previous `load-facts`, `check-facts`, or `fetch-facts. (This is the normal behavior.)
+
+### fetch-facts: fetch, but do not execute, compendium facts
+
+A sequence of facts is returned. They may be checked with `check-one-fact`. Otherwise, this behaves exactly like `check-facts`. 
+
+### forget-facts: forget facts in the compendium
+
+Forget facts does not change the working set. So, you can do the following:
+
+```clojure
+user=> (load-facts 'proj.util.*)
+...
+# try some on-the-fly facts:
+user=> (fact ...)
+# get rid of all the facts cluttering up the compendium
+user=> (forget-facts :all)
+# redo the original `load-facts`
+user=> (load-facts)
+```
+
