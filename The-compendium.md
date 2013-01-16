@@ -1,0 +1,117 @@
+The *compendium* stores facts after they've been loaded. It stores two other pieces of information:
+
+* the fact most recently checked. 
+* the *working set*, which describes the subset of the compendium that you're working with. 
+
+These commands work on the compendium:
+
+* **load-facts**: Load namespaces and check facts.
+* **check-facts**: Check some or all of the loaded facts again (without reloading them)
+* **forget-facts**: Forget some or all of the loaded facts
+* **fetch-facts**: Return a sequence of some or all of the loaded facts.
+* **recheck-fact**: Check the last fact checked again. 
+* **last-checked-fact**: Provide previous fact as a value.
+* **source-of-last-checked-fact**: Show source of previous fact.
+
+See [repl tools] for brief example of each. Read on for the details.
+
+## Redefining facts in the compendium.
+
+[TBD]
+
+## About the working set
+
+The working set is intended to track your focus of attention in an intuitive way such that giving commands with no arguments works on the facts you currently care about. In case what's intuitive to me isn't to you, here are the rules.
+
+At the beginning, Midje
+assumes you're interested in all facts in all namespaces. Therefore, these two ways of loading facts are equivalent:
+
+```clojure
+user=> (load-facts :all)    ;; `:all` is shorthand for "all project test and source namespaces"
+user=> (load-facts)
+```
+
+The first changes the working set to what it already was. The second uses the original working set.
+
+If you give arguments to `load-facts`, you also change the working set. So consider these commands:
+
+```clojure 
+(load-facts 'scratch.util.* :core)
+(check-facts)
+(load-facts)
+```
+
+The first command loads a particular set of facts (the "core" facts in the `scratch.util` namespaces). Thereafter, both the argument-free `check-facts` and `load-facts` will act as if you'd repeated the arguments. 
+
+As another example, consider the following: 
+
+```clojure
+(load-facts :all)  ;; 
+(check-facts 'scratch.util.fun)
+(load-facts)
+```
+
+The `check-facts` restricts the working set to one namespace. The following `load-facts` will reload that namespace.
+
+### Print levels (verbosity)
+
+Midje allows you to adjust its [[print level|print levels]] to adjust the verbosity of output. The new print levels are given as keyword arguments to compendium functions. For example, the following loads all namespaces and prints each namespace as it's loaded:
+
+```clojure
+user=> (load-facts :all :print-namespaces)
+= Namespace as-documentation.t-assumptions
+= Namespace as-documentation.t-defining-checkers
+= Namespace as-documentation.t-prerequisites
+...
+```
+
+The print level is remembered by the different commands. So, suppose you use `check-facts` to narrow the working set:
+
+```clojure
+user=> (check-facts 'midje.util.t-laziness)
+= Namespace midje.util.t-laziness
+All claims (23) have been confirmed.
+true
+```
+
+Note that the namespace was printed even though the specific argument wasn't given.
+
+### Filtering facts
+
+The compendium is organized by namespace. Except for the commands that work on a specific fact (such as `recheck-last-fact`), a command can take one or more namespace arguments. Its attention becomes restricted to those namespaces and, except for `forget-facts`, the working set is changed to match. 
+
+Namespaces can be either true namespace values (like that pointed to by `*ns*`) or symbols naming namespaces. As a special case, `load-facts` can take a wildcard namespace like `midje.util.*`. That refers to all namespaces whose names begin with "midje.util.". 
+
+Within those namespaces, facts can also be filtered by metadata. There are five types of filters:
+
+* **keywords** select any fact whose metadata contains a truthy value for that key.
+
+    ```clojure
+    (load-facts 'proj.util.* :integration)
+    ```
+
+* **strings** select any fact whose name *contains* the string. (It needn't be an exact match.)
+
+    ```clojure
+    (load-facts :all "compendi")  ;; Would match facts with either "compendium" or "compendia"
+    ```
+
+* **regular expressions** select any fact whose name contains a substring that matches the regular expression.
+
+     ```clojure
+     (check-facts #"bug-\d+")     ;; Check facts whose name contains a bug report number.
+     ```
+
+* **functions** are passed a fact's metadata. If the function returns a truthy value, the fact is included.
+
+     ```clojure
+     (fetch-facts #(> (:midje/name %) 33))  ;; fetch facts with really long names
+     (load-facts :all (complement :slow))   ;; load facts that are not slow.
+
+* **multiple filters** select facts that match any of the filters.
+
+    ```clojure
+    (load-facts (complement :slow) :core)   ;; Load facts that are not slow or are core.
+    ```
+
+### The individual functions
