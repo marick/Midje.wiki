@@ -1,5 +1,6 @@
 h3. Core features 
 
+* [[Two words you need to know]]: The Midje terminology
 * [[Basic repl tools]]: To get started, use `lein repl`
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
