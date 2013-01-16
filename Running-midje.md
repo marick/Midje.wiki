@@ -1,5 +1,3 @@
-*Some of these features are only available in Midje 1.5. Exceptions are noted below.* 
-
 Although you could use Midje without [Leiningen](https://github.com/technomancy/leiningen), I don't recommend it. That said, there are three ways to run Midje: via `lein test`, `lein midje`, and `lein midje :autotest`.
 
 ## Two words to know
