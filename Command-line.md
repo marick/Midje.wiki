@@ -1,21 +1,5 @@
 There are three common ways to run Midje: via `lein test`, `lein midje`, and `lein midje :autotest`.
 
-## Two words to know
-
-Midje uses "fact" in the way other frameworks use "test", and "check" in the way other frameworks use "assertion". Here's a fact with two checks:
-
-```clojure
-(fact "both addition and multiplication have a unit element"
-   (+ 5 0) => 5
-   (* 5 1) => 5)
-```
-
-## Running Midje from the repl
-
-For learning Midje, the easiest way to run it is via `lein repl`. That's done like this:
-
-
-
 ## Lein midje
 
 As explained below, `lein test` makes it awkward to get an accurate combined failure count from your `clojure.test` and Midje tests. Therefore I recommend `lein midje`, which you can [install as a Leiningen plugin](https://github.com/marick/lein-midje).
@@ -82,6 +66,8 @@ It's often convenient to have `lein midje` make all its checks, then wait around
 Changes propagate. Therefore, if a source file changes, all files that depend on it, either directly or indirectly, are also considered changed. Therefore, a change to source will cause tests and facts to be rechecked. (File dependencies are discovered from namespace `ns` statements, so dependencies created by, say, `load-file` or `(require (calculate-namespace))` aren't tracked.)
 
 `:autotest` can be told to watch only certain subdirectories. See [[lein midje]] or `lein help midje` for details. 
+
+(Note: Although this is the command-line interface to the [[repl tools]] `autotest` function, you don't get a repl prompt you can type at.)
 
 ## Continuing to use `lein test`
 
