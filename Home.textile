@@ -60,7 +60,7 @@ h3. Videos
 * [[Emacs code to jump to a particular location in a Clojure file|http://www.youtube.com/watch?v=EA7zjWNoB0I]]
 
 h3. Project
-* [[New in 1.4]]
+* [[New in 1.5]]
 * [[Roadmap]]
 * [[Help wanted]]
 * [[Error message improvements]]
