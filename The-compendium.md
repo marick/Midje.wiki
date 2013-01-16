@@ -15,9 +15,6 @@ These commands work on the compendium:
 
 See [repl tools] for brief example of each. Read on for the details.
 
-## Redefining facts in the compendium.
-
-[TBD]
 
 ## About the working set
 
@@ -113,5 +110,32 @@ Within those namespaces, facts can also be filtered by metadata. There are five 
     ```clojure
     (load-facts (complement :slow) :core)   ;; Load facts that are not slow or are core.
     ```
+
+## Redefining facts in the compendium.
+
+Suppose you have a namespace that contains this fact:
+
+```clojure
+(fact (+ 1 1) => 2)
+```
+
+If you reload that namespace (whether via `load-facts`, `load-file`, `require`, or – for that matter – cutting and pasting the contents into the repl), you don't want to get two copies of it in the compendium. For that reason, a fact is only added to the compendium if it has a different body than a fact that's already there. This check is namespace-specific. If you have the same fact in two different namespaces, you'll get two copies, one under each namespace.
+
+Now let's suppose you have a fact like this:
+
+```clojure
+(fact "the `throws` checker accepts many varieties of arglists"
+  (throw-exception "msg") => (throws Error)
+  (throw-exception "msg") => (throws "msg")
+  (throw-exception "msg") => (throws #(= "msg" (.getMessage %)))
+  ...)
+```
+
+... and you want to add a new check inside the fact. You want the new version to replace the old one. That will happen provided the name (the doc string) remains unchanged. 
+
+What if the fact doesn't have a name? (They're not required.) Will loading changed versions lead to many variants cluttering up the compendium? Not if you work in two steps:
+
+1. Redefine the fact by giving it a name. That redefinition will replace the old one because the check for redefinition works on the body of the fact, which does not include its metadata. 
+2. Now that the fact has a stable name, change the body. 
 
 ### The individual functions
