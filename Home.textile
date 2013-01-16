@@ -52,8 +52,9 @@ h3. Integration and migration
 * [[Cascalog functions|https://github.com/sritchie/midje-cascalog]]
 
 h3. Bending Midje to your will
-* [[Configuration files]]
-* [[Customizing reporting]]
+* [[Print levels]]: Control verbosity.
+* [[Configuration files]]: Control everything.
+* [[Customizing reporting]]: Making Midje speak such that your continuous build server (for example) understands.
 
 h3. Videos
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
