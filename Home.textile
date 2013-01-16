@@ -35,16 +35,23 @@ h3. Other features
     ** [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
     ** [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
 * [[Setup, teardown, and state]]: Executing code before, after, and around multiple facts or individual checks.
-* [[Production mode]]: Preventing Midje code from being compiled into production code.
+* [[Repl tools]]
+** [[Metadata]]: Add information to facts
+** [[The compendium]]: Working with loaded facts
+** [[Autotesting]]: Tracking file changes and reloading facts. 
 
 h3. Integration and migration
 * [[Migrating from clojure.test]]
+* [[Production mode]]: Preventing Midje code from being compiled into production code.
 * [[Lein midje]]: Details beyond those given in [[Command Line tools]].
 * [[Colorizing]]: Highlight failing and future facts.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
-
 * [[Cascalog functions|https://github.com/sritchie/midje-cascalog]]
+
+h3. Bending Midje to your will
+* [[Configuration files]]
+* [[Customizing reporting]]
 
 h3. Videos
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
