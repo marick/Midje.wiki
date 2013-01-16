@@ -8,7 +8,7 @@ The repl tools allow you to work with that compendium. They also support [[autot
 
 This page gives a brief summary of the various commands.
  
-### Loading facts into memory and working with them. ([[Details|The in-memory compendium]])
+### Loading facts into memory and working with them. ([[Details|The compendium]])
 
 (Some of these commands work with fact [[metadata]].) 
 
