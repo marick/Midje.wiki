@@ -37,7 +37,7 @@ h3. Other features
 
 h3. Integration and migration
 * [[Migrating from clojure.test]]
-* [[lein midje]]: More about [[Running Midje]].
+* [[lein midje]]: More about [[running midje]].
 * [[Colorizing]]: Highlight failing and future facts.
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer).
