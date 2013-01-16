@@ -173,3 +173,31 @@ user=> (forget-facts :all)
 user=> (load-facts)
 ```
 
+### last-fact-checked: return whichever fact was last checked.
+
+```clojure
+user=> (fact "fred" 1 => 1)
+true
+user=> (:midje/name (meta (last-fact-checked)))
+"fred"
+```
+
+### recheck-fact: recheck the last fact checked
+
+The same as `(check-one-fact (last-fact-checked))`, but with a little additional verbiage:
+
+```clojure
+user=> (recheck-fact)
+All claims (1) have been confirmed.
+true
+```
+
+### source-of-last-fact-checked
+
+The same as `(:midje/source (meta (last-fact-checked)))`. 
+
+```clojure
+user=> (source-of-last-fact-checked)
+(fact "fred" 1 => 1)
+```
+
