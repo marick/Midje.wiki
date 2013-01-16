@@ -2,13 +2,6 @@ Although you could use Midje without [Leiningen](https://github.com/technomancy/
 
 ## Two words to know
 
-Midje uses "fact" in the way other frameworks use "test", and "check" in the way other frameworks use "assertion". Here's a fact with two checks:
-
-```clojure
-(fact "both addition and multiplication have a unit element"
-   (+ 5 0) => 5
-   (* 5 1) => 5)
-```
 
 ## Lein midje
 
