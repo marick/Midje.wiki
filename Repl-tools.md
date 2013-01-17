@@ -2,6 +2,8 @@
 
 ## In short
 
+(See [[basic repl tools]] for an even shorter introduction.)
+
 By way of background: when facts are loaded, they're converted into values (functions with a particular calling convention) that are stored in a [compendium|the compendium]. By default, they're also checked as they're loaded. (Although that's a [[configuration setting|configuration files]].) The last fact checked is remembered specially. 
 
 The repl tools allow you to work with that compendium. They also support [[autotesting|autotest]], which tracks changes to files and reloads (and rechecks) them as needed. 
