@@ -4,6 +4,8 @@
 
 * The verbosity of Midje output can be controlled with [[print levels]].
 
+* There's been a heavy emphasis on in-repl documentation. There are various `doc` arguments that summarize groups of command or general concepts. A `guide` command makes it easy to jump from the repl to the user manual (wiki).
+
 * Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [[the compendium|in the repl]] or via [[lein midje]].
 
 * Previously, loading facts checked them, then discarded them. They are now preserved in [[the compendium]]. 
@@ -15,4 +17,8 @@
 * I've started to evolve the codebase to attract new committers.
 
     The Midje codebase suffered from its history. It was my first Clojure project, developed to scratch a particular itch, and some early mistakes lingered way past May 23, 2010. Moreover, it's had an interesting evolution. Midje started as something that focused enormously on the macroexpansion of a particular syntax. It became a more normal program that works with runtime state. However the macroexpansion/parsing focus remained smeared all through the codebase, making it forbidding for new committers. The plugin interface for reporting is the first step toward making Midje properly modular, with the subtle code nicely encapsulated.
+
+* There are a number of minor (and, I hope, invisible) usability improvements.
+
+* Clojure 1.2.X is no longer supported.
 
