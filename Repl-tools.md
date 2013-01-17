@@ -9,6 +9,16 @@ By way of background: when facts are loaded, they're converted into values (func
 The repl tools allow you to work with that compendium. They also support [[autotesting|autotest]], which tracks changes to files and reloads (and rechecks) them as needed. 
 
 This page gives a brief summary of the various commands.
+
+### Autotesting
+
+```clojure
+(autotest)
+(autotest :dirs ["test/midje/util" "src/midje/util"])
+
+
+[TBD]
+
  
 ### Loading facts into memory and working with them. ([[Details|The compendium]])
 
