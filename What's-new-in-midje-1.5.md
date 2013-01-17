@@ -8,6 +8,8 @@
 
 * Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [[the compendium|in the repl]] or via [[lein midje]].
 
+* There is an experimental version of generative testing ("quickcheck"), due to Alex Baranosky.
+
 * Previously, loading facts checked them, then discarded them. They are now preserved in [[the compendium]]. 
 
     * If you're fond of working in the reply, there are a variety of [[repl tools|tools]] to let you load facts, recheck them, delete them from the compendium, and so on. These are intended to support both in-repl use and use by smart editors. 
