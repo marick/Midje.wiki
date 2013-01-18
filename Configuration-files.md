@@ -1,3 +1,5 @@
+*This feature is available in Midje 1.5+.*
+
 On startup, Midje loads `${HOME}/.midje.clj` and `./.midje.clj` (in that order). You can change configuration files with [[lein-midje]]:
 
 ```bash
@@ -41,7 +43,7 @@ You can temporarily change the configuration like this:
     The "emitter" formats Midje output. The default emitter is `'midje.emission.plugins.default`. That's currently the only one. You can [[add your own|customizing reporting]], though. If that code is in your project classpath, you can use a namespace name (symbol) to identify it. You can also use a string to refer to a Clojure file that will be loaded with `load-file`. Pqthnames can be absolute or relative to the project root.
 
 * :check-after-creation <true or false>
-    By default, Midje facts are checked immediately as they're loaded. When set to `false`, you need to use a [[repl tool]] like `check-facts` to check them. Note that [[autotest]] obeys this option.
+    By default, Midje facts are checked immediately as they're loaded. When set to `false`, you need to use a [[repl tool|repl tools]] like `check-facts` to check them. Note that [[autotest]] obeys this option.
 
 * :visible-deprecation <true or false>
     By default, Midje warns you (once) when you use a deprecated feature. This option can turn off those warnings.
