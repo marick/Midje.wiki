@@ -12,7 +12,7 @@
 
 * Previously, loading facts checked them, then discarded them. They are now preserved in [[the compendium]]. 
 
-    * If you're fond of working in the reply, there are a variety of [[repl tools|tools]] to let you load facts, recheck them, delete them from the compendium, and so on. These are intended to support both in-repl use and use by smart editors. 
+    * If you're fond of working in the reply, there are a variety of [[tools|repl tools]] to let you load facts, recheck them, delete them from the compendium, and so on. These are intended to support both in-repl use and use by smart editors. 
 
 * You can [[autotest]] in the repl, rather than just from `lein midje`. (An autotester tracks changes in files and retests as needed.) The in-repl version does not interfere (much) with your use of the repl. 
 
