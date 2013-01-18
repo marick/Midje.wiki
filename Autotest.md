@@ -1,3 +1,5 @@
+*In-repl autotesting is only available in Midje 1.5*
+
 In the jargon, "autotesting" refers to a program that watches for changes to files. When it sees a file change, it reruns any tests that depend on the changed file. Midje supports autotesting.
 
 There are two simple ways to use it, from the command line and from the repl.
