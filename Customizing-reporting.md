@@ -157,3 +157,55 @@ which the function is called.
     In other cases, no argument is given.
 
 ## The failure API
+
+`fail` is passed different maps, depending on the details of the failure. The type of failure is always the `:type` key in the map.
+
+* **:actual-result-did-not-match-expected-value**
+
+  From, for example, `(fact (+ 1 2) => (+ 1 5))`
+     * `:expected-result` (`5` in this case)
+     * `:actual` (`3` in this case)
+   <br/>&nbsp;
+
+* **:actual-result-should-not-have-matched-expected-value** 
+
+    From, for example, `(fact (+ 1 2) =not=> (+ 1 2)`
+    * :expected-result (`3` in this case)
+    * :actual (`3` in this case)
+   <br/>&nbsp;
+
+* **:actual-result-did-not-match-checker**
+
+    From, for example, `(+ 1 2) => (roughly 10000)`
+    * `:expected-result-form` (`(roughly 10000)` in this case)
+    * `:actual` (`3` in this case)
+    * `:intermediate-results` (a sequence of Clojure forms from [[chatty checkers]]
+    * `:notes` (a sequence of strings)
+   <br/>&nbsp;
+
+* **:actual-result-should-not-have-matched-checker**
+
+    From, for example, `(+ 1 2) =not=> (roughly 3)`
+    * `:expected-result-form` (`(roughly 3)` in this case)
+    * `:actual` (`3` in this case)
+   <br/>&nbsp;
+
+* **:some-prerequisites-were-called-the-wrong-number-of-times**
+    * `:expected-count` A number or sequence.
+    * `:actual-count`
+    * `:expected-result-form` 
+   <br/>&nbsp;
+
+* **:prerequisite-was-called-with-unexpected-arguments**
+
+    **TBD**: It's complicated.
+   <br/>&nbsp;
+
+* **:parse-error**
+   * `:notes` Text about the error.
+   <br/>&nbsp;
+
+* **:exception-during-parsing**
+    * `:macro-form` The form being translated when the exception happened.
+    * `:stacktrace` A stacktrace, filtered down to Midje functions. (Still largely useless) 
+   <br/>&nbsp;
