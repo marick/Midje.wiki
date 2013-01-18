@@ -1,4 +1,4 @@
-* Midje has [[configuration files]] to control its behavior. Different configuration files can be selected from [[lein repl]], which is useful for things like build servers. 
+* Midje has [[configuration files]] to control its behavior. Different configuration files can be selected from [[lein midje]], which is useful for things like build servers. 
 
 * There is now a plugin interface that allows you to [[customizing reporting|customize reporting]]. This is also useful for working with build servers.
 
