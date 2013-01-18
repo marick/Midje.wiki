@@ -40,7 +40,7 @@ h3. Other features
 * [[Repl tools]]
 ** [[Metadata]]: Add information to facts
 ** [[The compendium]]: Working with loaded facts
-** [[Autotesting]]: Tracking file changes and reloading facts. 
+** [[Autotest|Autotesting]]: Tracking file changes and reloading facts. 
 
 h3. Integration and migration
 * [[Migrating from clojure.test]]
