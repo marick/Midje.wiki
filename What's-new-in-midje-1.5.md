@@ -1,6 +1,6 @@
 * Midje has [[configuration files]] to control its behavior. Different configuration files can be selected from [[lein midje]]. That's useful for things like build servers.<br/>&nbsp;<br/> 
 
-* There is now a plugin interface that allows you to [[customizing reporting|customize reporting]]. This is also useful for working with build servers.<br/>&nbsp;<br/>
+* There is now a plugin interface that allows you to [[customize reporting|customizing reporting]]. This is also useful for working with build servers.<br/>&nbsp;<br/>
 
 * The verbosity of Midje output can be controlled with [[print levels]].<br/>&nbsp;<br/>
 
