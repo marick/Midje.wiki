@@ -36,22 +36,27 @@ You can temporarily change the configuration like this:
 
 ## Configuration options
 
-* :print-level <keyword>
-    Change the verbosity of Midje output. The default argument is `:print-normally`. See [[print levels]] for a list.
+* **:print-level** \<keyword>
 
-* :emitter <namespace name or string>
-    The "emitter" formats Midje output. The default emitter is `'midje.emission.plugins.default`. That's currently the only one. You can [[add your own|customizing reporting]], though. If that code is in your project classpath, you can use a namespace name (symbol) to identify it. You can also use a string to refer to a Clojure file that will be loaded with `load-file`. Pqthnames can be absolute or relative to the project root.
+    Change the verbosity of Midje output. The default argument is `:print-normally`. See [[print levels]] for a list.<p>&nbsp;</p>
 
-* :check-after-creation <true or false>
-    By default, Midje facts are checked immediately as they're loaded. When set to `false`, you need to use a [[repl tool|repl tools]] like `check-facts` to check them. Note that [[autotest]] obeys this option.
+* **:emitter** \<namespace name or string>
 
-* :visible-deprecation <true or false>
-    By default, Midje warns you (once) when you use a deprecated feature. This option can turn off those warnings.
+    The "emitter" formats Midje output. The default emitter is `'midje.emission.plugins.default`. That's currently the only one. You can [[add your own|customizing reporting]], though. If that code is in your project classpath, you can use a namespace name (symbol) to identify it. You can also use a string to refer to a Clojure file that will be loaded with `load-file`. Pqthnames can be absolute or relative to the project root.<p>&nbsp;</p>
 
-* :visible-future <true or false>
-    By default, Midje produces output for [[future facts]] (TODOs). This option can turn off that output.
+* **:check-after-creation** \<true or false>
 
-* :partial-prerequisites <true or false>
+    By default, Midje facts are checked immediately as they're loaded. When set to `false`, you need to use a [[repl tool|repl tools]] like `check-facts` to check them. Note that [[autotest]] obeys this option.<p>&nbsp;</p>
+
+* **:visible-deprecation** \<true or false>
+
+    By default, Midje warns you (once) when you use a deprecated feature. This option can turn off those warnings.<p>&nbsp;</p>
+
+* **:visible-future** \<true or false>
+
+    By default, Midje produces output for [[future facts]] (TODOs). This option can turn off that output.<p>&nbsp;</p>
+
+* **:partial-prerequisites** \<true or false>
+
     This option controls what happens when a prerequisite is called with unexpected arguments. Normally, it produces a failure. When this option is set to `true`, though, prerequisites become [[partial|partial prerequisites]], which means that a call with unexpected arguments "falls through" to the true function (if it exists). That's useful for testing recursive functions. Remember that you can scope the behavior 
-of prerequisites with `with-augmented-config`. 
-
+of prerequisites with `with-augmented-config`. <p>&nbsp;</p>
