@@ -14,10 +14,12 @@ This page gives a brief summary of the various commands.
 
 ```clojure
 (autotest)
-(autotest :dirs ["test/midje/util" "src/midje/util"])
+(autotest :dirs "test/midje/util" "src/midje/util")
 
-
-[TBD]
+(autotest :pause)
+(autotest :resume)
+(autotest :stop)
+```
 
  
 ### Loading facts into memory and working with them. ([[Details|The compendium]])
