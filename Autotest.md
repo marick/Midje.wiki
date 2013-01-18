@@ -31,7 +31,7 @@ Repl:
 user=> (autotest :dirs dir1 dir2)
 ```
 
-Note that choosing particular directories can cause changes to be missed. Consider the above exampler, where *TEST* depends on *INTERMEDIATE*, which depends on *SOURCE*. If *INTERMEDIATE* is not in one of the watched directories, a change in *SOURCE* won't cause *TEST* to be reloaded. 
+Note that choosing particular directories can cause changes to be missed. Consider the above example, where *TEST* depends on *INTERMEDIATE*, which depends on *SOURCE*. If *INTERMEDIATE* is not in one of the watched directories, a change in *SOURCE* won't cause *TEST* to be reloaded. 
 
 By default, autotesting checks for changes twice each second. That can't be changed from the commmand line. It can be changed in the repl:
 
