@@ -25,6 +25,6 @@ Therefore: if there's a call to a function, like `internal`, that:
 * has at least one prerequisite defined for it, 
 * but none of the prerequisites match the arguments in the call,
 * and `internal` is already defined as a function, 
-* _and_ the configuration variable `midje.config/*allow-default-prerequisites*` is rebound to `true`, then
+* _and_ the configuration variable `midje.config/*allow-default-prerequisites*` (or, after Midje 1.5, the [configuration option|configuration files] `:partial-prerequisites`) is set to `true`, then
 
 the existing function will be applied to the given arguments.
