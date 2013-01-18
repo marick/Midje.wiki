@@ -10,7 +10,7 @@ The repl tools allow you to work with that compendium. They also support [[autot
 
 This page gives a brief summary of the various commands.
 
-### Autotesting
+### Autotesting ([[Details|autotest]])
 
 ```clojure
 (autotest)
