@@ -1,30 +1,29 @@
-* Midje has [[configuration files]] to control its behavior. Different configuration files can be selected from [[lein midje]]. That's useful for things like build servers. 
+* Midje has [[configuration files]] to control its behavior. Different configuration files can be selected from [[lein midje]]. That's useful for things like build servers.<br/>&nbsp;<br/> 
 
-* There is now a plugin interface that allows you to [[customizing reporting|customize reporting]]. This is also useful for working with build servers.
+* There is now a plugin interface that allows you to [[customizing reporting|customize reporting]]. This is also useful for working with build servers.<br/>&nbsp;<br/>
 
-* The verbosity of Midje output can be controlled with [[print levels]].
+* The verbosity of Midje output can be controlled with [[print levels]].<br/>&nbsp;<br/>
 
-* There's been a heavy emphasis on in-repl documentation. There are various `doc` arguments that summarize groups of command or general concepts. A `guide` command makes it easy to jump from the repl to the user manual (wiki).
+* There's been a heavy emphasis on in-repl documentation. There are various `doc` arguments that summarize groups of command or general concepts. A `guide` command makes it easy to jump from the repl to the user manual (wiki).<br/>&nbsp;<br/>
 
-* Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [in the repl|the compendium]] or via [[lein midje]].
+* Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [[in the repl|the compendium]] or via [[lein midje]].<br/>&nbsp;<br/>
 
-* There is an experimental version of generative testing ("quickcheck"), due to Alex Baranosky.
+* There is an experimental version of generative testing ("quickcheck"), due to Alex Baranosky.<br/>&nbsp;<br/>
 
-* Previously, loading facts checked them, then discarded them. They are now preserved in [[the compendium]]. 
+* Previously, loading facts checked them, then discarded them. They are now preserved in [[the compendium]]. <br/>&nbsp;<br/>
 
-    * If you're fond of working in the reply, there are a variety of [[tools|repl tools]] to let you load facts, recheck them, delete them from the compendium, and so on. These are intended to support both in-repl use and use by smart editors. 
+    * If you're fond of working in the repl, there are a variety of [[tools|repl tools]] to let you load facts, recheck them, delete them from the compendium, and so on. These are intended to support both in-repl use and use by smart editors. <br/>&nbsp;<br/>
 
-* You can [[autotest]] in the repl, rather than just from `lein midje`. (An autotester tracks changes in files and retests as needed.) The in-repl version does not interfere (much) with your use of the repl. 
+* You can [[autotest]] in the repl, rather than just from `lein midje`. (An autotester tracks changes in files and retests as needed.) The in-repl version does not interfere (much) with your use of the repl.<br/>&nbsp;<br/>
 
 * I've started to evolve the codebase to attract new committers.
 
-    The Midje codebase suffered from its history. It was my first Clojure project, developed to scratch a particular itch, and some early mistakes lingered way past May 23, 2010. (For example, some of the early names were–and remained–*horrible*.
+    The Midje codebase suffered from its history. It was my first Clojure project, developed to scratch a particular itch, and some early mistakes lingered way past May 23, 2010. (For example, some of the early names were – and remained – *horrible*.)
 
-    Moreover, Midje has had an interesting evolution. It started as something that focused enormously on the macroexpansion of a particular syntax. It became a more normal program that works with runtime state. However the macroexpansion/parsing focus remained smeared all through the codebase, making it forbidding for new committers. The plugin interface for reporting is the first step toward making Midje properly modular, with the subtle code nicely encapsulated. More remains to be done.
+    Moreover, Midje has had an interesting evolution. It started as something that focused enormously on the macroexpansion of a particular syntax. It became a more normal program that works with runtime state. However the macroexpansion/parsing focus remained smeared all through the codebase, making it forbidding for new committers. The plugin interface for reporting is the first step toward making Midje properly modular, with the subtle code nicely encapsulated. More remains to be done.<br/>&nbsp;<br/>
 
-* There are a number of minor (and, I hope, invisible) usability improvements.
+* There are a number of minor (and, I hope, invisible) usability improvements.<br/>&nbsp;<br/>
 
-* Clojure 1.2.X is no longer supported.
+* Clojure 1.2.X is no longer supported.<br/>&nbsp;<br/>
 
-* Much of what `lein midje` did was moved into Midje proper, made available through the repl as well as through the command line, and generally improved.
-
+* Much of what `lein midje` did was moved into Midje proper, made available through the repl as well as through the command line, and generally improved.<br/>&nbsp;<br/>
