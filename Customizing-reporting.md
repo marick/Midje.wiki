@@ -32,6 +32,7 @@ function to print something:
 
 ```clojure
 (ns ^{:doc "Adding an emitter that brags about fact results"}
+(ns ^{:doc "Adding an emitter that brags about fact results"}
   example.pass-emitter
   (:require [midje.emission.plugins.util :as util]
             [midje.data.fact :as fact]
@@ -39,7 +40,7 @@ function to print something:
             [midje.emission.state :as state]))
 
 (defn finishing-top-level-fact [fact]
-  (util/emit-one-line (format "Dude! `%s` at line %d of %s totally passed!"
+  (util/emit-one-line (format "Dude! `%s` at line %d of %s totally finished!"
                               (fact/name fact)
                               (fact/line fact)
                               (fact/file fact)))
@@ -58,7 +59,6 @@ function to print something:
 
 ;; Here's where the installation happens.
 (state/install-emission-map emission-map)
-
 ```
 
 
