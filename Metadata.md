@@ -68,7 +68,7 @@ That's a good solution if you only ever want to check all the integration facts 
 
 The `fact-group` metadata is merged with the individual facts' metadata.
 
-## Tabular facts
+### Tabular facts
 
 Tabular facts can take metadata. It can be placed either after the `tabular` token or the enclosed `fact` token. That is, the following two constructs mean the same thing:
 
