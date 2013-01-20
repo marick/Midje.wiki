@@ -32,7 +32,6 @@ function to print something:
 
 ```clojure
 (ns ^{:doc "Adding an emitter that brags about fact results"}
-(ns ^{:doc "Adding an emitter that brags about fact results"}
   example.pass-emitter
   (:require [midje.emission.plugins.util :as util]
             [midje.data.fact :as fact]
