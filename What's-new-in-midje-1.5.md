@@ -24,4 +24,6 @@
 
 * There are a number of minor (and, I hope, invisible) usability improvements.<br/>&nbsp;<br/>
 
+* Clojure 1.2.X is no longer supported.
+
 * Much of what `lein midje` did was moved into Midje proper, made available through the repl as well as through the command line, and generally improved.<br/>&nbsp;<br/>
