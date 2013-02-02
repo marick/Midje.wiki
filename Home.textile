@@ -66,6 +66,7 @@ h3. Project
 * [[Roadmap]]
 * [[Help wanted]]
 * [[Error message improvements]]
+* [[Syntax errors that will not be fixed]]
 * [[Why is it called "Midje"?|Why Midje]]
 * [[Thoughts about replacing background]]
 
