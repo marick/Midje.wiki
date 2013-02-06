@@ -16,6 +16,10 @@
 
 * You can [[autotest]] in the repl, rather than just from `lein midje`. (An autotester tracks changes in files and retests as needed.) The in-repl version does not interfere (much) with your use of the repl.
 
+* Midje produces more, and more helpful, errors.
+
+* The syntax of background forms has been made less picky.
+
 * I've started to evolve the codebase to attract new committers.
 
     The Midje codebase suffered from its history. It was my first Clojure project, developed to scratch a particular itch, and some early mistakes lingered way past May 23, 2010. (For example, some of the early names were – and remained – *horrible*.)
