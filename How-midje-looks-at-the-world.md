@@ -1,0 +1,73 @@
+Midje's _idealistic_ view of the world is that a program is composed of functions. When talking about functions, we want to make specific factual claims about them: "here is a useful fact about _F_: ...". 
+
+Here's a fact about integers:
+
+```clojure
+(fact "for some numbers, adding it to itself is the same as multiplying it by itself")
+```
+
+A person encountering such a fact might ask two questions:
+
+* "For example? (Your abstract statement isn't wildly useful.)"
+* "Are you sure?"
+
+Those questions can be answered like this:
+
+```clojure
+(fact "for some numbers, adding it to itself is the same as multiplying it by itself"
+  (+ 0 0) => (* 0 0)
+  (+ 2 2) => (* 2 2))
+```
+
+Here, we've shown two numbers (0 and 2) for which the fact is true. Moreover, a dumb program (Midje) can check that the claim is really true for those two numbers. If it's *not* true for one of them, we know we need to do some work on the implementation of addition or multiplication (or question the very foundations of all our beliefs -- but Midje will leave such existential crises to you).
+
+Here's another factual claim:
+
+```clojure
+(fact "addition is the inverse of subtraction"
+  (-> 5 (+ 10) (- 10)) => 5))
+```
+
+This example is slightly different. If Midje checks the `->` form and approves of it, we don't absolutely know that the claimed fact is true for *all* numbers: we really only know it's true of 5 and 10. But -- provided we chose a good example -- our confidence that the fact is true is *sufficiently heightened* that we can move on to other problems.
+
+---------
+
+Generally speaking, functions don't stand alone. A function we write will use other functions. In such a case, a claim that "it is a _fact_ that `(f 1)` produces..." is only true when a subsidiary claim about `g` (which `f` uses) is also true. As a simple example, consider these two interrelated functions:
+
+```clojure
+(defn g [n] n)
+(defn f [n] n)
+```
+
+Here's a fact about `f`:
+
+```clojure
+(fact "f returns its argument"
+  (f 1) => 1)
+```
+
+While that's true, we might want to document the relationship between `f` and `g`:
+
+```clojure
+(fact "f returns whatever g returns"
+  (f 1) => 1)
+  (provided 
+    (g 1) => 1))
+```
+
+We might want to do that to clarify the relationship, or we might want to do that because we're writing `f` before `g`, and we want to get `f` right first then worry about `g`. 
+
+------------
+
+An interesting thing about the previous example is that the fact doesn't depend on the argument `1`. `1` is just some random constant that we we only picked because we have to pick *something*. (Neither Midje nor any other program could check the claimed fact without some specific value.)
+
+A reader might find the fact clearer if it were written like this:
+
+```clojure
+(fact "f returns whatever g returns"
+  (f ..whatever..) => ..result..)
+  (provided 
+    (g ..whatever..) => ..result..))
+```
+
+Midje encourages you to use that style of description whenever it clarifies. Such `..whatever..` forms are a Midje innovation. They're called [[metaconstants]]. They say "nothing about the value matters except what is specifically stated in the fact." (You'll see later how you can state things about metaconstants.) That adds clarity because if you see a constant like `1` you might wonder "Is there something special about that value? Does `f` somehow depend on the fact that `(* n 1)` is always `n`?" With a metaconstant, you know that anything that matters about the argument will be explicitly stated. You don't have to worry that `f` only *appears* to work because of some unanticipated happenstance of the specific argument used in the example.
