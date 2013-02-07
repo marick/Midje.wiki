@@ -101,7 +101,7 @@ Although it's entertaining and (I believe) enlightening to think of programs as 
     ... look very nice, realistic tests are often more complicated. Midje allows such `actual => expected` 
     expressions to be arbitrarily embedded in setup code. 
 
-* Both the language of Midje and the tools it provides support the two common styles of coding: the one where you develop small functions (often working in the repl) and compose them into larger ones, and the one where you "program by wishful thinking" and write high-level functions in a simple way by declaring, on the fly, simpler functions that you really wish existed to do specific subtasks. Only when you're happy with the higher-level function do you begin to work on the (supposedly) simpler ones. In particular:
-    * Midje supports top-down development, making it easy for facts to use functions that don't exist yet.
+* Both the language of Midje and the tools it provides support the two common styles of coding: the one where you develop small functions (often working in the repl) and compose them into larger ones, and the one where you "program by wishful thinking" and write high-level functions that use simpler functions you pretend *must* exist to do specific subtasks. Only when you're happy with a higher-level function do you begin to work on the (supposedly) simpler ones. In particular:
+    * Midje supports top-down development, making it easy for functions-under-development to verifiably use functions that don't exist yet.
     * Midje has a number of tools that support working in a fast-turnaround "repl-driven" way, but 
       with the added benefit that confirmation work is easily preserved as a permanent test suite.
