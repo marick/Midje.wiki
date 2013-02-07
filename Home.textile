@@ -1,4 +1,5 @@
 [[What's new in Midje 1.5]]
+An [[alternate home page]] that will go live once 1.5 is released.]]
 
 h3. Core features 
 
