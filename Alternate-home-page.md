@@ -73,6 +73,7 @@
     * [[Repl tools]]
     * [[The compendium]]: Working with loaded facts
     * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
+* [[Midje jargon defined]]
 
 ## About the project
 * [[Why is it called "Midje"?|Why Midje]]
