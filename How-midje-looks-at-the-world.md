@@ -1,3 +1,7 @@
+Midje tries to be both *idealistic* and *practical*.
+
+## Yay, idealism!
+
 Midje's _idealistic_ view of the world is that a program is composed of functions. When talking about functions, we want to make specific factual claims about them: "here is a useful fact about _F_: ...". 
 
 Here's a fact about integers:
@@ -71,3 +75,5 @@ A reader might find the fact clearer if it were written like this:
 ```
 
 Midje encourages you to use that style of description whenever it clarifies. Such `..whatever..` forms are a Midje innovation. They're called [[metaconstants]]. They say "nothing about the value matters except what is specifically stated in the fact." (You'll see later how you can state things about metaconstants.) That adds clarity because if you see a constant like `1` you might wonder "Is there something special about that value? Does `f` somehow depend on the fact that `(* n 1)` is always `n`?" With a metaconstant, you know that anything that matters about the argument will be explicitly stated. You don't have to worry that `f` only *appears* to work because of some unanticipated happenstance of the specific argument used in the example.
+
+## Yay, practicality!
