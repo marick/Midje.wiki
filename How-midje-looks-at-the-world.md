@@ -89,6 +89,7 @@ Midje encourages you to use that style of description whenever it clarifies. Suc
 Although it's entertaining and (I believe) enlightening to think of programs as a graph of functions connected in a dependency relationship, with factual claims decorating the nodes and arcs, it's a fact that programs are *code*, written by *people*, *over time*. A testing tool that doesn't accommodate that reality is idle wankery. Therefore:
 
 * Midje facts are also a lexical scoping mechanism that you can use much like you use `let` and `letfn` in code: to clarify execution and remove duplication.
+* You can pile a series of `actual => expected` checks into a `fact` without having to claim they add up to some Grand Truth.
 * While simple facts like this:
 
     ```clojure
@@ -100,5 +101,7 @@ Although it's entertaining and (I believe) enlightening to think of programs as 
     ... look very nice, realistic tests are often more complicated. Midje allows such `actual => expected` 
     expressions to be arbitrarily embedded in setup code. 
 
-* Both the language of Midje and the tools it provides support the two common styles of coding: the one where you develop small functions (often working in the repl) and compose them into larger ones, and the one where you "program by wishful thinking" and write high-level functions in a simple way by declaring, on the fly, simpler functions that you really wish existed to do specific subtasks. Only when you're happy with the higher-level function do you begin to work on the (supposedly) simpler ones. 
-* 
+* Both the language of Midje and the tools it provides support the two common styles of coding: the one where you develop small functions (often working in the repl) and compose them into larger ones, and the one where you "program by wishful thinking" and write high-level functions in a simple way by declaring, on the fly, simpler functions that you really wish existed to do specific subtasks. Only when you're happy with the higher-level function do you begin to work on the (supposedly) simpler ones. In particular:
+    * Midje supports top-down development, making it easy for facts to use functions that don't exist yet.
+    * Midje has a number of tools that support working in a fast-turnaround "repl-driven" way, but 
+      with the added benefit that confirmation work is easily preserved as a permanent test suite.
