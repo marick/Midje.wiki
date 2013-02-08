@@ -52,7 +52,7 @@ Then use `midje.sweet` in your namespace:
 
 ```clojure
   (:use clojure.test
-        midje.sweet
+        midje.sweet       ;; <<<<  
         migration.core)
 ```
 
@@ -103,4 +103,3 @@ I personally prefer to start autotest from within the repl, using Midje's [[Repl
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-repl-autotest.jpg)
 
 However, let's move on to what you can do with facts. 
-
