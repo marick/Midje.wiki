@@ -44,6 +44,23 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
            (migrate {:a "not moved"} :a {:a "retained"}))))
 ```
 
+```clojure
+user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
+[{:a 1} {:b 2, :a "not-1"}]
+```
+
+
+
+```clojure
+(deftest migration
+  (testing "migration produces two maps with keys (and values) from one moved to the other"
+    (is (= [{} {:a 1}]
+           (migrate {:a 1} :a {}))))
+  (testing "duplicates are not migrated"
+    (is (= [{:a "not moved"} {:a "retained"}]
+           (migrate {:a "not moved"} :a {:a "retained"}))))
+```
+
 To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
 
 ```clojure
