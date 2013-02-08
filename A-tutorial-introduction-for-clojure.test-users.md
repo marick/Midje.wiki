@@ -9,7 +9,7 @@ Start by getting a small project to work on:
 The project is about a whimsical little function called `migrate` that "moves" key/value pairs from one map to another. Migrate calls are written left to right: `(migrate source-map key-to-migrate destination-map)`, and the result is the "changed" `[source, destination]` pair after the migration:
 
 ```clojure
-user=> (migrate {:a 1} :a {})  ;;; is this colorized
+user=> (migrate {:a 1} :a {}) ; is this colorized
 [{} {:a 1}]
 ```
 
