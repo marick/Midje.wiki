@@ -39,4 +39,4 @@ There are several ways to use the repl. Here they are in descending order of con
      <p>&nbsp;</p>
 
 
-* Send Midje facts from your editor to the repl, whether by cutting and pasting or by using your editor's tooling. (Although I list this as least convenient, it can actually be pretty convenient if your editor's tooling is sufficient. See [Midje mode] if you're an Emacs user.)
+* Send Midje facts from your editor to the repl, whether by cutting and pasting or by using your editor's tooling. (Although I list this as least convenient, it can actually be pretty convenient if your editor's tooling is sufficient. See [[Midje mode]] if you're an Emacs user.)
