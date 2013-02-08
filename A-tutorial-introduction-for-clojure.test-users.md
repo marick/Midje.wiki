@@ -52,7 +52,7 @@ Then use `midje.sweet` in your namespace:
 
 ```clojure
   (:use clojure.test
-        midje.sweet       ;; <<<<  
+        midje.sweet
         migration.core)
 ```
 
