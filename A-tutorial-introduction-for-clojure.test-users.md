@@ -37,15 +37,16 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
            (migrate {:a 1} :a {}))))
   (testing "duplicates are not migrated"
     (is (= [{:a "not moved"} {:a "retained"}]
-           (migrate {:a "not moved"} :a {:a "retained"}))))
+           (migrate {:a "not moved"} :a {:a "retained"})))))
 ```
 
 To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
 
 ```clojure
+(project 
   :dependencies ...             ;; typically, :dev dependencies
                 [midje "1.5.0"]
-                ... 
+                ... )
 ```
 
 Then use `midje.sweet` in your namespace:
