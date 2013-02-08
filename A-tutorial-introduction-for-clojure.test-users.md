@@ -30,6 +30,11 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 `migrate` has [tests](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
 
 ```clojure
+user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
+[{:a 1} {:b 2, :a "not-1"}]
+```
+
+```clojure
 (deftest migration
   (testing "migration produces two maps with keys (and values) from one moved to the other"
     (is (= [{} {:a 1}]
