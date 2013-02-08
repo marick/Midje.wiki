@@ -1,4 +1,3 @@
-
 To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
 
 ```clojure
@@ -35,30 +34,3 @@ A lot of the structure you see above is optional. For example, here's a minimali
   (migrate {:a "not moved"} :a {:a "retained"}) => [{:a "not moved"} {:a "retained"}])
 ```
 
-When you run the tests with `lein tests`, midje failures print out:
-
-![A midje failure message in lein test output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/midje-and-lein-test.jpg)
-
-(I used a screen shot here to emphasize that Midje by default uses terminal colors in its output.)
-
-Unfortunately, Midje's error is not included in the clojure.test's error counts. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
-
-```clojure
-{:plugins [... [lein-midje "3.0"] ...]}
-```
-
-Now you can do this:
-
-![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/midje-and-lein-midje.jpg)
-
-Notice that both Midje and clojure.test output are reported (and colored so that failures stand out). Both Midje's and clojure.test's failure counts are reported. They are also both used to construct the exit status, which is 0 if there were no problems, a non-zero number otherwise. (Strictly, the exit status is the number of failures, up to 255. So in this case, the exit status is 2.)
-
-Because Clojure and Midje's startup time is slow, you will probably prefer to use "autotest", in which Midje watches your project for changed files. When it sees a change, it reloads the changed files and all files that depend on it. In the following example, I start autotest on a buggy version of `migrate`, make (and save) a syntax error trying to fix it, and then fix it for real. (I've removed the clojure.test tests to keep the output from flooding the screen.)
-
-![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-midje-autotest.jpg)
-
-I personally prefer to start autotest from within the repl, using Midje's [[Repl Tools]]. That makes it easy to fluidly switch between test-driven development and repl-driven development:
-
-![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-repl-autotest.jpg)
-
-However, let's move on to what you can do with facts. 
