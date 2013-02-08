@@ -1,7 +1,7 @@
 ## Getting started
 * [[How Midje looks at the world]]
 * [[Using Midje at the repl]]
-* [[Facts]]
+* [[Facts|Facts V2]]
 * [[Checkers]]: Prepackaged functions that perform common checks.
 * [[Using Midje at the command line]]
 
