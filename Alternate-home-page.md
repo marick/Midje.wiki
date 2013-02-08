@@ -1,8 +1,9 @@
 ## Getting started
 * [[How Midje looks at the world]]
-* [[Running Midje]]
+* [[Using Midje at the repl]]
 * [[Facts]]
 * [[Checkers]]: Prepackaged functions that perform common checks.
+* [[Using Midje at the command line]]
 
 ## [[Migrating from clojure.test]]
 
