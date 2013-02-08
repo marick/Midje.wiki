@@ -30,8 +30,10 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 `migrate` has [tests](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
 
 ```clojure
-(migrate {:a 1, :b 2} :a :b {:a "not-1"})
-[{:a 1} {:b 2, :a "not-1"}]
+   (facts "about bird construction"
+     (make "penguin") => bird?
+     (make "cormorant") => bird?
+     ...)
 ```
 
 
