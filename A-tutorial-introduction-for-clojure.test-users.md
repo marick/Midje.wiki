@@ -33,8 +33,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 ```clojure
 (deftest migration
   (testing 
-    (is (= 2
-           (migrate {:a "not moved"} :a {:a "retained"})))))
+    (is (= 2 3))))
 ```
 
 To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
