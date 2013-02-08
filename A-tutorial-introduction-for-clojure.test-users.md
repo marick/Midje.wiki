@@ -31,7 +31,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 
 
 ```clojure
-(+ 1 2)
+(migrate 1 2 :a)
 ```
 
 To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
