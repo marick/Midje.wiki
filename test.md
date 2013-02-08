@@ -1,11 +1,12 @@
-
 Then use `midje.sweet` in your namespace:
 
+
 ```clojure
-  (:use clojure.test
-        midje.sweet       ;; <<<<  
-        migration.core))
+(fact
+  (migrate {:a 1} :a {}) => [{} {:a 1}]
+  (migrate {:a "not moved"} :a {:a "retained"}) => [{:a "not moved"} {:a "retained"}])
 ```
+
 
 Then you can write Midje code that looks structurally very like the `clojure.test` tests, except for different jargon:
 
