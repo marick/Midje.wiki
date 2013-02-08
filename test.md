@@ -1,10 +1,3 @@
-To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
-
-```clojure
-  :dependencies ...             ;; typically, :dev dependencies
-                [midje "1.5.0"]
-                ... 
-```
 
 Then use `midje.sweet` in your namespace:
 
