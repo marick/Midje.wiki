@@ -1,4 +1,3 @@
-Then use `midje.sweet` in your namespace:
 
 ```clojure
 (defn migrate [& args]
