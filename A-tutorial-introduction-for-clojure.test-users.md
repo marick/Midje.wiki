@@ -31,6 +31,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 
 
 ```clojure
+(deftest migration
   (testing "migration produces two maps with keys (and values) from one moved to the other"
     (is (= [{} {:a 1}]
            (migrate {:a 1} :a {}))))
