@@ -1,11 +1,18 @@
+## A Tutorial Introduction for clojure.test users
+
+
+## A Tutorial Introduction
+
+
+------------------------
+------------------------
+
 ## Getting started
 * [[How Midje looks at the world]]
 * [[Using Midje at the repl]]
 * [[Facts|Facts V2]]
 * [[Checkers]]: Prepackaged functions that perform common checks.
 * [[Using Midje at the command line]]
-
-## [[Migrating from clojure.test]]
 
 ## Screencasts and tutorials
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
