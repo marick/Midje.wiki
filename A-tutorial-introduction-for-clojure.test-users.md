@@ -32,8 +32,8 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 
 ```clojure
 (deftest migration
-  (testing "duplicates are not migrated"
-    (is (= [{:a "not moved"} {:a "retained"}]
+  (testing 
+    (is (= 2
            (migrate {:a "not moved"} :a {:a "retained"})))))
 ```
 
