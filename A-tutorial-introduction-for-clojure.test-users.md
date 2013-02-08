@@ -75,4 +75,8 @@ A lot of the structure you see above is optional. For example, here's a minimali
   (migrate {:a "not moved"} :a {:a "retained"}) => [{:a "not moved"} {:a "retained"}])
 ```
 
-When 
+When you run the tests with `lein tests`, midje failures print out:
+
+![A midje failure message in lein test output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/midje-and-lein-test.jpg)
+
+(I used a screen shot here to emphasize that Midje by default uses terminal colors in its output.)
