@@ -139,7 +139,7 @@ You might not want to use that check it would be fooled by the case where the *s
 ```clojure
 (fact
   (migrate {:a 1} :a {}) => (just [irrelevant {:a 1}]))
-``` 
+```
 
 (`just` is a checker that insists on a match for every piece of the left-hand-side result. `irrelevant` matches anything.)
 
@@ -168,7 +168,7 @@ That works, but it does a poor job of expressing intent. We don't care specifica
 A Midje expression like this: 
 
 ```clojure
-(produce-actual-result) => expected-result)
+(produce-actual-result) => expected-result
 ```
 
 ... is translated into this:
@@ -187,6 +187,24 @@ As you've seen, expected results that are functions are treated specially. The m
 That doesn't mean "check if the resulting string is equal to a regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression".
 
 ### Tabular tests
+
+A clojure.test `are` test like this:
+
+```clojure
+(are [x] (= (+ x x) (* x x))
+     0
+     2)
+```
+
+... is written like this in Midje:
+
+```clojure
+(tabular
+  (fact (+ ?x ?x) => (* ?x ?x))
+  ?x
+  0
+  2)
+```
 
 ### Anything else?
 
