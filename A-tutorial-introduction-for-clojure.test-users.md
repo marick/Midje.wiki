@@ -111,7 +111,7 @@ However, let's move on to what you can do with facts.
 
 ### Checkers
 
-`core_test.clj` includes a test that doesn't use `is`:
+`core_test.clj` includes a test that doesn't use `=`:
 
 ```clojure
   (testing "a rather silly test"
