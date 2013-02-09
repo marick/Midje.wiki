@@ -1,6 +1,8 @@
 This tutorial shows a clojure.test user how to migrate to Midje. That migration can be gradual: Midje coexists with clojure.test, so you can use both at the same time, even in the same file.
 
-Start by getting a small project to work on:
+### A sample project
+
+If you want to follow along with this tutorial, you can fetch this project:
 
 ```bash
 % git clone git@github.com:marick/midje-clojure-test-tutorial.git
@@ -26,6 +28,8 @@ In the case of key clashes, the migration isn't done:
 user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 [{:a 1} {:b 2, :a "not-1"}]
 ```
+
+### Tests and facts
 
 `migrate` has [tests](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
 
@@ -75,6 +79,7 @@ A lot of the structure you see above is optional. For example, here's a minimali
   (migrate {:a 1} :a {}) => [{} {:a 1}]
   (migrate {:a "not moved"} :a {:a "retained"}) => [{:a "not moved"} {:a "retained"}])
 ```
+### Running tests
 
 When you run the tests with `lein tests`, midje failures print out:
 
@@ -103,3 +108,86 @@ I personally prefer to start autotest from within the repl, using Midje's [[Repl
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-repl-autotest.jpg)
 
 However, let's move on to what you can do with facts. 
+
+### Checkers
+
+`core_test.clj` includes a test that doesn't use `is`:
+
+```clojure
+  (testing "a rather silly test"
+    (is (even? (count (migrate {:a 1} :a {})))))
+```
+
+An equivalent fact looks like this:
+
+```clojure
+(fact
+  (count (migrate {:a 1} :a {})) => even?)
+```
+
+When a function appears on the right-hand side of the arrow, the result of the left-hand side is passed to that function. If the function returns a "truthy" value, the fact checks out. Midje comes with a set of predefined [[checkers]]. 
+
+For example, if we wanted to check only the "destination" part of `migrate`'s output, we could do this:
+
+```clojure
+(fact
+  (migrate {:a 1} :a {}) => (contains {:a 1}))
+```
+
+You might not want to use that check it would be fooled by the case where the *source*, rather than destination, part of the result is `{:a 1}`. Here's a more precise check that wouldn't be fooled, but still doesn't force you to "[complect](http://www.infoq.com/presentations/Simple-Made-Easy)" together the creation of a result and choosing which pieces to focus on:
+
+```clojure
+(fact
+  (migrate {:a 1} :a {}) => (just [irrelevant {:a 1}]))
+``` 
+
+(`just` is a checker that insists on a match for every piece of the left-hand-side result. `irrelevant` matches anything.)
+
+Two other common checkers are `truthy` and `falsey`. Consider this clojure.test expression:
+
+```clojure
+(is (not (some even? [1 5])))
+```
+
+The corresponding fact would be this:
+
+```clojure
+(fact
+  (some even? [1 5]) => nil)
+```
+
+That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` -- we care that the result counts as false. A better way to translate the code would be with the `falsey` checker:
+
+```clojure
+(fact
+  (some even? [1 5]) => falsey)
+```
+
+### Extended equality
+
+A Midje expression like this: 
+
+```clojure
+(produce-actual-result) => expected-result)
+```
+
+... is translated into this:
+
+```clojure
+(extended-= (produce-actual-result) expected-result)
+```
+
+As you've seen, expected results that are functions are treated specially. The most important other case of [extended equality] is regular expressions. Consider this fact:
+
+```clojure
+(fact
+  (str "the number is " 5) => #"number.*5")
+```
+
+That doesn't mean "check if the resulting string is equal to a regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression".
+
+### Tabular tests
+
+### Anything else?
+
+If you're a clojure.test user and you'd like this tutorial (or the whole user guide) to cover anything else, send mail to [marick@exampler.com](mailto:marick@exampler.com).
