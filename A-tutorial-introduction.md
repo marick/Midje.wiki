@@ -87,3 +87,119 @@ Notice that you still have the repl prompt, so you can combine autotesting with 
 If you now delete the incorrect claim from `t_core.clj`, you'll see this when you save the file:
 
 ![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/fixed.jpg)
+
+### Extended equality and checkers
+
+In the examples you've seen, the actual result (the result of evaluating the left-hand side of the arrow) is compared to the expected result (the result of evaluating the right-hand side). Midje doesn't do that comparison using `=` but rather its own [[extended equality]]. There are various small and two large differences between `=` and extended equality.
+
+The first of the large differences is the handling of regular expressions. Equality is a pretty useless concept for them, since regular expressions aren't even equal to non-identical copies:
+
+```clojure
+user=> (= #"a.b" #"a.b")
+false
+```
+
+In a Midje check, a regular expression causes a check for a partial match:
+
+```clojure
+user=> (fact "O wad    some pow'r" => #"wad\s+some")
+true
+```
+
+That is, the checking is done with `re-find`.
+
+The larger of the two large differences is the handling of functions on the right-hand side. Under extended equality, the actual result isn't compared to the function. Instead it is *passed to* the function and the result is checked for "truthiness" (that is, any value other than `nil` or `false`). Here's a simple example:
+
+```clojure
+user=> (fact (+ 1 2) => even?)
+
+FAIL at (NO_SOURCE_PATH:1)
+Actual result did not agree with the checking function.
+        Actual result: 3
+    Checking function: even?
+false
+```
+
+Notice that the failure message is phrased differently.
+
+Midje comes prepackaged with useful functions called [[checkers]]. Probably the two most common checkers are `truthy` and `falsey`. Consider this expression:
+
+```clojure
+(some even? [1 5])
+```
+
+The result of that expression is `nil`, so we could write a fact to check it like this:
+
+```clojure
+(fact
+  (some even? [1 5]) => nil)
+```
+
+That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` -- we care that the result counts as false. So this is better:
+
+```clojure
+(fact
+  (some even? [1 5]) => falsey)
+```
+
+Note: you can also negate the arrow to force a check for inequality:
+
+```clojure
+(fact
+  (some even? [1 5]) =not=> truthy)
+```
+
+One disadvantage of `truthy` and `falsey` is that checks using them often do not read clearly because they don't match the way we'd speak the claim aloud. Most people would be more likely to say "The array has no even element" than "A search for some even element would yield a falsey value." We could use extended equality to match the way people speak:
+
+```clojure
+(fact
+  [1 5] =not=> #(some even? %)
+  [1 5] =not=> (partial some even?))
+```
+
+Like many such constructs, the right-hand sides require deciphering more than reading (until you've become really fluent at higher-order functions), so Midje provides a checking that looks nicer:
+
+```clojure
+(fact
+  [1 5] =not=> (contains even?))
+```
+
+As you've seen, `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with specific values. Here are two examples. They fail so you can see what failure output looks like:
+
+```clojure
+user=> (fact {:a 1, :b 2} => (just {:a 1, :CCC 333}))
+
+FAIL at (NO_SOURCE_PATH:1)
+Actual result did not agree with the checking function.
+        Actual result: {:a 1, :b 2}
+    Checking function: (just {:CCC 333, :a 1})
+    The checker said this about the reason:
+        Best match found: {:a 1}
+false
+```
+
+```clojure
+user=> (fact [1 2 3 4 5] => (contains [1 2 4]))
+
+FAIL at (NO_SOURCE_PATH:1)
+Actual result did not agree with the checking function.
+        Actual result: [1 2 3 4 5]
+    Checking function: (contains [1 2 4])
+    The checker said this about the reason:
+        Best match found: [1 2]
+false
+```
+
+The second example fails because `contains` by default looks for a contiguous subsequence. That can be overridden:
+
+```clojure
+user=> (fact [1 2 3 4 5] => (contains [1 2 4] :gaps-ok))
+true
+```
+
+
+### Prerequisites
+
+
+
+### A note on the syntax
