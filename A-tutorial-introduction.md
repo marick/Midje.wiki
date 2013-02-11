@@ -135,7 +135,7 @@ The result of that expression is `nil`, so we could write a fact to check it lik
   (some even? [1 5]) => nil)
 ```
 
-That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` -- we care that the result counts as false. So this is better:
+That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` — we care that the result counts as false. So this is better:
 
 ```clojure
 (fact
