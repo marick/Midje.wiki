@@ -31,7 +31,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
 
 ### Tests and facts
 
-`migrate` has [tests](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
+[`migrate` has tests](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
 
 
 ```clojure
@@ -44,7 +44,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
            (migrate {:a "not moved"} :a {:a "retained"})))))
 ```
 
-To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
+To translate those tests into Midje, you first need to add it to your `project.clj` file:
 
 ```clojure
   :dependencies ...             ;; typically, :dev dependencies
@@ -52,15 +52,17 @@ To do the equivalent in Midje, you need to add Midje to your `project.clj` file:
                 ... 
 ```
 
-Then use `midje.sweet` in your namespace:
+Then use `midje.sweet` in your test namespace:
 
 ```clojure
-  (:use clojure.test
+  (:use clojure.test      ;; No harm in retaining this
         midje.sweet       ;; <<<<  
         migration.core)
 ```
 
-Then you can write Midje code that looks structurally very like the `clojure.test` tests, except for different jargon:
+(The name `midje.sweet` is a historical artifact: Midje used to have three distinct top-level namespaces.)
+
+Now you can write Midje code that looks structurally very like the `clojure.test` tests, except for different jargon:
 
 ```clojure 
 (facts migration
@@ -70,9 +72,11 @@ Then you can write Midje code that looks structurally very like the `clojure.tes
     (migrate {:a "not moved"} :a {:a "retained"}) => [{:a "not moved"} {:a "retained"}]))
 ```
 
-The most obvious difference is that the `is` expressions have been replaced by ones modeled after the way everyone writes examples in documentation: source on the left, some sort of delimiter (like an arrow or newline or comment symbol or repl prompt) to separate the source from the result, and then the result. Flip open a book on Clojure, and I expect you'll see examples like that. The delimiters make them easier to read, and they follow the conventions readers of left-to-right languages expect (particularly that time flows from left to right and top to bottom). 
+The most obvious difference is that the `is` expressions have been replaced by ones modeled after the way everyone writes examples in documentation: source on the left, some sort of delimiter (like an arrow or newline or comment symbol or repl prompt) to separate the source from the result, and then the result. 
 
-A lot of the structure you see above is optional. For example, here's a minimalist version:
+Midje uses the term *prediction* for its arrow-containing syntactic forms. That's because writing such arrow forms is a prediction about what happens when you load the file containing them. ("If migrate is ever called with these arguments, its result will be such-qnd-so.") You expect the predictions to come true. If they don't, either the predictions were wrongly written or what you claimed was a fact isn't in fact a fact.
+
+A lot of the structure in the previous example of a fact is optional. For example, here's a minimalist version:
 
 ```clojure
 (fact
@@ -87,7 +91,7 @@ When you run the tests with `lein tests`, midje failures print out:
 
 (I used a screen shot here to emphasize that Midje by default uses terminal colors in its output.)
 
-Unfortunately, Midje's error is not included in the clojure.test's error counts. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
+Unfortunately, even though Midje found a failure, it's not included in the clojure.test's failure count. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
 
 ```clojure
 {:plugins [... [lein-midje "3.0"] ...]}
@@ -99,7 +103,7 @@ Now you can do this:
 
 Notice that both Midje and clojure.test output are reported (and colored so that failures stand out). Both Midje's and clojure.test's failure counts are reported. They are also both used to construct the exit status, which is 0 if there were no problems, a non-zero number otherwise. (Strictly, the exit status is the number of failures, up to 255. So in this case, the exit status is 2.)
 
-Because Clojure and Midje's startup time is slow, you will probably prefer to use "autotest", in which Midje watches your project for changed files. When it sees a change, it reloads the changed files and all files that depend on it. In the following example, I start autotest on a buggy version of `migrate`, make (and save) a syntax error trying to fix it, and then fix it for real. (I've removed the clojure.test tests to keep the output from flooding the screen.)
+Because Clojure and Midje's startup time is slow, you will probably prefer to use "autotest", in which Midje watches your project for changed files. When it sees a change, it reloads the changed files and all files that depend on it (either directly or indirectly). In the following example, I start autotest on a buggy version of `migrate`, make (and save) a syntax error trying to fix it, and then fix it for real. (I've removed the clojure.test tests to keep the output from flooding the screen.)
 
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-midje-autotest.jpg)
 
@@ -107,7 +111,7 @@ I personally prefer to start autotest from within the repl, using Midje's [[Repl
 
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/lein-repl-autotest.jpg)
 
-However, let's move on to what you can do with facts. 
+However, let's move on to more about how predictions work. 
 
 ### Checkers
 
@@ -127,14 +131,14 @@ An equivalent fact looks like this:
 
 When a function appears on the right-hand side of the arrow, the result of the left-hand side is passed to that function. If the function returns a "truthy" value, the fact checks out. Midje comes with a set of predefined [[checkers]]. 
 
-For example, if we wanted to check only the "destination" part of `migrate`'s output, we could do this:
+Suppose we wanted to make a prediction about only the "destination" part of `migrate`'s output. We could do this:
 
 ```clojure
 (fact
   (migrate {:a 1} :a {}) => (contains {:a 1}))
 ```
 
-You might not want to use that check it would be fooled by the case where the *source*, rather than destination, part of the result is `{:a 1}`. Here's a more precise check that wouldn't be fooled, but still doesn't force you to "[complect](http://www.infoq.com/presentations/Simple-Made-Easy)" together the creation of a result and choosing which pieces to focus on:
+That's actually a weak prediction. It would be fooled by the case where the *source*, rather than the destination, part of the result is `{:a 1}`. Here's a more precise prediction that wouldn't be fooled, but still doesn't force you to "[complect](http://www.infoq.com/presentations/Simple-Made-Easy)" together the creation of a result and choosing which pieces to focus on:
 
 ```clojure
 (fact
@@ -156,7 +160,7 @@ The corresponding fact would be this:
   (some even? [1 5]) => nil)
 ```
 
-That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` -- we care that the result counts as false. A better way to translate the code would be with the `falsey` checker:
+That works, but it does a poor job of expressing intent. We don't care specifically that the result is `nil` – we care that the result counts as false. A better way to translate the code would be with the `falsey` checker:
 
 ```clojure
 (fact
@@ -165,7 +169,7 @@ That works, but it does a poor job of expressing intent. We don't care specifica
 
 ### Extended equality
 
-A Midje expression like this: 
+A Midje prediction like this: 
 
 ```clojure
 (produce-actual-result) => expected-result
@@ -177,18 +181,18 @@ A Midje expression like this:
 (extended-= (produce-actual-result) expected-result)
 ```
 
-As you've seen, expected results that are functions are treated specially. The most important other case of [extended equality] is regular expressions. Consider this fact:
+As you've seen, expected results that are functions are treated specially. The most important other case of [[extended equality]] is regular expressions. Consider this prediction:
 
 ```clojure
 (fact
   (str "the number is " 5) => #"number.*5")
 ```
 
-That doesn't mean "check if the resulting string is equal to a regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression".
+That doesn't mean "the resulting string will be equal to a particular regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression". (To be specific: extended equality uses `re-find`.)
 
 ### Tabular tests
 
-A clojure.test `are` test like this:
+Clojure.test has a way of writing tests in a tabular form:
 
 ```clojure
 (are [x] (= (+ x x) (* x x))
@@ -196,7 +200,7 @@ A clojure.test `are` test like this:
      2)
 ```
 
-... is written like this in Midje:
+In Midje, you'd write this:
 
 ```clojure
 (tabular
