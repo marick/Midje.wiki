@@ -5,8 +5,8 @@
 
 
 ## Core functions and ideas
-* [[Facts|Facts V2]]
-* [[Predictions]]
+* [[Facts|Facts V2]]: Midje's equivalent of a test.
+* [[Predictions]]: Midje's equivalent of an assertion.
 * [[Checkers]]: Prepackaged functions that perform common checks.
 * [[Using Midje at the repl]]
 * [[Using Midje at the command line]]
