@@ -68,9 +68,9 @@ Lein-midje can start up autotesting from the command line like this:
 690 $ lein midje :autotest
 ```
 
-However, I usually find it more useful to start autotesting from the repl. 
+However, I usually find it more useful to use the [[repl tools]] to start autotesting. 
 
-=== [[Repl tools]]
+### Autotesting in the repl
 
 Do this:
 
