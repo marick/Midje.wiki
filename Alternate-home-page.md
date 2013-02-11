@@ -1,7 +1,7 @@
-## [[A Tutorial Introduction for clojure.test users]]
+## [[A tutorial introduction for clojure.test users]]
 
 
-## [[A Tutorial Introduction]]
+## [[A tutorial introduction]]
 
 
 ------------------------
