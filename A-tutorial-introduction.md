@@ -149,22 +149,22 @@ Note: you can also negate the arrow to force a check for inequality:
   (some even? [1 5]) =not=> truthy)
 ```
 
-One disadvantage of `truthy` and `falsey` is that checks using them often do not read clearly because they don't match the way we'd speak the claim aloud. Most people would be more likely to say "The array has no even element" than "A search for some even element would yield a falsey value." We could use extended equality to match the way people speak:
+One disadvantage of `truthy` and `falsey` is that checks using them often do not read clearly because they don't match the way we'd speak the claim aloud. Consider `[1 3 5 8]`. Most people would be more likely to say "The array has some even element" than "A search for some even element would yield a truthy value." We can use extended equality to match the way people speak:
 
 ```clojure
 (fact
-  [1 5] =not=> #(some even? %)
-  [1 5] =not=> (partial some even?))
+  [1 3 5 8] => #(some even? %)
+  [1 3 5 8] => (partial some even?))
 ```
 
-Like many such constructs, the right-hand sides require deciphering more than reading (until you've become really fluent at higher-order functions), so Midje provides a checking that looks nicer:
+Like many such constructs, the right-hand sides require deciphering more than reading (until you've become really fluent at higher-order functions), so Midje provides a checker that looks nicer:
 
 ```clojure
 (fact
-  [1 5] =not=> (contains even?))
+  [1 3 5 8] => (contains even?))
 ```
 
-As you've seen, `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with specific values. Here are two examples. They fail so you can see what failure output looks like:
+As you've seen, `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with specific values. Here are two examples. I've made them fail so you can see what failure output looks like:
 
 ```
 user=> (fact {:a 1, :b 2} => (just {:a 1, :CCC 333}))
