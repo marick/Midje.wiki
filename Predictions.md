@@ -1,7 +1,7 @@
-A *claim* has three parts: a left-hand side, an arrow,
+A *prediction* has three parts: a left-hand side, an arrow,
 and a right-hand side. With the normal `=>` arrow, the
 left-hand side and right-hand side are evaluated, then the 
-results are compared with [[extended equality]]. Extended
+results are compared using [[extended equality]]. Extended
 equality is by default `=`, but the type of the right (and
 sometimes the left) side can change that. By far the two
 most important cases are:
@@ -14,7 +14,7 @@ most important cases are:
 
 * regular expressions
 
-   This check:
+   This prediction:
 
     ```clojure
     (f) => #"foo+"
@@ -24,9 +24,11 @@ most important cases are:
 
     ```clojure
     (re-find #"foo+" (f)) => truthy
+    ```
 
-    (`truthy` is a [[checker]] function that succeeds when
+    (`truthy` is a [[checker function]] that succeeds when
     given any value that Clojure counts as true.
+
 
 `=>` is not the only kind of arrow
 
