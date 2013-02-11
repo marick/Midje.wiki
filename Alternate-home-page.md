@@ -4,7 +4,7 @@
 ## [[A tutorial introduction]]
 
 
-## Getting started
+## Core functions
 * [[Facts|Facts V2]]
 * [[Predictions]]
 * [[Checkers]]: Prepackaged functions that perform common checks.
