@@ -4,15 +4,18 @@
 ## [[A tutorial introduction]]
 
 
+## Getting started
+* [[Facts|Facts V2]]
+* [[Predictions]]
+* [[Checkers]]: Prepackaged functions that perform common checks.
+* [[Using Midje at the repl]]
+* [[Using Midje at the command line]]
+
+
 ------------------------
 ------------------------
 
-## Getting started
-* [[How Midje looks at the world]]
-* [[Using Midje at the repl]]
-* [[Facts|Facts V2]]
-* [[Checkers]]: Prepackaged functions that perform common checks.
-* [[Using Midje at the command line]]
+
 
 ## Screencasts and tutorials
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
@@ -90,3 +93,6 @@
 ## Tips and tidbits
 * [[Caching]]: Checking memoization and caching.
 
+
+
+Old stuff: * [[How Midje looks at the world]]
