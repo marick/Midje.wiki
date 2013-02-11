@@ -110,7 +110,7 @@ That is, the checking is done with `re-find`.
 
 The larger of the two large differences is the handling of functions on the right-hand side. Under extended equality, the actual result isn't compared to the function. Instead it is *passed to* the function and the result is checked for "truthiness" (that is, any value other than `nil` or `false`). Here's a simple example:
 
-```clojure
+```
 user=> (fact (+ 1 2) => even?)
 
 FAIL at (NO_SOURCE_PATH:1)
@@ -166,7 +166,7 @@ Like many such constructs, the right-hand sides require deciphering more than re
 
 As you've seen, `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with specific values. Here are two examples. They fail so you can see what failure output looks like:
 
-```clojure
+```
 user=> (fact {:a 1, :b 2} => (just {:a 1, :CCC 333}))
 
 FAIL at (NO_SOURCE_PATH:1)
@@ -178,7 +178,7 @@ Actual result did not agree with the checking function.
 false
 ```
 
-```clojure
+```
 user=> (fact [1 2 3 4 5] => (contains [1 2 4]))
 
 FAIL at (NO_SOURCE_PATH:1)
@@ -196,7 +196,6 @@ The second example fails because `contains` by default looks for a contiguous su
 user=> (fact [1 2 3 4 5] => (contains [1 2 4] :gaps-ok))
 true
 ```
-
 
 ### Prerequisites
 
