@@ -29,8 +29,8 @@ most important cases are:
     (`truthy` is a [[checker function]] that succeeds when
     given any value that Clojure counts as true.
 
-
-`=>` is not the only kind of arrow
+-------------
+`=>` is not the only kind of arrow. Other arrows behave differently.
 
 
 * `=not=>` or `=deny=>`
@@ -55,7 +55,7 @@ most important cases are:
 
 * =future=>
 
-    Acts like `future-fact` in that it produces a "WORK TO
+    Acts like a [[future fact]] in that it produces a "WORK TO
     DO" message. This is useful when you've got most of the
     claims in a fact working, but have to defer finishing
     one or a few.
