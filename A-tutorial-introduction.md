@@ -35,13 +35,13 @@ For historical reasons, the main namespace for Midje is oddly named:
 
 ### Facts
 
-Midje's core construct is a *fact*. In an idealistic sense, a fact represents a claim about some world, typically the world of your program. Before we get to an example of that, here's a claim about arithmetic:
+Midje's core construct is a *fact*. In an idealistic sense, a fact represents a claim about some world, typically the world of your program. Clojure itself is a program, so here's a claim about its implementation of arithmetic (and, as it happens, any correct implementation of arithmetic):
 
 ```clojure
 (fact "There exist numbers such that (+ n n) is equal to (* n n).")
 ```
 
-Midje can't actually do anything with that claim, since (1) it can't read English, and (2) even if it could, it has no mechanism for searching through numbers until it finds a confirming example. Instead, you have to provide the example. Here are three of them:
+Midje can't actually do anything with that claim, since (1) it can't read English, and (2) even if it could, it has no mechanism for searching through numbers until it finds a confirming example. Instead, you have to provide the example. Here are three of them. Two are good (true) examples, and one is bad (false):
 
 ```clojure
 (fact "There exist numbers such that (+ n n) is equal to (* n n)."
@@ -50,19 +50,23 @@ Midje can't actually do anything with that claim, since (1) it can't read Englis
   (+ 4 4) => (* 4 4))
 ```
 
-These are three simpler claims because (1) they're written in Clojure, and (2) the two sides of the arrows can be calculated and compared. Midje calls that *checking*. Let's use `lein-midje` to check the three claims:
+Read those as "zero plus zero *is* zero times zero". Midje's syntax follows that used in most books that provide examples of what code does: there's the code in question, then some delimiter (most often some kind of arrow or a newline), then what you'd expect to see if you typed that code.
+
+Midje uses the term *prediction* for such arrow-containing syntactic forms. I don't use "example", because in real life, not all facts contain particularly good examples of anything much (but rather just some test code that helped someone get some product code working). I like "prediction" because it implies that, at some point, the prediction is either going to come true or not come true. For Midje predictions, that point is when Midje is run. 
+
+Let's use `lein-midje` to check the three predictions:
 
 ![A lein-midje failure](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/arithmetic-failure.jpg)
 
 (I'll be using screen shots to show how Midje uses terminal colors. You can turn [[colorization]] off if you like.)
 
-As you may have noticed, the third claim is wrong. (In this user manual, we'll normally say "the check on line 8 failed" or "Line 8 didn't check out".) We'll fix that, but let me show you how to avoid the slow startup due to having to load the JVM, Clojure, and Midje for each `lein midje`.
+The third prediction failed. We'll fix that, but let me show you how to avoid the slow startup due to having to load the JVM, Clojure, and Midje for each `lein midje`.
 
 ### Autotest
 
-Many testing tools provide [[autotest]], where the tool initially runs all the tests in the normal way. But it doesn't exit then: instead it watches the source and test directories for changes and reloads both changed files and files that depend on them. (In Midje's case, the dependencies are those documented in each file's `ns` expression.)
+Many testing tools provide [[autotest]], where the tool starts with one test run that checks everything. But, instead of exiting, the tool then watches the source and test directories for changes. When it sees one, it reloads both the changed file and any files that depend on it, either directly or indirectly. (In Midje's case, the dependencies are those documented in each file's `ns` expression.)
 
-Lein-midje can start up autotesting from the command line like this:
+Lein-midje can start up autotesting from the command line:
 
 ```bash
 690 $ lein midje :autotest
@@ -90,7 +94,7 @@ If you now delete the incorrect claim from `t_core.clj`, you'll see this when yo
 
 ### Extended equality and checkers
 
-In the examples you've seen, the actual result (the result of evaluating the left-hand side of the arrow) is compared to the expected result (the result of evaluating the right-hand side). Midje doesn't do that comparison using `=` but rather its own [[extended equality]]. There are various small and two large differences between `=` and extended equality.
+Midje doesn't use `=` to compare the left-hand to right-hand sides, but rather its own [[extended equality]]. There are various small – and two large – differences between `=` and extended equality.
 
 The first of the large differences is the handling of regular expressions. Equality is a pretty useless concept for them, since regular expressions aren't even equal to non-identical copies:
 
@@ -120,15 +124,13 @@ Actual result did not agree with the checking function.
 false
 ```
 
-Notice that the failure message is phrased differently.
-
-Midje comes prepackaged with useful functions called [[checkers]]. Probably the two most common checkers are `truthy` and `falsey`. Consider this expression:
+Midje comes prepackaged with useful functions, called [[checkers]]. Probably the two most common checkers are `truthy` and `falsey`. Consider this expression:
 
 ```clojure
 (some even? [1 5])
 ```
 
-The result of that expression is `nil`, so we could write a fact to check it like this:
+The result of that expression is `nil`, so we could write this fact:
 
 ```clojure
 (fact
@@ -149,7 +151,7 @@ Note: you can also negate the arrow to force a check for inequality:
   (some even? [1 5]) =not=> truthy)
 ```
 
-One disadvantage of `truthy` and `falsey` is that checks using them often do not read clearly because they don't match the way we'd speak the claim aloud. Consider `[1 3 5 8]`. Most people would be more likely to say "The array has some even element" than "A search for some even element would yield a truthy value." We can use extended equality to match the way people speak:
+One disadvantage of `truthy` and `falsey` is that predictions using them often do not read clearly because they don't match the way we normally speak or write. Consider `[1 3 5 8]`. Most people would be more likely to say "The array has some even element" than "A search for some even element would yield a truthy value." We can use extended equality to match the way people speak:
 
 ```clojure
 (fact
@@ -157,14 +159,14 @@ One disadvantage of `truthy` and `falsey` is that checks using them often do not
   [1 3 5 8] => (partial some even?))
 ```
 
-Like many such constructs, the right-hand sides require deciphering more than reading (until you've become really fluent at higher-order functions), so Midje provides a checker that looks nicer:
+Unless you're a huge fan of higher-order functions and can grasp their meaning immediately, that looks kind of awkward. Midje provides a checker that looks nicer:
 
 ```clojure
 (fact
   [1 3 5 8] => (contains even?))
 ```
 
-As you've seen, `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with specific values. Here are two examples. I've made them fail so you can see what failure output looks like:
+This works because `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[compound checkers]] are probably most often used with non-function values. Here are two examples. I've made them fail so you can see what failure output looks like:
 
 ```
 user=> (fact {:a 1, :b 2} => (just {:a 1, :CCC 333}))
@@ -197,8 +199,39 @@ user=> (fact [1 2 3 4 5] => (contains [1 2 4] :gaps-ok))
 true
 ```
 
-### Prerequisites
+### Top-down development and the logical structure of programs
 
+One way of coding is what Abelson and Sussman have called "programming by wishful thinking". You begin to write some tough function. Partway through, you see a piece of the problem that could nicely be solved by another function. Instead of writing it, you just assume that someone *must* have written that function before you. You'll solve your problem in terms of it, then go find it. When it turns out you *can't* find it, you write it. In the process, you might wishfully think that a third function *must* be available. 
 
+And so on – until all the functions you need actually have already been written.
 
-### A note on the syntax
+An awkwardness with this kind of coding is that you can't actually run the original function until all the work has been done. For some of us, that's a long time to work without seeing concrete forward progress.
+
+Midje supports this top-down style with [[prerequisites]]. A prerequisite documents the relationship between one function and another (which may not be written yet). As an example, suppose that your job is to read old-style LED numbers represented like this:
+
+```clojure
+(fact
+  (account-number ["    _  _     _  _  _  _  _ "
+                   "  | _| _||_||_ |_   ||_||_|"
+                   "  ||_  _|  | _||_|  ||_| _|"])
+  => "123456789")
+```
+
+Call that input a "parcel". (I'm thinking of it as something like a two-dimensional parcel of land on a map.) You might reason that you can solve the problem by getting the digit for each character, then putting them all together into a string. That could look like this:
+
+```clojure
+(unfinished digit-parcels digit)
+
+(fact "an account number is constructed from character parcels"
+  (account-number ..parcel..) => "01"
+  (provided
+    (digit-parcels ..parcel..) => [..0-parcel.. ..1-parcel..]
+    (digit ..0-parcel..) => 0
+    (digit ..1-parcel..) => 1))
+```
+
+There are a couple of interesting things here. First, the relationship between `account-number` and two helper functions is laid out before the helpers are defined. We've broken a larger problem into three smaller problems, one of which (how results are assembled) can be coded and checked immediately.
+
+The other interesting thing is that we've abstracted away from a concrete data representation by using [[metaconstants]]. This fact documents that `account-number` doesn't actually depend on the "shape" of the data at all: it hands that issue off to `digit-parcels`. When coding in this style, you can often go quite a way before having to commit to specific data structures.
+
+With Midje, I've aimed to support bottom-up design, top-down design, and (most importantly) a smooth alternation between the two. I also aim to combine the ease of repl-based development with the long-term value you get by putting tests in files. To see how well I've met my goal, you'll have to read on and put Midje to use.
