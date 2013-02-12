@@ -44,7 +44,7 @@ user=> (migrate {:a 1, :b 2} :a :b {:a "not-1"})
            (migrate {:a "not moved"} :a {:a "retained"})))))
 ```
 
-To translate those tests into Midje, you first need to add it to your `project.clj` file:
+To translate those tests into Midje, you first need to add it to your `project.clj` file. (I've already done that for you.)
 
 ```clojure
   :dependencies ...             ;; typically, in the :dev dependencies
