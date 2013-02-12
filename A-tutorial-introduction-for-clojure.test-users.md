@@ -210,6 +210,50 @@ In Midje, you'd write this:
   2)
 ```
 
+### Moving beyond what clojure.test can do
+
+One way of coding is what Abelson and Sussman have called "programming by wishful thinking". You begin to write some tough function. Partway through, you see a piece of the problem that could nicely be solved by another function. Instead of writing it, you just assume that someone *must* have written that function before you. You'll solve your problem in terms of it, then go find it. When it turns out you *can't* find it, you write it. In the process, you might wishfully think that a third function *must* be available. 
+
+And so on – until all the functions you need actually have already been written.
+
+An awkwardness with this kind of coding is that you can't actually run the original function until all the work has been done. For some of us, that's a long time to work without seeing concrete forward progress.
+
+Midje supports this top-down style with [[prerequisites]]. A prerequisite documents the relationship between one function and another (which may not be written yet). As an example, suppose that your job is to read old-style LED numbers represented like this:
+
+```clojure
+(fact
+  (account-number ["    _  _     _  _  _  _  _ "
+                   "  | _| _||_||_ |_   ||_||_|"
+                   "  ||_  _|  | _||_|  ||_| _|"])
+  => "123456789")
+```
+
+Call that input a "parcel". (I'm thinking of it as something like a two-dimensional parcel of land on a map.) You might reason that you can solve the problem by getting the digit for each character, then putting them all together into a string. That could look like this:
+
+```clojure
+(unfinished digit-parcels digit)
+
+(fact "an account number is constructed from character parcels"
+  (account-number ..parcel..) => "01"
+  (provided
+    (digit-parcels ..parcel..) => [..0-parcel.. ..1-parcel..]
+    (digit ..0-parcel..) => 0
+    (digit ..1-parcel..) => 1))
+```
+
+There are a couple of interesting things here. First, the relationship between `account-number` and two helper functions is laid out before the helpers are defined. We've broken a larger problem into three smaller problems, one of which (how results are assembled) can be coded and checked immediately.
+
+The other interesting thing is that we've abstracted away from a concrete data representation by using [[metaconstants]]. This fact documents that `account-number` doesn't actually depend on the "shape" of the data at all: it hands that issue off to `digit-parcels`. When coding in this style, you can often go quite a way before having to commit to specific data structures.
+
+Stepping up a level of abstraction, I find that using prerequisites lets me (but does not require me to!) think of a program as a *logical structure*. It is a collection of functions annotated with checkable facts. Moreover, those functions are connected by "uses" relations documented with facts about how one function uses another:
+
+![Interrelationships](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/fact-graph.png) 
+
+### In summary
+
+With Midje, I've aimed to support bottom-up design, top-down design, and (most importantly) a smooth alternation between the two. I also aim to combine the ease of repl-based development with the long-term value you get by putting tests in files. To see how well I've met my goal, you'll have to read on and put Midje to use.
+
+
 ### Anything else?
 
 If you're a clojure.test user and you'd like this tutorial (or the whole user guide) to cover anything else, send mail to [marick@exampler.com](mailto:marick@exampler.com).
