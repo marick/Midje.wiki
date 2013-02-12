@@ -234,7 +234,9 @@ There are a couple of interesting things here. First, the relationship between `
 
 The other interesting thing is that we've abstracted away from a concrete data representation by using [[metaconstants]]. This fact documents that `account-number` doesn't actually depend on the "shape" of the data at all: it hands that issue off to `digit-parcels`. When coding in this style, you can often go quite a way before having to commit to specific data structures.
 
-Stepping up a level of abstraction, I find that using prerequisites lets me (but does not require me to!) think of a program as a *logical structure*. It is a collection of functions annotated with checkable facts. 
+Stepping up a level of abstraction, I find that using prerequisites lets me (but does not require me to!) think of a program as a *logical structure*. It is a collection of functions annotated with checkable facts. Moreover, those functions are connected by "uses" relations documented with facts about how one function uses another:
+
+![Interrelationships](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/fact-graph.png) 
 
 ### In summary
 
