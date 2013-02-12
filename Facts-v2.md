@@ -1,4 +1,4 @@
-The quintessential fact makes a truth claim about some function in your program. Since sweeping truth claims are hard for a computer program to verify, facts contain [[predictions]] that Midje can check. If the predictions come true, you gain confidence that the original claim is indeed true.
+The quintessential fact makes a truth claim about some function in your program. Since sweeping truth claims are hard for a computer program to verify, facts contain concrete [[predictions]] that Midje can check. If the predictions come true, you gain confidence in the original claim.
 
 As far as the implementation goes, a fact is a form that contains prediction forms. Here's a fact with one prediction:
 
@@ -6,7 +6,7 @@ As far as the implementation goes, a fact is a form that contains prediction for
 (fact (+ 1 1) => 2)
 ```
 
-Facts can have more than one predictions, and those predictions can be nested inside other code. Most typical are predictions inside a `let`:
+Facts can have more than one prediction, and those predictions can be nested inside other code. Most typical are predictions inside a `let`:
 
 ```clojure
 (fact
@@ -27,7 +27,7 @@ FAIL "Twice two is three" at (NO_SOURCE_PATH:2)
 false
 ```
 
-Notice that the result of the fact is `false`. The result is true only if all predictions come true. 
+Notice that the result of the fact is `false`. The result is `true` only if all predictions come true. 
 
 Facts can be nested arbitrarily deeply:
 
@@ -70,7 +70,7 @@ true
 
 That form has three parts: the symbol `tabular` (and optional description), an ordinary fact with particular symbols marked as special, and a table of value-for-special-symbol substitutions. (The description can be on either the `tabular` or the `fact`.)
 
-The above tabular fact actually generates two facts: one where `0` is substituted for `?n`, and one where `2` is substituted. In the case of a failure, the output lists the substitutions. 
+The above tabular fact is actually expanded into two facts: one where `0` is substituted for `?n`, and one where `2` is substituted. In the case of a failure, the output lists the substitutions. 
 
 Facts can have [[metadata]]. Here, for example, is metadata tagging a slow test:
 
@@ -80,10 +80,10 @@ Facts can have [[metadata]]. Here, for example, is metadata tagging a slow test:
 
 Both lein-midje and the repl tools can be told to skip `:slow` tests (or to run only slow tests). 
 
-Sometimes you want to use a fact as a "todo": that is, it represents a claim you want to be true in the future. That can be written like this:
+Sometimes you want to use a fact as a "todo". That can be written like this:
 
 ```clojure
-user=> (future-fact (np) => (p))
+user=> (future-fact (time np) => polynomial?)
 
 WORK TO DO at (NO_SOURCE_PATH:1)
 ```
