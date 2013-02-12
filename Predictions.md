@@ -10,7 +10,7 @@ most important cases are:
 
     A function on the right-hand side is given the result of
     evaluating the left-hand side.  If the result is any
-    value that Clojure counts as true, the claim succeeds.
+    value that Clojure counts as true, the prediction succeeds.
 
 * regular expressions
 
@@ -26,8 +26,8 @@ most important cases are:
     (re-find #"foo+" (f)) => truthy
     ```
 
-    (`truthy` is a [[checker function]] that succeeds when
-    given any value that Clojure counts as true.
+    (`truthy` is a [[checker]] that succeeds when
+    given any value that Clojure counts as true.)
 
 -------------
 `=>` is not the only kind of arrow. Other arrows behave differently.
