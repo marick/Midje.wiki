@@ -6,6 +6,8 @@
 * [[Checkers]]: Prepackaged functions that perform common checks.
     * [[Checking collections]]
     * [[Checking strings]]
+    * [[Checking maps and records]]
+    * [[Checking sets]]
     * [[Combining checkers]]
 * [[Using Midje at the repl]]
 * [[Using Midje at the command line]]
