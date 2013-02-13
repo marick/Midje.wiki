@@ -4,7 +4,7 @@
 * [[Facts|Facts V2]]: Midje's equivalent of a test.
 * [[Predictions]]: Midje's equivalent of an assertion.
 * [[Checkers]]: Prepackaged functions that perform common checks.
-    * [[Checking collections]]
+    * [[Checking sequential collections]]
     * [[Checking strings]]
     * [[Checking maps and records]]
     * [[Checking sets]]
