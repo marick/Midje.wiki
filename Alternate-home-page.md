@@ -26,6 +26,7 @@
 * [[Writing your own checkers]]: It's simple.
 * [[Chatty checkers]]: Checkers that explain more about a failure.
 * [[Testing private functions and their use|Private functions]]
+* [[Mixing facts and source code]]
 
 ## Top-down development
 * [[Prerequisites]]
