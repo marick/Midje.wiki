@@ -9,7 +9,7 @@ A sequential collection on the right-hand side of a prediction is checked using 
   (map inc (range 0 3)) => [1 2 3])
 ```
 
-### just - the actual and expected results must have the same number of elements.
+## `just` - the actual and expected results must have the same number of elements.
 
 If you want a comparison that uses [[extended equality]] instead of equality, you can use `just`:
 
@@ -22,8 +22,7 @@ If you want a comparison that uses [[extended equality]] instead of equality, yo
 As a side note, the second prediction can be more economically written like this:
 
 ```clojure
-(fact
-  ["a" "aa" "aaa"] => (three-of #"a+"))
+(fact ["a" "aa" "aaa"] => (three-of #"a+"))
 ```
 
 `three-of` (more generally, `n-of`, is covered below.)
@@ -37,27 +36,10 @@ Since `just` always takes a collection, wrapping the expected collection in brac
 
 Whether you do that is very much a matter of taste.
 
-It's sometimes the case that you care about the *contents* of the sequence, but not the *order*. You could use sets to represent that:
+`just` isn't as convenient for trees as it is for flat lists because extended equality in `just` is not recursive. The following will fail:
 
 ```clojure
-(fact
-  (set [1 2 3]) => #{1 2 3})
-```
-
-... but that obscures the type of the actual value (when the source is a function call rather than a literal array). It's clearer to write this:
-
-```clojure
-(fact "you can specify that order is irrelevant"
-  [1 2 3] => (just [1 2 3] :in-any-order))
-```
-
-(Note: you can leave out the brackets in this case as well, but that looks creepy to me.)
-
-Unfortunately, extended equality in `just` is not recursive. The following will fail:
-
-```clojure
-(fact
-  [[[1]]] => (just [[[odd?]]]))
+(fact [[[1]]] => (just [[[odd?]]]))
 ```
 If you want extended equality to apply to embedded structures, you have to use `just` (or other checkers) at each level:
 
@@ -68,7 +50,24 @@ If you want extended equality to apply to embedded structures, you have to use `
 
 At some point, I hope to see checkers tailored to make terse expected results for tree structures, but they don't exist yet.
 
-### contains - the actual result may have extra elements
+### order and gaps
+
+It's sometimes the case that you care about the *contents* of the sequence, but not the *order*. You can do that by using a set in `just`:
+
+```clojure
+(fact [2 1 3] => (just #{1 2 3}))
+```
+... but it's probably better to be explicit with the `:in-any-order` flag:
+
+```clojure
+(fact "you can specify that order is irrelevant"
+  [1 2 3] => (just [1 2 3] :in-any-order))
+```
+
+(Note: you can leave out the brackets in this case as well, but that looks creepy to me.)
+
+
+## `contains` - the actual result may have extra elements
 
 `contains` searches for a matching subsequence of the actual results:
 
@@ -77,6 +76,30 @@ At some point, I hope to see checkers tailored to make terse expected results fo
   [1 2 3] => (contains even? odd?))
 ```
 
+(Note that `contains`, like `just`, allows you to omit brackets.)
 
+`contains` searches for a *contiguous* sequence of matches. That is, the following will fail:
 
+```clojure
+(fact [1 2 3] => (contains odd? odd?))
+```
 
+If you want to relax that requirement, use `:gaps-ok`:
+
+```clojure
+(fact [1 2 3] => (contains [odd? odd?] :gaps-ok))
+```
+
+`contains`, like `just`, supports `:in-any-order`. Here's an example that uses both it and `:gaps-ok`. 
+
+```clojure
+(fact [5 1 4 2] => (contains [1 2 5] :gaps-ok :in-any-order))
+```
+
+You can also use a set if you want to be more terse:
+
+```clojure
+(fact [5 1 4 2] => (contains #{1 2 5} :gaps-ok))
+```
+
+Note: the algorithm used for this complicated case is inefficient and also won't work on longer sequences. I keep hoping someone will replace it.
