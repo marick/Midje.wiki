@@ -169,4 +169,4 @@ That indeed works correctly. However, there are more elaborate cases that don't,
 (fact [[1] [2]] => (partial every? (just [1])))
 ```
 
-This incorrectly checks out. It's due to a [mistake in Midje's design](https://github.com/marick/Midje/issues/175), one that will be fixed. In the meantime, use `has`.
+This incorrectly checks out because of how the collection checkers report failures. That's a [mistake in Midje's design](https://github.com/marick/Midje/issues/175), one that will be fixed. In the meantime, use `has`.
