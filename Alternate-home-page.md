@@ -8,7 +8,6 @@
     * [[Checking maps and records]]
     * [[Checking sets]]
     * [[Combining checkers]]
-* [[Using Midje at the repl]]
 * [[Using Midje at the command line]]
 
 ## Bending Midje to your will
