@@ -9,7 +9,7 @@ A sequential collection on the right-hand side of a prediction is checked using 
   (map inc (range 0 3)) => [1 2 3])
 ```
 
-### just
+### just - the actual and expected results must have the same number of elements.
 
 If you want a comparison that uses [[extended equality]] instead of equality, you can use `just`:
 
@@ -52,5 +52,31 @@ It's sometimes the case that you care about the *contents* of the sequence, but 
 ```
 
 (Note: you can leave out the brackets in this case as well, but that looks creepy to me.)
+
+Unfortunately, extended equality in `just` is not recursive. The following will fail:
+
+```clojure
+(fact
+  [[[1]]] => (just [[[odd?]]]))
+```
+If you want extended equality to apply to embedded structures, you have to use `just` (or other checkers) at each level:
+
+```clojure
+(fact "you have to do this"
+  [[[1]]] => (just (just (just odd?))))
+```
+
+At some point, I hope to see checkers tailored to make terse expected results for tree structures, but they don't exist yet.
+
+### contains - the actual result may have extra elements
+
+`contains` searches for a matching subsequence of the actual results:
+
+```clojure
+(fact "contains requires only a subset to match"
+  [1 2 3] => (contains even? odd?))
+```
+
+
 
 
