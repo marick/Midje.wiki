@@ -5,7 +5,7 @@ Using a map on the right-hand side of a prediction means you care about contents
 
 (fact "using a map implies that you care about contents, not type"
     (R. 1 2) => {:x 1, :y 2}
-    ;; same comparision logic as a map comparison:
+    ;; the above uses the same comparision logic as a map comparison:
     {:x 1, :y 2} => {:x 1, :y 2})
 ```
 
@@ -18,15 +18,46 @@ When testing code that generates records, you may require that the result be one
   (R. 1 2)     =>     (R. 1 2)))
 ```
 
+## `just` applies extended equality to values
 
+Use `just` if you want more than equality comparison for values in maps or records. For example:
 
+```clojure
+(fact "`just` provides extended equality"
+  {:a 1, :b 2, :c "some text"} => (just {:a odd?, :b 2, :c #"text"}))
+```
 
+## `contains` works with subsets of maps or records
 
+Use `contains` when you don't care about parts of a map or record:
 
+```clojure
+(fact "contains ignores unmentioned keys"
+  (R. 1 'IGNORE!) => (contains {:x 1}))
+```
 
-  (fact "using a record implies that you care about both contents and type"
-    {:x 1, :y 1} =not=> (R. 1 2)
-    (NotR. 1 2)  =not=> (R. 1 2)
-    (R. 1 2)     =>     (R. 1 2)))
+`contains` also provides extended equality:
 
+```clojure
+(fact "`contains` provides extended equality"
+  (R. 1 'IGNORE) => (contains {:x odd?}))
+```
 
+## `has` works with quantifiers and values
+
+`has` lets you make quantified ("every" "some") claims about the values of a map or record:
+
+```clojure
+(fact "`'has` quantifies over values"
+  {:a 1, :b 3} => (has every? odd?))
+```
+
+## Map entries
+
+The `just` and `contains` right-hand sides can take arrays of pairs (or Java `MapEntry` objects) instead of a map or record:
+
+```clojure
+(fact "a sequence of key/value pairs is OK on the right-hand side"
+  {:a 1, :b 2} => (just [[:a 1] [:b 2]])
+  (R. 1 nil) => (contains [[:x 1]]))
+```
