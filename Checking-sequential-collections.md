@@ -118,3 +118,26 @@ Whereas `contains` finds matches anywhere within the sequence, `has-prefix` forc
 ```
 
 `has-suffix` is like `has-prefix`, except the match has to be at the very end.
+
+## `has` applies extended equality to all sequence elements
+
+
+### has
+
+You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of sequence:
+
+```clojure
+(fact 
+  [2 3 4] =>     (has some odd?)
+  [2 4 6] =not=> (has some odd?))
+```
+
+`has` is a bit silly (for sequences), in that you can do the same with `partial`:
+
+```clojure
+(fact 
+  [2 3 4] =>     (partial some odd?)
+  [2 4 6] =not=> (partial some odd?))
+```
+
+... but perhaps the intent is more instantly obvious.
