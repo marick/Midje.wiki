@@ -14,7 +14,7 @@ A sequential collection on the right-hand side of a prediction is checked using 
 If you want a comparison that uses [[extended equality]] instead of equality, you can use `just`:
 
 ```clojure
-(fact
+(fact "just uses extended equality"
   [1 2 3] => (just [odd? even? odd?])
   ["a" "aa" "aaa"] (just [#"a+" #"a+" #"a+"]))
 ```
@@ -36,10 +36,11 @@ Since `just` always takes a collection, wrapping the expected collection in brac
 
 Whether you do that is very much a matter of taste.
 
-`just` isn't as convenient for trees as it is for flat lists because extended equality in `just` is not recursive. The following will fail:
+`just` isn't as convenient for trees as it is for flat lists because extended equality in `just` is not recursive. That is:
 
 ```clojure
-(fact [[[1]]] => (just [[[odd?]]]))
+(fact "extended equality only applies to the top level"
+  [[[1]]] =not=> (just [[[odd?]]]))
 ```
 If you want extended equality to apply to embedded structures, you have to use `just` (or other checkers) at each level:
 
@@ -119,7 +120,32 @@ Whereas `contains` finds matches anywhere within the sequence, `has-prefix` forc
 
 `has-suffix` is like `has-prefix`, except the match has to be at the very end.
 
-## `has` applies predicates to all sequence elements
+## `n-of` and friends
+
+These are used to avoid giving `just` a sequence of *n* identical elements:
+
+```clojure
+(fact "one checker to match exactly N elements."
+  ["a"] => (one-of "a")
+  [:k :w] => (two-of keyword?)
+  ["a" "aa" "aaa"] => (three-of #"a+")
+  ;; ...
+  [1 3 5 7 9 11 13 15 17] => (nine-of odd?)
+  ["a" "b" "c" "d" "e" "f" "g" "h" "i" "j"] => (ten-of string?)
+  
+  ;; to go above ten-of
+  (repeat 100 "a") => (n-of "a" 100))
+```
+
+Note that `n-of` and friends use extended equality. So here's how you might check for a 2x2 array of even numbers:
+
+```clojure
+(fact "the result is an even square"
+  [[2 4]
+   [6 8]] => (two-of (two-of even?)))
+```
+
+## `has` as a replacement for `partial`
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of a sequence:
 
@@ -129,7 +155,7 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
   [2 4 6] =not=> (has some odd?))
 ```
 
-`has` is a bit silly (for sequences), in that you can do the same with `partial`:
+`has` looks silly, in that it appears you can do the same with `partial`:
 
 ```clojure
 (fact 
@@ -137,4 +163,10 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
   [2 4 6] =not=> (partial some odd?))
 ```
 
-... but perhaps the intent is more instantly obvious.
+That indeed works correctly. However, there are more elaborate cases that don't, like this:
+
+```clojure
+(fact [[1] [2]] => (partial every? (just [1])))
+```
+
+This incorrectly checks out. It's due to a [mistake in Midje's design](https://github.com/marick/Midje/issues/175), one that will be fixed. In the meantime, use `has`.
