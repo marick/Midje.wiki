@@ -51,7 +51,7 @@ If you want extended equality to apply to embedded structures, you have to use `
 
 At some point, I hope to see checkers tailored to make terse expected results for tree structures, but they don't exist yet.
 
-### order and gaps
+### order
 
 It's sometimes the case that you care about the *contents* of the sequence, but not the *order*. You can do that by using a set in `just`:
 
@@ -67,6 +67,13 @@ It's sometimes the case that you care about the *contents* of the sequence, but 
 
 (Note: you can leave out the brackets in this case as well, but that looks creepy to me.)
 
+Midje goes to some effort not to be fooled by overcommitting to matches. For example, consider this:
+
+```clojure
+(fact [1 3] => (just [odd? 1] :in-any-order))
+```
+
+If Midje decided that the actual value `1` matched `odd?`, then a mismatch of `3` and the `1` after `odd?` would lead to a spurious failure. But Midje correctly discovers the match in the alternate order.
 
 ## `contains` - the actual result may have extra elements
 
