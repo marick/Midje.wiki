@@ -5,7 +5,6 @@
 * [[Predictions]]: Midje's equivalent of an assertion.
 * [[Checkers]]: Prepackaged functions that perform common checks.
     * [[Checking sequential collections]]
-    * [[Checking strings]]
     * [[Checking maps and records]]
     * [[Checking sets]]
     * [[Combining checkers]]
@@ -63,6 +62,7 @@
 ------------------------
 
 
+    * [[Collection checkers and strings]]
 
 
 ## Top-down development
