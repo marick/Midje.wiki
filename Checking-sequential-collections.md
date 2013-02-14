@@ -57,11 +57,11 @@ It's sometimes the case that you care about the *contents* of the sequence, but 
 ```clojure
 (fact [2 1 3] => (just #{1 2 3}))
 ```
-... but it's probably better to be explicit with the `:in-any-order` flag:
+... but it's perhaps better to be explicit with the `:in-any-order` flag:
 
 ```clojure
 (fact "you can specify that order is irrelevant"
-  [1 2 3] => (just [1 2 3] :in-any-order))
+  [2 1 3] => (just [1 2 3] :in-any-order))
 ```
 
 (Note: you can leave out the brackets in this case as well, but that looks creepy to me.)
@@ -103,3 +103,18 @@ You can also use a set if you want to be more terse:
 ```
 
 Note: the algorithm used for this complicated case is inefficient and also won't work on longer sequences. I keep hoping someone will replace it.
+
+## `has-prefix` and `has-suffix` for anchored subsequences
+
+Whereas `contains` finds matches anywhere within the sequence, `has-prefix` forces the match to be at the beginning:
+
+```clojure
+(fact "has-prefix is anchored to the left"
+    [1 2 3] =not=> (has-prefix [2 3])     ; it's not a prefix
+    [1 2 3] =>     (has-prefix [1 2])     
+    [1 2 3] =not=> (has-prefix [2 1])     ; order matters
+    [1 2 3] =>     (has-prefix [2 1] :in-any-order)
+    [1 2 3] =>     (has-prefix #{2 1}))
+```
+
+`has-suffix` is like `has-prefix`, except the match has to be at the very end.
