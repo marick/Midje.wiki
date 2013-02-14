@@ -78,10 +78,10 @@ It's sometimes the case that you care about the *contents* of the sequence, but 
 
 (Note that `contains`, like `just`, allows you to omit brackets.)
 
-`contains` searches for a *contiguous* sequence of matches. That is, the following will fail:
+`contains` searches for a *contiguous* sequence of matches. That is:
 
 ```clojure
-(fact [1 2 3] => (contains odd? odd?))
+(fact [1 2 3] =not=> (contains odd? odd?))
 ```
 
 If you want to relax that requirement, use `:gaps-ok`:
@@ -119,12 +119,9 @@ Whereas `contains` finds matches anywhere within the sequence, `has-prefix` forc
 
 `has-suffix` is like `has-prefix`, except the match has to be at the very end.
 
-## `has` applies extended equality to all sequence elements
+## `has` applies predicates to all sequence elements
 
-
-### has
-
-You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of sequence:
+You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of a sequence:
 
 ```clojure
 (fact 
