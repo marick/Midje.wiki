@@ -51,7 +51,7 @@ Notes:
 
 * The exit status is the number of failures (whether from `clojure.test` or Midje), up to a maximum of 255. As a result, scripts on Unix-like systems can check for success or failure in the normal way.
 
-## `:autotest`
+## Autotest
 
 Autotest works in terms of directories full of Clojure files, not namespaces. You can limit which directories it considers by giving it specific directories:
 
