@@ -120,6 +120,7 @@ It's not uncommon for Clojure libraries to provide wrapping macros that don't gi
 If you want multiple tests of the results of a particular launch configuration, you might be faced with considerable awkward duplication of code. (Each fact would have to describe the same configuration.)
 
 
+**also show an example of `let`**
 
 
 ## Repl support
