@@ -21,7 +21,6 @@
 
 ## Beyond the basics
 * [[Setup and teardown]]
-* [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Writing your own checkers]]: It's simple.
 * [[Chatty checkers]]: Checkers that explain more about a failure.
 * [[Testing private functions and their use|Private functions]]
@@ -43,9 +42,20 @@
 * [[An Emacs minor mode for Midje|http://www.youtube.com/watch?v=HK2HG9U3anA]]
 * [[Emacs code to jump to a particular location in a Clojure file|http://www.youtube.com/watch?v=EA7zjWNoB0I]]
 
+## Miscellany
+* [[Why is it called "Midje"?|Why Midje]]
+* [[Syntax errors that will not be fixed]]
+
+* [[Collection checkers and strings]]
+* [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
+* [[Caching]]: Checking memoization and caching.
+
+
+
+
 ## Reference
 * [[Midje jargon defined]]
-* [[Why is it called "Midje"?|Why Midje]]
+* [[Extended equality]]
 * Fact syntax
     * [[Metadata syntax and semantics]]
 * Prediction syntax
@@ -56,14 +66,13 @@
     * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
 * against-background
 * Metaconstants
-* [[Lein midje]]: 
+* [[Lein midje]] 
 
 
 ------------------------
 ------------------------
 
 
-    * [[Collection checkers and strings]]
 
 
 ## Top-down development
@@ -83,7 +92,6 @@
 
 
 ## Advanced topics
-* [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 
 
      * [[Negating arrows]]: A convenient way to describe what's *not* true. 
@@ -103,10 +111,8 @@
     * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
 
 ## About the project
-* [[Syntax errors that will not be fixed]]
 
 ## Tips and tidbits
-* [[Caching]]: Checking memoization and caching.
 
 
 
