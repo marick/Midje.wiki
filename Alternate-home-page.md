@@ -45,7 +45,6 @@
 ## Miscellany
 * [[Why is it called "Midje"?|Why Midje]]
 * [[Syntax errors that will not be fixed]]
-
 * [[Collection checkers and strings]]
 * [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 * [[Caching]]: Checking memoization and caching.
