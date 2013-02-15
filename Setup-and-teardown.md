@@ -19,7 +19,7 @@ Here is an expression that sets the atom to 0 before every fact in its scope:
   ...)
 ```
 
-There was thought behind my choice of the word "background", but it was not good thought, so you might as well consider it an arbitrary token. `before` can take arguments other than `:facts`, but I recommend you not use them, and they're not documented here.
+There was thought behind my choice of the word "background", but it was not good thought, so you might as well consider `against-background`  an arbitrary token. `before` can take arguments other than `:facts`, but I recommend you not use them, and they're not documented here.
 
 ### Multiple forms
 
@@ -39,7 +39,7 @@ To have multiple forms, you'll have to use `do`:
    (fact...))
 ```
 
-Sorry about that. At least the two setup forms will execute in the top-to-bottom order you'd expect.
+Sorry about that.
 
 ### Nesting
 
@@ -110,6 +110,17 @@ outer out
 
 ## Wrapping facts
 
-## Ordering: a summary
+It's not uncommon for Clojure libraries to provide wrapping macros that don't give you direct access to state. Consider this example of product code:
 
-## Against-background as a wrapper
+```clojure
+(with-telemetry-from (launch "sr81" ...)
+  (set-rocket-countdown! 10))
+```
+
+If you want multiple tests of the results of a particular launch configuration, you might be faced with considerable awkward duplication of code. (Each fact would have to describe the same configuration.)
+
+
+
+
+## Repl support
+
