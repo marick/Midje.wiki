@@ -1,5 +1,9 @@
 *This feature is available in Midje 1.5.*
 
+You can control which facts are checked using the [[repl tools]] or [[lein-midje|Using midje at the command line]]. Lein-midje allows simple control with command-line arguments and more complex control from [[config files]]. All these means of control are explained here.
+
+## Metadata
+
 You can find a complete description of metadata [[elsewhere|Metadata syntax and semantics]]. This page describes only the parts relevant to filtering facts.
 
 Metadata is a map stored in the usual way, so you can use `meta` to fetch it:
@@ -53,7 +57,7 @@ If more than one argument is given, any matching fact is checked. (Consider the 
 (check-facts (complement :slow) #(> (:priority %) 3))
 ```
 
-## Lein midje
+## Lein midje command-line arguments
 
 Lein-midje filters according to arguments after the `:filter` keyword. The following selects tests that are core or not slow:
 
@@ -70,3 +74,27 @@ Note that `lein midje` doesn't use the Unix conventions for options. Keywords co
 ```bash
 % lein midje quux.f-transmogrification :filter :core
 ```
+
+## lein midje and config files
+
+You can change the default `:fact-filter` in a config file like this:
+
+```clojure
+(change-defaults :fact-filter :slow)
+```
+
+You can then apply that config file from the command line:
+
+```bash
+% lein midje :config only-slow-tests
+```
+
+Config files are most useful for complicated filters. Here, for example, is a filter to run tests that most likely should be thrown away:
+
+```clojure
+(change-defaults :fact-filter (every-pred (complement :integration)
+                                          :slow
+                                          :priority   ; has a priority 
+                                          #(< (:priority %) 3)))
+```
+
