@@ -47,6 +47,7 @@
 * [[Midje jargon defined]]
 * [[Why is it called "Midje"?|Why Midje]]
 * Fact syntax
+    * [[Metadata syntax and semantics]]
 * Prediction syntax
     * Prediction arrows
 * Prerequisite syntax
