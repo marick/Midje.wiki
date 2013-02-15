@@ -72,7 +72,7 @@ Notice that, like the repl tools, multiple arguments mean "select tests that mat
 Note that `lein midje` doesn't use the Unix conventions for options. Keywords come *after* the main arguments. So that if you wanted to check all the core facts in a particular namespace, you'd type:
 
 ```bash
-% lein midje quux.f-transmogrification :filter :core
+% lein midje quux.f-transmogrification :filter core
 ```
 
 ## lein midje and config files
