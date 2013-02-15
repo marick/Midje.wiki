@@ -2,7 +2,7 @@ Testing code that works with mutable state often requires that you change that s
 
 Midje can execute code before facts, after facts, and around facts. 
 
-## Before facts
+## Setup
 
 We'll just use an atom to represent state:
 
@@ -10,37 +10,106 @@ We'll just use an atom to represent state:
 (def state (atom nil))
 ```
 
-Here is an expression that sets the atom to 0 before every fact:
+Here is an expression that sets the atom to 0 before every fact in its scope:
 
 ```clojure
-(background (before :facts (reset! state 0)))
+(against-background [(before :facts (reset! state 0))]
+  (fact ...)
+  (fact ...)
+  ...)
 ```
 
 There was thought behind my choice of the word "background", but it was not good thought, so you might as well consider it an arbitrary token. `before` can take arguments other than `:facts`, but I recommend you not use them, and they're not documented here.
 
-Where should that form appear? As either the first or last form in a fact:
+### Multiple forms
 
-```clojure
-(fact "altering the state of an atom"
-  (background (before :facts (reset! state 0)))
+Annoyingly, `before` only accepts a single form. If you give more than one, you'll get an error message something like this:
 
-  (fact "use a function to update the current value"
-    (swap! state inc)
-    @state => 1)
-
-  (fact "that function can take additional args"
-    (swap! state - 33)
-    @state => -33)
-
-  (fact "swap returns the new value"
-    (swap! state inc) => 1))
+```
+Midje could not understand something you wrote: 
+  `(before :facts (println "Before code") (reset! state inc))`.
+  `before` has two forms: `(before <target> <form>)` and `(before <target> <form> :after <form>).
 ```
 
+To have multiple forms, you'll have to use `do`:
 
-## After facts
+```clojure
+(against-background [(before :facts (do (println "Before code")
+                                        (reset! state inc)))])
+   (fact...))
+```
 
-## Around facts
+Sorry about that. At least the two setup forms will execute in the top-to-bottom order you'd expect.
 
-## Ordering
+### Nesting
+
+If nested facts both have `before` forms, they are evaluated in outside-in order for *each* nested fact. Consider the following:
+
+```clojure
+(facts swap!
+  (against-background [(before :facts (reset! state 0))]
+    (fact "uses a function to update the current value"
+      (swap! state inc)
+      @state => 1)
+
+    (fact "that function can take additional args"
+      (swap! state - 33)
+      @state => -33)
+
+    (fact "swap returns the new value"
+      (swap! state inc) => 1)))
+```
+
+The output is this:
+
+```
+outer setup
+starting outer fact
+  going to check inner fact
+outer setup                   ;; note that the outer setup gets done *again* for the inner fact
+  inner setup
+  here I am in the inner fact
+  done checking inner fact
+finishing outer fact
+```
+
+This is likely The Wrong Thing, and the new version will probably not do it.
+   
+## Teardown
+
+If you need code executed after facts, use `after`:
+
+```clojure
+(against-background [(after :facts (swap! state dec))]
+  (fact ...)
+  (fact ...))
+```
+
+Like `before`, `after` takes only one form to evaluate.
+
+### Ordering
+
+Nested `after` expressions are executed in inside-out order, the opposite of `before`. Consider the following:
+
+```clojure
+(against-background [(before :facts (println "outer in"))
+                     (after :facts (println "outer out"))]
+  (against-background [(before :facts (println "  inner in"))
+                       (after :facts (println "  inner out"))]
+    (fact (+ 1 1) => 2)))
+```
+
+Here's what's printed:
+
+```
+outer in
+  inner in
+  inner out
+outer out
+```
+
+## Wrapping facts
+
+## Ordering: a summary
 
 ## Against-background as a wrapper
