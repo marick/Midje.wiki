@@ -50,3 +50,20 @@ Notes:
 * [[Colorizing]] can be changed. 
 
 * The exit status is the number of failures (whether from `clojure.test` or Midje), up to a maximum of 255. As a result, scripts on Unix-like systems can check for success or failure in the normal way.
+
+## `:autotest`
+
+Autotest works in terms of directories full of Clojure files, not namespaces. You can limit which directories it considers by giving it specific directories:
+
+```bash
+% lein midje :autotest test/midje/util src/midje/util
+```
+
+Notes:
+* Pathnames are relative to the project's root.
+* Changes do not propagate "through" unmentioned directories. For example, suppose that the test namespace `midje.util.t-final` depends on source namespace `midje.emission.api`, which itself depends on source namespace `midje.util.ecosystem`. A change to `midje.util.ecosystem` would *not* cause the facts in `midje.util.t-final` to be rechecked because `src/midje/emission` is not being watched for changes.
+* There is no way to point `:autotest` at individual files.
+
+## Other features
+
+See `lein help midje` for a concise description of options. If you want to check only some facts, see [[using metadata to filter facts]]. If you're interested in customizing Midje, see [[configuration files]].
