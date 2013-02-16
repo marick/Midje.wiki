@@ -108,6 +108,17 @@ outer in
 outer out
 ```
 
+Teardown code is executed even if the body of a fact throws an exception. However, it is *not* executed if a corresponding `before` throws an exception. For example, in this case:
+
+```clojure
+(against-background [(before :facts (throw (new Error)))
+                     (after :facts (println "after"))]
+  (fact ...))
+```
+
+... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `against-background` has a form that catches errors in the setup part, but it's probably better to use the `around` form, given below, if error recovery is really important. (Most of the time, it's fine if no teardown is done: after all, you shouldn't be rerunning this test again before you fix the problem in setup.)
+
+
 ## Wrapping facts
 
 It's not uncommon for Clojure libraries to provide wrapping macros that don't give you direct access to state. Consider this example of product code:
@@ -124,4 +135,3 @@ If you want multiple tests of the results of a particular launch configuration, 
 
 
 ## Repl support
-
