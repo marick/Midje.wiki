@@ -152,7 +152,7 @@ Note that `n-of` and friends use extended equality. So here's how you might chec
    [6 8]] => (two-of (two-of even?)))
 ```
 
-## `has` as a replacement for `partial`
+## `has` checks a property against some or all of the sequence values
 
 You can apply Clojure's quantification functions (`every?`, `some`, and so on) to all the values of a sequence:
 
@@ -170,10 +170,23 @@ You can apply Clojure's quantification functions (`every?`, `some`, and so on) t
   [2 4 6] =not=> (partial some odd?))
 ```
 
-That indeed works correctly. However, there are more elaborate cases that don't, like this:
+That indeed works correctly. There are two reasons to use `has` instead:
 
-```clojure
-(fact [[1] [2]] => (partial every? (just [1])))
-```
+1. You can use regular expressions, which match according to the rules of [[extended-equality]].
 
-This incorrectly checks out because of how the collection checkers report failures. That's a [mistake in Midje's design](https://github.com/marick/Midje/issues/175), one that will be fixed. In the meantime, use `has`.
+    ```clojure
+    (fact
+      ["ab" "aab" "aaab"] => (has every? #"a+b"))
+
+    (fact
+      [1 2 3] => (has not-any? #"a+b"))
+    ```
+
+2. Some more elaborate uses of `partial` will not work as you expect:
+
+    ```clojure
+    user=> (fact [[1] [2]] => (partial every? (just [1])))
+    true
+    ```
+
+    This incorrectly checks out because of how the collection checkers report failures. That's a [mistake in Midje's design](https://github.com/marick/Midje/issues/175), one that will be fixed. In the meantime, use `has`.
