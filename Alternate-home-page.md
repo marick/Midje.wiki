@@ -27,8 +27,9 @@
 * [[Mixing facts and source code]]
 
 ## Top-down development
-* [[Prerequisites]]
-* [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
+* [[Describing one prediction's prerequisites]]
+    * [[Variant prerequisite arrows]]
+* [[Establishing fact-wide prerequisites]]
 
 ## Integration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
