@@ -27,6 +27,7 @@
 * [[Mixing facts and source code]]
 
 ## Top-down development
+* [[The idea|The idea behind top-down development]]
 * [[A video introduction|http://www.vimeo.com/19404746]]
 * [[Describing one prediction's prerequisites]]
     * [[Variant prerequisite arrows]]
