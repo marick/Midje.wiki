@@ -1,8 +1,10 @@
-Testing code that works with mutable state often requires that you change that state before or after a fact or individual prediction. Midje's mechanism for doing that is too baroque, and it will be changed in the future. It's best if you use only features that will translate easily to the (likely) new mechanism. That will save you trouble when the current mechanism is deprecated. To that end, only such features are described here. If you want all the details, the [[old documentation|setup, teardown, and state]] is still available. (Note: if you end up using some of the deprecated mechanism, please [[contact me|mailto:marick@exampler.com]] to help me decide what should be supported in the new mechanism.)
+Testing code that works with mutable state often requires that you change that state before or after a fact or individual prediction. Midje has two ways to do that, [[one baroque and deprecated|setup, teardown, and state]], one simpler and encouraged. It's my hope that the simpler way will suit the vast majority of needs. If not, [[let me know|mailto:marick@exampler.com]].
+
+For now, the simpler mechanism is built on top of the baroque one. Because of that, some oddities leak through into the syntax.
 
 ## Setup
 
-We'll just use an atom to represent state:
+As an example of state, we'll use an atom:
 
 ```clojure
 (def state (atom nil))
@@ -11,13 +13,13 @@ We'll just use an atom to represent state:
 Here is an expression that sets the atom to 0 before every fact in its scope:
 
 ```clojure
-(against-background [(before :facts (reset! state 0))]
+(with-state-changes [(before :facts (reset! state 0))]
   (fact ...)
   (fact ...)
   ...)
 ```
 
-There was thought behind my choice of the word "background", but it was not good thought, so you might as well consider `against-background`  an arbitrary token. `before` can take arguments other than `:facts`, but I recommend you not use them, and they're not documented here.
+In this simpler mechanism, `:facts` is the only keyword that can appear in its spot. Consider it a historical legacy. The older mechanism allowed you to wrap setup and teardown around individual predictions, but I now think it's better to do that by putting each such prediction in its own fact. 
 
 ### Multiple forms
 
@@ -32,7 +34,7 @@ Midje could not understand something you wrote:
 To have multiple forms, you'll have to use `do`:
 
 ```clojure
-(against-background [(before :facts (do (println "Before code")
+(with-state-changes [(before :facts (do (println "Before code")
                                         (reset! state inc)))])
    (fact...))
 ```
@@ -45,7 +47,7 @@ If nested facts both have `before` forms, they are evaluated in outside-in order
 
 ```clojure
 (facts swap!
-  (against-background [(before :facts (reset! state 0))]
+  (with-state-changes [(before :facts (reset! state 0))]
     (fact "uses a function to update the current value"
       (swap! state inc)
       @state => 1)
@@ -71,14 +73,14 @@ outer setup                   ;; note that the outer setup gets done *again* for
 finishing outer fact
 ```
 
-This is likely The Wrong Thing, and the new version will probably not do it.
+This is likely The Wrong Thing, and it will likely be phased out in the future. Avoid depending on it. (The easiest way to do that is make your setup code [idempotent](http://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning), meaning that it sets the state the same way no matter how many times it's called. With an atom `(reset! state 0)` is idempotent, whereas `(swap state dec)` is not.
    
 ## Teardown
 
 If you need code executed after facts, use `after`:
 
 ```clojure
-(against-background [(after :facts (swap! state dec))]
+(with-state-changes [(after :facts (swap! state dec))]
   (fact ...)
   (fact ...))
 ```
@@ -90,9 +92,9 @@ Like `before`, `after` takes only one form to evaluate.
 Nested `after` expressions are executed in inside-out order, the opposite of `before`. Consider the following:
 
 ```clojure
-(against-background [(before :facts (println "outer in"))
+(with-state-changes [(before :facts (println "outer in"))
                      (after :facts (println "outer out"))]
-  (against-background [(before :facts (println "  inner in"))
+  (with-state-changes [(before :facts (println "  inner in"))
                        (after :facts (println "  inner out"))]
     (fact (+ 1 1) => 2)))
 ```
@@ -109,22 +111,22 @@ outer out
 Teardown code is executed even if the body of a fact throws an exception. However, it is *not* executed if a corresponding `before` throws an exception. For example, in this case:
 
 ```clojure
-(against-background [(before :facts (throw (new Error)))
+(with-state-changes [(before :facts (throw (new Error)))
                      (after :facts (println "after"))]
   (fact ...))
 ```
 
-... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `against-background` has a form that catches errors in the setup part.
+... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `with-state-changes` has a form that catches errors in the setup part.
 
 ## Repl support
 
-Some people using Midje from their editor or IDE use special keypresses that send the current fact to the repl and handle its results. That's awkward if you have an `against-background` surrounding 30 facts, 29 of which you don't care about. Do you really have to send that entire 30-fact form to the repl, just to get the setup or teardown for the one fact you care about? 
+Some people using Midje from their editor or IDE use special keypresses that send the current fact to the repl and handle its results. That's awkward if you have a `with-state-changes` surrounding 30 facts, 29 of which you don't care about. Do you really have to send that entire 30-fact form to the repl, just to get the setup or teardown for the one fact you care about? 
 
-Not necessarily. `repl-background` can be used to establish global (namespace-specific) setup and teardown for a repl session. To see how that works, consider again the earlier example of testing `swap!`:
+Not necessarily. `repl-state-changes` can be used to establish global (namespace-specific) setup and teardown for a repl session. To see how that works, consider again the earlier example of testing `swap!`:
 
 ```clojure
 (facts swap!
-  (against-background [(before :facts (reset! state 0))]
+  (with-state-changes [(before :facts (reset! state 0))]
     (fact "uses a function to update the current value"
       (swap! state inc)
       @state => 1)
@@ -140,14 +142,26 @@ Not necessarily. `repl-background` can be used to establish global (namespace-sp
 The first fact can be tested in isolation like this:
 
 ```clojure
-user=> (repl-background [(before :facts (reset! state 0))])
+user=> (repl-state-changes [(before :facts (reset! state 0))])
 user=> (fact "uses a function to update the current value"
          (swap! state inc)
          @state => 1)
 ```
 
-Any new use of `repl-background` erases the effect of the previous use. That is, you can't add a `after` instruction onto the previous; you'd have to repeat the `before`. That implies that you can (in effect) undo a `repl-background` like this:
+Notice that `repl-state-changes` has the same syntax as `with-state-changes`, except there's no form after the vector. That makes it easy to copy and paste a `with-state-changes` into the repl.
+
+Any new use of `repl-state-changes` erases the effect of the previous use. Consider this:
 
 ```clojure
-(repl-background [(after :facts identity)])
+user=> (repl-state-changes [(before :facts (println "before"))])
+user=> (repl-state-changes [(after :facts (println "after"))])
+user=> (fact (+ 1 1) => 2)
+```
+
+Only "after" will be printed when the fact is checked.
+
+That implies that you can (in effect) undo a `repl-state-changes` like this:
+
+```clojure
+(repl-state-changes [(after :facts identity)])
 ```
