@@ -1,6 +1,4 @@
-Testing code that works with mutable state often requires that you change that state before or after a fact or individual prediction. Midje's mechanism for doing that is too baroque, and it will be changed in the future. It's best if you use only features that will translate easily to the (likely) new mechanism. That will save you trouble when the current mechanism is deprecated. To that end, only such features are described here. If you want all the details, the [[old documentation|setup, teardown, and state]] is still available. 
-
-Midje can execute code before facts, after facts, and around facts. 
+Testing code that works with mutable state often requires that you change that state before or after a fact or individual prediction. Midje's mechanism for doing that is too baroque, and it will be changed in the future. It's best if you use only features that will translate easily to the (likely) new mechanism. That will save you trouble when the current mechanism is deprecated. To that end, only such features are described here. If you want all the details, the [[old documentation|setup, teardown, and state]] is still available. (Note: if you end up using some of the deprecated mechanism, please [[contact me|mailto:marick@exampler.com]] to help me decide what should be supported in the new mechanism.)
 
 ## Setup
 
@@ -116,22 +114,40 @@ Teardown code is executed even if the body of a fact throws an exception. Howeve
   (fact ...))
 ```
 
-... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `against-background` has a form that catches errors in the setup part, but it's probably better to use the `around` form, given below, if error recovery is really important. (Most of the time, it's fine if no teardown is done: after all, you shouldn't be rerunning this test again before you fix the problem in setup.)
-
-
-## Wrapping facts
-
-It's not uncommon for Clojure libraries to provide wrapping macros that don't give you direct access to state. Consider this example of product code:
-
-```clojure
-(with-telemetry-from (launch "sr81" ...)
-  (set-rocket-countdown! 10))
-```
-
-If you want multiple tests of the results of a particular launch configuration, you might be faced with considerable awkward duplication of code. (Each fact would have to describe the same configuration.)
-
-
-**also show an example of `let`**
-
+... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `against-background` has a form that catches errors in the setup part.
 
 ## Repl support
+
+Some people using Midje from their editor or IDE use special keypresses that send the current fact to the repl and handle its results. That's awkward if you have an `against-background` surrounding 30 facts, 29 of which you don't care about. Do you really have to send that entire 30-fact form to the repl, just to get the setup or teardown for the one fact you care about? 
+
+Not necessarily. `repl-background` can be used to establish global (namespace-specific) setup and teardown for a repl session. To see how that works, consider again the earlier example of testing `swap!`:
+
+```clojure
+(facts swap!
+  (against-background [(before :facts (reset! state 0))]
+    (fact "uses a function to update the current value"
+      (swap! state inc)
+      @state => 1)
+
+    (fact "that function can take additional args"
+      (swap! state - 33)
+      @state => -33)
+
+    (fact "swap returns the new value"
+      (swap! state inc) => 1)))
+```
+
+The first fact can be tested in isolation like this:
+
+```clojure
+user=> (repl-background [(before :facts (reset! state 0))])
+user=> (fact "uses a function to update the current value"
+         (swap! state inc)
+         @state => 1)
+```
+
+Any new use of `repl-background` erases the effect of the previous use. That is, you can't add a `after` instruction onto the previous; you'd have to repeat the `before`. That implies that you can (in effect) undo a `repl-background` like this:
+
+```clojure
+(repl-background [(after :facts identity)])
+```
