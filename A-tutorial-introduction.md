@@ -201,7 +201,7 @@ true
 
 ### Top-down development and the logical structure of programs
 
-Test-driven design can be done either bottom up (in a way reminiscent of traditional Lisp repl-driven development) or top down (as described in [[*Growing Object-Oriented Software, Guided by Tests*|http://www.growing-object-oriented-software.com]], one of the strong early inspirations for Midje). Since there are various paths through this user documentation, I'll point you to [[this introduction|The idea behind top down development]] if you're interested in learning about how Midje views the top-down approach in a functional language.
+Test-driven design can be done either bottom up (in a way reminiscent of traditional Lisp repl-driven development) or top down (as described in *[[Growing Object-Oriented Software, Guided by Tests|http://www.growing-object-oriented-software.com]]*, one of the strong early inspirations for Midje). Since there are various paths through this user documentation, I'll point you to [[this introduction|The idea behind top down development]] if you're interested in learning about how Midje views the top-down approach in a functional language.
 
 
 
