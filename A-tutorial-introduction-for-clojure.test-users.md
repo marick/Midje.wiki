@@ -215,7 +215,7 @@ In Midje, you'd write this:
 
 ### Moving beyond what clojure.test can do
 
-There are, roughly, two styles of test-driven design. One is bottom up, where you construct working simple functions and then write other functions that use them. (This is reminiscent of traditional Lisp repl-driven development). The other style is top down (best described in [[*Growing Object-Oriented Software, Guided by Tests*|http://www.growing-object-oriented-software.com]], one of the strong early inspirations for Midje). 
+There are, roughly, two styles of test-driven design. One is bottom up, where you construct working simple functions and then write other functions that use them. (This is reminiscent of traditional Lisp repl-driven development). The other style is top down (best described in *[[Growing Object-Oriented Software, Guided by Tests|http://www.growing-object-oriented-software.com]]*, one of the strong early inspirations for Midje). 
 
 Clojure.test supports the first. Midje supports both. Since there are various paths through this user documentation, I'll point you to [[this introduction|The idea behind top down development]] if you're interested in learning about how Midje views the top-down approach in a functional language.
 
