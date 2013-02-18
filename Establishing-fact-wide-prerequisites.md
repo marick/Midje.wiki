@@ -31,7 +31,7 @@ Look first at the lines marked "duplicate". They're identical. As such, they dis
 
 That helps make it clear that all the predictions in this fact depend on a particular property of `y-handler`.
 
-There's something more that can be done. This fact is about how `function-under-test` depends on both `x-handler` and `y-handler`. As such, it might be helpful to group the different `y-handler` prerequisites together so that, when we code `y-handler`, its properties (and their regularities) are presented to us as a checklist we have to implement. That could look like this:
+There's something more that can be done. This fact is about how `function-under-test` depends on both `x-handler` and `y-handler`. As such, it might be helpful to group the different `x-handler` prerequisites together so that, when we code it, its properties (and their regularities) are presented to us as a checklist we have to implement. That could look like this:
 
 ```clojure
 (fact
