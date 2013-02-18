@@ -31,6 +31,10 @@
 * [[A video introduction|http://www.vimeo.com/19404746]]
 * [[Describing one prediction's prerequisites]]
     * [[Variant prerequisite arrows]]
+    * [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
+    * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
+    * [[Metaconstants as partial packets of values|data prerequisites]]
+
 * [[Establishing fact-wide prerequisites]]
 
 ## Integration
@@ -51,12 +55,13 @@
 * [[Collection checkers and strings]]
 * [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 * [[Caching]]: Checking memoization and caching.
+* [[Partial prerequisites]]: Undescribed function calls can go to the real function.
+
 
 
 
 
 ## Reference
-* [[Midje jargon defined]]
 * [[Extended equality]]
 * Fact syntax
     * [[Metadata syntax and semantics]]
@@ -64,8 +69,6 @@
     * Prediction arrows
 * Prerequisite syntax
     * Prerequisite arrows
-    * [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
-    * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
 * against-background
 * Metaconstants
 * [[Lein midje]] 
@@ -78,17 +81,11 @@
 
 
 ## Top-down development
-* [[Top-down testing]]: "Programming by wishful thinking"
 * More about prerequisites
     * [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
-    * [[Background prerequisites]]: [[Prerequisites|facts]] that apply to more than one fact.
-    * [[Partial prerequisites]]: Undescribed function calls can go to the real function.
     * [[Streaming prerequisites]]: Each call to a prerequisite returns a different value.
     * [[Prerequisites that throw exceptions]]: The `=throws=>` arrow.
     * [[Specifying call counts]]: Saying the function-under-test calls another function N times.
-    * [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
-    * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
-* [[Metaconstants as partial packets of values|data prerequisites]]
 
 
 
@@ -112,10 +109,4 @@
     * [[The compendium]]: Working with loaded facts
     * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
 
-## About the project
 
-## Tips and tidbits
-
-
-
-Old stuff: * [[How Midje looks at the world]]
