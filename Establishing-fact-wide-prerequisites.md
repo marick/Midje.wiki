@@ -43,7 +43,7 @@ There's something more that can be done. This fact is about how `function-under-
   (function-under-test 8 1) => 1)
 ```
 
-(Note that you can use either `prerequisite` or `prerequisites`. We at [MidjeCo|http://exampler.com/contact.html] are very respectful of [grammatical number](http://en.wikipedia.org/wiki/Grammatical_number). 
+(Note that you can use either `prerequisite` or `prerequisites`. We at [[MidjeCo|http://exampler.com/contact.html]] are very respectful of [grammatical number](http://en.wikipedia.org/wiki/Grammatical_number). 
 
 ## Nesting and ordering
 
