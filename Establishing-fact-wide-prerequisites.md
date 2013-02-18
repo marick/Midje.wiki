@@ -45,6 +45,24 @@ There's something more that can be done. This fact is about how `function-under-
 
 (Note that you can use either `prerequisite` or `prerequisites`. We at [[MidjeCo|http://exampler.com/contact.html]] are very respectful of [grammatical number](http://en.wikipedia.org/wiki/Grammatical_number). 
 
+## Fact-wide prerequisites do not have to be used
+
+When you create a prerequisite with `provided`, you predict it will be called at least once. If not, Midje will signal a failure. Prerequisites created with `prerequisites` do not need to be called. As a motivating example, consider a flight checklist. The plane can take off only if all of the pilot, copilot, and engines are ready:
+
+```clojure
+(fact
+  (prerequisites (pilot-ready? ..flight..) => true
+                 (copilot-ready? ..flight..) => true
+                 (engines-ready? ..flight..) => true)
+  
+  (flight-ready? ..flight..) => truthy
+  (flight-ready? ..flight..) => falsey (provided (pilot-ready? ..flight..) => falsey)
+  (flight-ready? ..flight..) => falsey (provided (copilot-ready? ..flight..) => falsey)
+  (flight-ready? ..flight..) => falsey (provided (engines-ready? ..flight..) => falsey))
+```
+
+Whether `flight-ready?` is implemented with `and` or `every-pred`, it will stop checking for false values after it finds the first one. *One* of the three "ready?" prerequisites has to be evaluated first. In the prediction where that one is false, the remaining two default prerequisites will be ignored. It would be annoying if they complained they hadn't been called.
+
 ## Nesting and ordering
 
 Prerequisites apply to any facts included in the fact where they're defined.
