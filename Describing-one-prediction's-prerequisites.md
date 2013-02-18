@@ -4,7 +4,7 @@ Here is an example of using a prerequisite in the development of a function that
 (unfinished read-project-file)
 ```
 
-```unfinished``` is similar to Clojure's `declare` in that it can take multiple arguments and define a var for each one of them. Unlike `declare`, it binds the var to a function that blows up if called:
+`unfinished` is similar to Clojure's `declare` in that it can take multiple arguments and define a var for each one of them. Unlike `declare`, it binds the var to a function that blows up if called:
 
 ```clojure
 user=> (read-project-file)
@@ -80,7 +80,7 @@ FAIL "fetch-project-paths" at (prerequisites__prediction_specific.clj:20)
     Expected: ["test"]
       Actual: java.lang.Error: boom!
               as_documentation...(prerequisites__prediction_specific.clj:14)
-```clojure
+```
 
 Now we can fix the code:
 
@@ -101,7 +101,7 @@ The fact will now check out. And here's a prettier version of the test:
     (provided
       (read-project-file) => {:test-paths ["test1" "test2"]
                               :source-paths ["source1"]}))
-  (fact "returns [\"test\"] if there is no project file."
+  (fact "returns [\\"test\\"] if there is no project file."
     (fetch-project-paths) => ["test"]
     (provided
       (read-project-file) =throws=> (Error. "boom!"))))
