@@ -1,5 +1,6 @@
 ## [[A tutorial introduction]]
 ## [[A tutorial introduction for clojure.test users]]
+## [[Concept index]]
 ## The core
 * [[Facts|Facts V2]]: Midje's equivalent of a test.
 * [[Predictions]]: Midje's equivalent of an assertion.
