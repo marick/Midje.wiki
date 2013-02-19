@@ -6,7 +6,7 @@ There are two simple ways to use it, from the command line and from the repl.
 
 Command line:
 ```bash
-% lein midje autotest
+% lein midje :autotest
 ```
 
 Repl:
