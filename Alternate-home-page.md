@@ -32,10 +32,8 @@
 * [[A video introduction|http://www.vimeo.com/19404746]]
 * [[Describing one prediction's prerequisites]]
     * [[Variant prerequisite arrows]]
-    * [[Checkers within prerequisites]]: They're treated slightly differently than the normal case.
     * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
     * [[Metaconstants as partial packets of values|data prerequisites]]
-
 * [[Establishing fact-wide prerequisites]]
 
 ## Integration
