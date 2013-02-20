@@ -64,14 +64,13 @@
 
 ## Reference
 * [[Extended equality]]
-* Fact syntax
+* [[Fact syntax]]
     * [[Metadata syntax and semantics]]
-* Prediction syntax
-    * Prediction arrows
-* Prerequisite syntax
-    * Prerequisite arrows
-* against-background
-* Metaconstants
+* [[Prediction syntax]]
+    * [[Prediction arrows]]
+* [[Prerequisite syntax]]
+    * [[Prerequisite arrows]]
+* [[Metaconstants]]
 * [[Lein midje]] 
 * Working in the repl
     * [[Repl tools]]
