@@ -86,22 +86,6 @@
 
 
 
-## Top-down development
-* More about prerequisites
-    * [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
-    * [[Specifying call counts]]: Saying the function-under-test calls another function N times.
-
-
-
-
-## Advanced topics
-
-
-     * [[Negating arrows]]: A convenient way to describe what's *not* true. 
-     * [[Macros]]: Checking macroexpansions.
-
-
-
 ## Reference
 * [[Command line tools]]: Checking facts from the command line: `lein midje` or `lein test`
 * Checkers
