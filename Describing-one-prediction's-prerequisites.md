@@ -148,6 +148,18 @@ However, there's a catch. The child of a wealthy alumnus gets an automatic half 
 
 Notice that we're committing to very little about whatever sort of data structure "student" might eventually be. All we know is that one predicate takes it as an argument.
 
+## Arguments
+
+Prerequisites don't just say that a function was called. They say that it was called with _particular arguments_. If you don't care about the arguments, you can use the `anything` checker:
+
+
+```clojure
+     (fact
+       ...
+       (provided
+         (f anything) => 1))
+```
+
 ## Call counts
 
 Prerequisites defined by `provided` *must* be called once. They *may* be called more than once. You can, however, adjust that. Here's how you insist that a prerequisite be called exactly two times:
@@ -180,6 +192,15 @@ Just for grins, you can also give a function:
 ```
 
 The function is given the actual count of how often the function was called. If it returns a truthy value, your prediction checks out.
+
+### The "not-called" case
+
+Suppose you want to predict that a function will never be called. The syntax for that is awkward:
+    
+```clojure
+   (provided
+    (f anything) => irrelevant :times 0))
+```
 
 ## Prerequisites use a variant of extended equality
 
@@ -280,9 +301,4 @@ Unfortunately, due to the care Midje has to take about expanding macros, you can
     ```
 
 * **not called**
-    Suppose you want to predict that a function will never be called. The syntax for that is awkward:
-    
-    ```clojure
-       (provided
-        (f anything) => irrelevant :times 0))
-    ```
+    (See "The not-called case" above.)
