@@ -82,8 +82,6 @@
 ## Top-down development
 * More about prerequisites
     * [[Folded prerequisites]]: Allowing [[prerequisites|facts]] like `(f (g 1)) => 2`.
-    * [[Streaming prerequisites]]: Each call to a prerequisite returns a different value.
-    * [[Prerequisites that throw exceptions]]: The `=throws=>` arrow.
     * [[Specifying call counts]]: Saying the function-under-test calls another function N times.
 
 
