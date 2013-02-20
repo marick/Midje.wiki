@@ -76,17 +76,3 @@
     * [[Repl tools]]
     * [[The compendium]]: Working with loaded facts
     * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
-
-
-
-------------------------
-------------------------
-
-
-
-
-## Reference
-* [[Command line tools]]: Checking facts from the command line: `lein midje` or `lein test`
-* Checkers
-       * [[A note on checkers and deeply nested collections.|Nested checkers]]
-
