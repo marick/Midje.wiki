@@ -1,4 +1,3 @@
-
 ## A note on checkers
 
 [[Checkers||Checkers]] can be used as both expected values of assertions and also in the argument lists of prerequisites:
