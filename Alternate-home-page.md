@@ -73,6 +73,11 @@
 * against-background
 * Metaconstants
 * [[Lein midje]] 
+* Working in the repl
+    * [[Repl tools]]
+    * [[The compendium]]: Working with loaded facts
+    * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
+
 
 
 ------------------------
@@ -101,9 +106,4 @@
 * [[Command line tools]]: Checking facts from the command line: `lein midje` or `lein test`
 * Checkers
        * [[A note on checkers and deeply nested collections.|Nested checkers]]
-* Working in the repl
-    * [[Repl tools]]
-    * [[The compendium]]: Working with loaded facts
-    * [[Autotesting|Autotest]]: Tracking file changes and reloading facts. 
-
 
