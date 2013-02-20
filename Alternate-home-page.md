@@ -1,3 +1,5 @@
+### [[What's new in Midje 1.5]]
+
 ## [[A tutorial introduction]]
 ## [[A tutorial introduction for clojure.test users]]
 ### [[Concept index]]
