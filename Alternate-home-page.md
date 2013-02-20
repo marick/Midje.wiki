@@ -23,6 +23,7 @@
 ## Beyond the basics
 * [[Setup and teardown]]
 * [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them.
+* [[Tabular facts]]: Shorthand for checking multiple sets of values
 * [[Writing your own checkers]]: It's simple.
 * [[Chatty checkers]]: Checkers that explain more about a failure.
 * [[Testing private functions and their use|Private functions]]
@@ -92,7 +93,6 @@
 
 
      * [[Negating arrows]]: A convenient way to describe what's *not* true. 
-     * [[Tabular facts]]: Shorthand for checking multiple sets of values
      * [[Macros]]: Checking macroexpansions.
 
 
