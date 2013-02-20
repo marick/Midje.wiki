@@ -18,7 +18,7 @@
 
 * Midje produces more, and more helpful, errors.
 
-* The syntax of background forms has been made less picky.
+* The syntax of background forms has been made less picky. People just starting out with Midje should be able to avoid the whole baroqueness of background forms by using `[[with-state-changes|setup and teardown]]` and `[[prerequisites|establishing fact-wide prerequisites]]`. 
 
 * I've started to evolve the codebase to attract new committers.
 
