@@ -69,7 +69,7 @@
 * [[Prediction syntax]]
     * [[Prediction arrows]]
 * [[Prerequisite syntax]]
-    * [[Prerequisite arrows]]
+    * [[Prerequisite arrows|Variant prerequisite arrows]]
 * [[Metaconstants]]
 * [[Lein midje]] 
 * Working in the repl
