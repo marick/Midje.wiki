@@ -18,7 +18,7 @@ Sometimes it's convenient to illustrate a fact with a table of values. For examp
 
 Note that you can capitalize `falsey`. `FALSEY` and `TRUTHY` are synonyms for the lowercase form. I find that using the capitalized form for one makes a tabular fact easier to read.
 
-In case of a failure, the line number points to the check (the arrow form), as usual. But it's augmented by a description of which set of values caused the failure. For example, if `alive?` always returns false, the fact above will yield three failures:
+In case of a failure, the line number points to the prediction, as usual. But it's augmented by a description of which set of values caused the failure. For example, if `alive?` always returns false, the fact above will yield three failures:
 
 ```
      FAIL at (t_sweet.clj:237)
@@ -40,7 +40,7 @@ In case of a failure, the line number points to the check (the arrow form), as u
 
 ## Details
 
-Substitutions work with more than just plain values. For example, instead of using `truthy` and `falsey`, you can substitute the checking arrow, or you can substitute a calculation for a value:
+Substitutions work with more than just plain values. For example, instead of using `truthy` and `falsey`, you can substitute the checking arrow:
 
 ```clojure
      (tabular
@@ -51,11 +51,8 @@ Substitutions work with more than just plain values. For example, instead of usi
       2         =>
       ;; Failure cases
       1         =not=>
-      (* 10 10) =not=>   ; note calculation
       ;; and so on
       )
-
-
 ```
 
 Tabular facts behave exactly like regular facts. They can be turned into [[future facts]]:
@@ -67,11 +64,11 @@ Tabular facts behave exactly like regular facts. They can be turned into [[futur
       1)
 ```
 
-They obey [[background prerequisites]], [[setup, teardown, and state]], and so on. 
+They obey [[fact-wide prerequisites|Establishing fact-wide prerequisites]], [[setup/teardown|setup and teardown]], and so on. 
 
-You can have many checks within the `fact`. (That is, you're not limited to a single arrow.)
+You can have many predictions within the `fact`.
 
-`tabular` can take a doc string:
+Doc strings (and other [metadata]) can be after the `tabular` if you find that more readable than after the `fact`.
 
 ```clojure
      (tabular "increment works"
@@ -79,14 +76,3 @@ You can have many checks within the `fact`. (That is, you're not limited to a si
       ?int
       1)
 ```
-
-This is convenient when using `M-x midje-hide-facts` in [[Midje mode]].
-
-## How it works
-
-`tabular` is a macro whose arguments should look like this:   
-(tabular _target-form_ & _headers+values_)
-
-The header consists of 0 or more _?-variables_. The remaining values must be a whole-number multiple of the number of ?-variables; you can consider them divided into _rows_.
-
-`tabular` expands _number-of-rows_ copies of its target-form, each with the ?-variables substituted with their corresponding row values. A ?variable can appear more than once in the target-form. It's not an error if a ?-variable doesn't appear in the target-form.
