@@ -1,5 +1,3 @@
-## Motivation and syntax
-
 Suppose I have a feature I want to implement someday:
 
 ```clojure
@@ -29,14 +27,3 @@ In a `fact` that does multiple checks, you can mark some of them as future:
          (+ 1 1) => 2
          (+ 1 "1") =future=> "2")
 ```
-
-## Trivia
-
-You can use these synonyms for `future-fact`: `pending-fact`, `[[incipient-fact|http://amzn.to/2yOqqx]]`, and (at the insistence of 
-[[Wilkes Joiner|http://twitter.com/wilkesj]]), `antiterminologicaldisintactitudinarian-fact`. You can also use the plural form of any of these.
-
-There are times when the line number of a future-fact can't be found even though that of a plain fact could be. In those cases, the line number will be printed like this:
-
-      WORK TO DO: (t_setup_teardown.clj:0 (no line info))
-
-The 0 allows [[clojure-jump-to-file|Clojure jump to file]] to get you to the file, if not the correct line.
