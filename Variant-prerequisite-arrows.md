@@ -1,3 +1,5 @@
+Prerequisites can return a different value for each call, or throw an exception.
+
 # Streaming values from impure prerequisites
 
 Most functions in Clojure programs are "pure": no matter how many times, or when, you call them, they always return the same result. But that's not always true. Consider the `rand` function, which (probably) returns a new random number after each call.
