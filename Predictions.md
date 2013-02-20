@@ -29,33 +29,11 @@ most important cases are:
     (`truthy` is a [[checker]] that succeeds when
     given any value that Clojure counts as true.)
 
--------------
-`=>` is not the only kind of arrow. Other arrows behave differently.
+`=>` is not the only kind of arrow. Other arrows behave differently. The most important is `=not=>` or `=deny=>`. The prediction comes true only if extended equality does
+*not* produce a truthy value.
 
+```clojure
+(fact (nth-prime 100) =not=> even?)
+```
 
-* `=not=>` or `=deny=>`
-
-    The claim checks out only if extended equality does
-    *not* produce a truthy value.
-
-    ```clojure
-    (fact (nth-prime 100) =not=> even?)
-    ```
-
-* =expands-to=> 
-
-    The left-hand side is macroexpanded and compared to the
-    right-hand side:
-
-    ```clojure
-    (fact (when true 3) =expands-to=> (if true (do 3)))
-    ```
-
-     Note that neither side is quoted.
-
-* =future=>
-
-    Acts like a [[future fact]] in that it produces a "WORK TO
-    DO" message. This is useful when you've got most of the
-    claims in a fact working, but have to defer finishing
-    one or a few.
+See the [[prediction arrows|prediction arrow reference] for the other arrows.
