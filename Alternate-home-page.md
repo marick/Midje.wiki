@@ -65,6 +65,7 @@
 ## Reference
 * [[Extended equality]]
 * [[Syntax and a little semantics]]
+    **[[Prediction arrows]]
 * [[Lein midje]] 
 * Working in the repl
     * [[Repl tools]]
