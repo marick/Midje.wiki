@@ -30,7 +30,6 @@
 * [[Writing your own checkers]]: It's simple.
 * [[Chatty checkers]]: Checkers that explain more about a failure.
 * [[Testing private functions and their use|Private functions]]
-* [[Mixing facts and source code]]
 
 ## Top-down development
 * [[The idea|The idea behind top-down development]]
@@ -60,6 +59,7 @@
 * [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 * [[Caching]]: Checking memoization and caching.
 * [[Partial prerequisites]]: Undescribed function calls can go to the real function.
+* [[Mixing facts and source code]]
 
 
 ## Reference
