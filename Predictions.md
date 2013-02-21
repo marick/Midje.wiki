@@ -36,4 +36,4 @@ most important cases are:
 (fact (nth-prime 100) =not=> even?)
 ```
 
-See the [[prediction arrows|prediction arrow reference] for the other arrows.
+See the [[prediction arrows]] for the other arrows.
