@@ -120,3 +120,22 @@ Within a provided form, one override is useful: **:times** *\<clojure form\>*. T
 ```
 
 Prediction forms within `provided` accept a different set of arrows. They are described [[separately|variant prerequisite arrows]].
+
+## Metaconstants
+
+Metaconstants are one of:
+*\<period\>*+ *\<valid-symbol\>* *\<period\>*+ | *\<dash\>*+ *\<valid-symbol\>* *\<dash\>*+. 
+
+*\<period\>* and *\<dash\>* mean the literal characters: ```.``` and ```-```.
+
+Two metaconstants with different arrangements of periods are the identical value. That is, all three of these are `identical?` to each other:
+
+```clojure
+   .meta....
+   ..meta..
+   ...meta.
+```
+
+That's because it's annoying to have a typo produce two different metaconstants when you only meant to make one. 
+
+The same rule applies to dashes. However, a period-laden metaconstant is *not* identical to a dash-laden one.
