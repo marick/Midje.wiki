@@ -62,15 +62,9 @@
 * [[Partial prerequisites]]: Undescribed function calls can go to the real function.
 
 
-
-
-
 ## Reference
 * [[Extended equality]]
-* [[Fact and tabular fact syntax]]
-* [[Prediction syntax and prediction arrows]]
-* [[Prerequisite syntax and prerequisite arrows]]
-* [[Metaconstants]]
+* [[Syntax and a little semantics]]
 * [[Lein midje]] 
 * Working in the repl
     * [[Repl tools]]
