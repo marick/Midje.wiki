@@ -67,12 +67,9 @@
 
 ## Reference
 * [[Extended equality]]
-* [[Fact syntax]]
-    * [[Metadata syntax and semantics]]
-* [[Prediction syntax]]
-    * [[Prediction arrows]]
-* [[Prerequisite syntax]]
-    * [[Prerequisite arrows|Variant prerequisite arrows]]
+* [[Fact and tabular fact syntax]]
+* [[Prediction syntax and prediction arrows]]
+* [[Prerequisite syntax and prerequisite arrows]]
 * [[Metaconstants]]
 * [[Lein midje]] 
 * Working in the repl
