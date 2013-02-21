@@ -6,7 +6,8 @@
 ## The core
 * [[Facts|Facts V2]]: Midje's equivalent of a test.
 * [[Predictions]]: Midje's equivalent of an assertion.
-* [[Checkers]]: Prepackaged functions that perform common checks.
+* Checkers: Prepackaged functions that perform common checks.
+    * [[Simple checkers|Checkers]]
     * [[Checking sequential collections]]
     * [[Checking maps and records]]
     * [[Checking sets]]
