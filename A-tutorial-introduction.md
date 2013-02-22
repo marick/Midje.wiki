@@ -82,7 +82,7 @@ Many people find the non-Lispy syntax bizarre. Clojure used to offer an alternat
 ```clojure
     (expect (conj [1 2] 3) => [1 2 3])
     (expect (conj '(1 2) 3) => (3 2 1))
-    ((conj (map inc [0 1]) 3) => (3 2 1))
+    (expect (conj (map inc [0 1]) 3) => (3 2 1))
 ```
 
 (The arrow is semantically relevant: there are other kinds of arrows.)
