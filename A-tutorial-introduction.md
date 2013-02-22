@@ -35,7 +35,7 @@ For historical reasons, the main namespace for Midje is oddly named:
 
 ### Checkables
 
-Suppose you were writing a book on Clojure and you wanted to explain `conj`. You might write some text like "conj appends its element to the *end* of a vector but to the *front* of a list or lazy sequence". And then you might have three examples, perhaps written like this:
+Suppose you were writing a book on Clojure and you wanted to explain `conj`. You might write some text like "conj appends its element to the end of a vector but to the *front* of a list or lazy sequence". And then you might have three examples, perhaps written like this:
 
 ```clojure
 (conj [1 2] 3)           ;; [1 2 3]
@@ -54,7 +54,7 @@ user=> (conj (map inc [0 1]) 3)
 (3 2 1)
 ```
 
-Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641):
+Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*:
 
 
 ```clojure
