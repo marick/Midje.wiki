@@ -91,7 +91,7 @@ However, `expect` has rarely been used (and is now deprecated), so it seems Midj
 
 ### Facts
 
-Checkables can't be checked in isolation. The smallest checkable unit in Midje is the *fact*. That name is a gesture toward what we really want: to be able to make claims about our code as strong as mathematical facts. We want to make lofty statements like "for all strings *s* and all regular expressions *re*, it is a *fact* that `(str/split s re)` is ...". 
+Checkables can't be checked in isolation. The smallest checkable unit in Midje is the *fact*. That name is a gesture toward what we really want: to be able to make claims about our code as strong as mathematical facts. We want to make lofty statements like "for all strings *s* and all regular expressions *re*, it is a fact that `(str/split s re)` is ...". 
 
 And indeed, we *do* make such claims. But we can't *back them up*, not like mathematicians can. The best we can do in normal programming is to claim the general fact and provide enough specific examples that we have strong confidence that the general claim is true. That can look like this:
 
