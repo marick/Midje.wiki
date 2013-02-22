@@ -35,7 +35,7 @@ For historical reasons, the main namespace for Midje is oddly named:
 
 ### Checkables
 
-Suppose you were writing a book on Clojure and you wanted to explain `conj`. You might write some text like "`conj` appends its element to the *end* of a `vector` but to the `front` of a list or lazy sequence". And then you might have three examples, perhaps written like this:
+Suppose you were writing a book on Clojure and you wanted to explain `conj`. You might write some text like "conj appends its element to the *end* of a vector but to the *front* of a list or lazy sequence". And then you might have three examples, perhaps written like this:
 
 ```clojure
 (conj [1 2] 3)           ;; [1 2 3]
@@ -128,7 +128,7 @@ Our programmer wants to write a function that returns the first element of a seq
   (if (nil? sequence)
     default
     (first sequence)))
-``` 
+```
 
 However, she's a careful programmer, so she also decided to try her function against various kinds of 
 "emptiness":
