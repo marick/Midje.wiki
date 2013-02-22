@@ -33,15 +33,92 @@ For historical reasons, the main namespace for Midje is oddly named:
   (:require [quux.core :as core]))
 ```
 
-### Facts
+### Checkables
 
-Midje's core construct is a *fact*. In an idealistic sense, a fact represents a claim about some world, typically the world of a program. Here's a claim about Clojure's implementation of arithmetic (and, as it happens, any correct implementation of arithmetic):
+Suppose you were writing a book on Clojure and you wanted to explain `conj`. You might write some text like "`conj` appends its element to the *end* of a `vector` but to the `front` of a list or lazy sequence". And then you might have three examples, perhaps written like this:
 
 ```clojure
-(fact "There exist numbers such that (+ n n) is equal to (* n n).")
+(conj [1 2] 3)           ;; [1 2 3]
+(conj '(1 2) 3)          ;; (3 2 1)
+(conj (map inc [0 1]) 3) ;; (3 2 1)
 ```
 
-Midje can't actually do anything with that claim, since (1) it can't read English, and (2) even if it could, it has no mechanism for searching through numbers until it finds a confirming example. Instead, you have to provide the example. Here are three of them. Two are good (true) examples, and one is bad (false):
+Or like this (the style of my own *[Functional Programming for the Object-Oriented Programmer](https://leanpub.com/fp-oo)*):
+
+```clojure
+user=> (conj [1 2] 3)
+[1 2 3]
+user=> (conj '(1 2) 3)
+(3 2 1)
+user=> (conj (map inc [0 1]) 3)
+(3 2 1)
+```
+
+Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641):
+
+
+```clojure
+(conj [1 2] 3)
+;=> [1 2 3]
+(conj '(1 2) 3)
+;=> (3 2 1)
+(conj (map inc [0 1]) 3)
+;=> (3 2 1)
+```
+
+Arrows are popular in examples ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That makes sense. First of all, people who grew up with languages written left to right and top to bottom typically think of time flowing the same way. (Look at your English-language calendar.) So it's intuitive to think of the `conj` expression on the left: it's evaluated first, *then* you see the result. The arrows are also natural, since they're both associated with the [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and used to point out something interesting that happened. At the very least, arrows serve to visually separate the two forms of interest.
+
+Midje aims to both let you *read* examples of how functions work and also to let you check that they really *do* work that way. So it uses example-like syntax in its *checkables*:
+
+```clojure
+    ;; the following pseudo-expressions are checkables
+    (conj [1 2] 3) => [1 2 3]
+    (conj '(1 2) 3) => (3 2 1)
+    (conj (map inc [0 1]) 3) => (3 2 1)
+```
+
+Many people find the non-Lispy syntax bizarre. Clojure used to offer an alternate, more conventional syntax:
+
+```clojure
+    (expect (conj [1 2] 3) => [1 2 3])
+    (expect (conj '(1 2) 3) => (3 2 1))
+    ((conj (map inc [0 1]) 3) => (3 2 1))
+```
+
+(The arrow is semantically relevant: there are other kinds of arrows.)
+
+However, `expect` has rarely been used (and is now deprecated), so it seems Midje users get used to the syntax.
+
+### Facts
+
+Checkables can't be checked in isolation. The smallest checkable unit in Midje is the *fact*. That name is a gesture toward what we really want: to be able to make claims about our code as strong as mathematical facts. We want to make lofty statements like "for all strings *s* and all regular expressions *re*, it is a *fact* that `(str/split s re)` is ...". 
+
+And indeed, we *do* make such claims. But we can't *back them up*, not like mathematicians can. The best we can do in normal programming is to claim the general fact and provide enough specific examples that we have strong confidence that the general claim is true. That can look like this:
+
+```clojure
+(fact "`split` splits strings on regular expressions and returns a vector"
+  (str/split "a/b/c" #"/") => ["a" "b" "c"]
+  (str/split "" #"irrelvant") => [""]
+  (str/split "no regexp matches" #"a+\s+[ab]") => ["no regexp matches"])
+```
+
+It's Midje's job to check the checkables (try to confirm the examples) and report helpfully when they fail. 
+
+**Let's be realistic** I personally try to think of checkables as examples of more general facts. Other people like to think of checkables as the facts themselves. Those people tend to use `facts` instead of `fact`:
+
+```clojure
+(facts "about `split`"
+  (str/split "a/b/c" #"/") => ["a" "b" "c"]
+  (str/split "" #"irrelvant") => [""]
+  (str/split "no regexp matches" #"a+\s+[ab]") => ["no regexp matches"])
+```
+
+Other people think all this talk about facts is nonsense and treat `fact` as nothing more than a way of grouping checkables and other facts. (Facts can nest.) Midje is agnostic about how you think about its names. If you want to treat "fact" as a misspelling of "test", go ahead.
+
+## Checking facts
+
+
+Here's an example of a fact:
 
 ```clojure
 (fact "There exist numbers such that (+ n n) is equal to (* n n)."
@@ -49,6 +126,9 @@ Midje can't actually do anything with that claim, since (1) it can't read Englis
   (+ 2 2) => (* 2 2)
   (+ 4 4) => (* 4 4))
 ```
+
+You can consider this fact a test of the implementation of `+` and `*` in Clojure or a statement of some [eternal truth about arithmetic](http://en.wikipedia.org/wiki/Theory_of_Forms). In the former case, you can think of the string as a doc string. In the latter case, you can 
+
 
 Read those as "zero plus zero *is* zero times zero", etc. Midje's syntax follows that used in most books that provide examples of what code does: there's the code in question, then some delimiter (most often some kind of arrow or a newline), then what you'd expect to see if you typed that code to a repl.
 
