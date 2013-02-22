@@ -54,7 +54,7 @@ user=> (conj (map inc [0 1]) 3)
 (3 2 1)
 ```
 
-Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*:
+Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*):
 
 
 ```clojure
