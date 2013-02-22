@@ -117,24 +117,33 @@ Other people think all this talk about facts is nonsense and treat `fact` as not
 
 ## Checking facts
 
+You won't be testing `clojure.string/split` in your normal work. So let's consider a simple function that contains a bug. 
 
-Here's an example of a fact:
+The scenario is this: a programmer comes to Clojure. She's used to a Lisp in which `nil` is the same as the empty list. She's inclined to think `nil?` will be true of any empty sequence. (*Obviously* it's true of the empty list, so it's probably also true of the empty vector, etc.) 
+
+Our programmer wants to write a function that returns the first element of a sequence. If the sequence is empty, she wants it to return some default value. Given her preconceptions, she might write this function:
 
 ```clojure
-(fact "There exist numbers such that (+ n n) is equal to (* n n)."
-  (+ 0 0) => (* 0 0)
-  (+ 2 2) => (* 2 2)
-  (+ 4 4) => (* 4 4))
+(defn first-element [sequence default]
+  (if (nil? sequence)
+    default
+    (first sequence)))
+``` 
+
+However, she's a careful programmer, so she also decided to try her function against various kinds of 
+"emptiness":
+
+```clojure
+(fact "default value is returned for empty sequences"
+  (first-element [] :default) => :default
+  (first-element '() :default) => :default
+  (first-element nil :default) => :default
+  (first-element (filter even? [1 3 5]) :default) => :default)
 ```
 
-You can consider this fact a test of the implementation of `+` and `*` in Clojure or a statement of some [eternal truth about arithmetic](http://en.wikipedia.org/wiki/Theory_of_Forms). In the former case, you can think of the string as a doc string. In the latter case, you can 
+She is rewarded for her care, because tests fail:
 
-
-Read those as "zero plus zero *is* zero times zero", etc. Midje's syntax follows that used in most books that provide examples of what code does: there's the code in question, then some delimiter (most often some kind of arrow or a newline), then what you'd expect to see if you typed that code to a repl.
-
-Midje uses the term *prediction* for such arrow-containing syntactic forms. I don't use "example", because in real life, good examples might contain more than one arrow form. I like "prediction" because it implies that, at some point, the prediction is either going to come true or not come true. For Midje predictions, that point is when Midje is run. 
-
-Let's use `lein-midje` to check the three predictions:
+-================== stopped here
 
 ![A lein-midje failure](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/arithmetic-failure.jpg)
 
