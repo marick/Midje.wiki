@@ -102,7 +102,7 @@ And indeed, we *do* make such claims. But we can't *back them up*, not like math
   (str/split "no regexp matches" #"a+\s+[ab]") => ["no regexp matches"])
 ```
 
-It's Midje's job to check the checkables (try to confirm the examples) and report helpfully when they fail. 
+It's Midje's job to check the checkables (to try to confirm the examples) and report helpfully when they fail. 
 
 **Let's be realistic** 
 
@@ -115,7 +115,7 @@ I personally try to think of checkables as examples of more general facts. Other
   (str/split "no regexp matches" #"a+\s+[ab]") => ["no regexp matches"])
 ```
 
-Other people think all this talk about facts is nonsense and treat `fact` as nothing more than a way of grouping checkables and other facts, similar to `context` in Ruby test frameworks. Midje is agnostic about how you think about its names. If you want to treat "fact" as a misspelling of "test", go ahead.
+Other people think all this talk about facts is nonsense and treat `fact` as nothing more than a way of grouping checkables and nested facts, similar to `context` in Ruby test frameworks. Midje is agnostic about how you think about its names. If you want to treat "fact" as a misspelling of "test", go ahead.
 
 ## Checking facts
 
