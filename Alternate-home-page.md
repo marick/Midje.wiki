@@ -67,7 +67,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 ## Reference
 * [[Extended equality]]
 * [[Syntax and a little semantics]]
-    * [[Prediction arrows]]
+    * [[Checkable arrows]]
 * [[Lein midje]] 
 * Working in the repl
     * [[Repl tools]]
