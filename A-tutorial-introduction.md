@@ -121,9 +121,7 @@ Other people think all this talk about facts is nonsense and treat `fact` as not
 
 You won't be testing `clojure.string/split` in your normal work. So let's consider a simple function that contains a bug. 
 
-The scenario is this: a programmer comes to Clojure. She's used to a Lisp in which `nil` is the same as the empty list. She's inclined to think `nil?` will be true of any empty sequence. (*Obviously* it's true of the empty list, so it's probably also true of the empty vector, etc.) 
-
-Our programmer wants to write a function that returns the first element of a sequence. If the sequence is empty, she wants it to return some default value. Given her preconceptions, she might write this function:
+The scenario is this: a programmer comes to Clojure. She wants to write a function that returns the first element of a sequence. If the sequence is empty, she wants it to return some default value.
 
 ```clojure
 (defn first-element [sequence default]
@@ -131,6 +129,8 @@ Our programmer wants to write a function that returns the first element of a seq
     default
     (first sequence)))
 ```
+
+The function is buggy because Clojure is not like traditional Lisps in which `nil` is a synonym for `()` and so she's become used to using it where a Clojure programmer would use `empty?`. 
 
 However, she's a careful programmer, so she also decided to try her function against various kinds of 
 "emptiness" cases as well as a couple of "happy path" cases:
@@ -199,7 +199,7 @@ user=> (= #"a.b" #"a.b")
 false
 ```
 
-In a Midje prediction, a regular expression on the right-hand side causes a check for a partial match:
+In a Midje checkable, a regular expression on the right-hand side causes a check for a partial match:
 
 ```clojure
 user=> (fact "O wad    some pow'r" => #"wad\s+some")
@@ -220,7 +220,7 @@ Actual result did not agree with the checking function.
 false
 ```
 
-Midje comes prepackaged with useful functions, called [[checkers]], for your predictions. The two most used are probably `truthy` and `falsey`. Consider this expression:
+Midje comes prepackaged with useful functions, called [[checkers]], for your checkables. The two most used are probably `truthy` and `falsey`. Consider this expression:
 
 ```clojure
 (some even? [1 5])
@@ -247,7 +247,7 @@ Note: you can also negate the arrow to force a check for inequality:
   (some even? [1 5]) =not=> truthy)
 ```
 
-One disadvantage of `truthy` and `falsey` is that predictions using them often do not read clearly because they don't match the way we normally speak or write. Consider `[1 3 5 8]`. Most people would be more likely to say "The array has some even element" than "A search for some even element would yield a truthy value." We can use extended equality to match the way people speak:
+One disadvantage of `truthy` and `falsey` is that checkables using them often do not read clearly because they don't match the way we normally speak or write. Consider `[1 3 5 8]`. Most people would be more likely to say "The array has an [or "some"] even element" than "A search for some even element would yield a truthy value." We can use extended equality to match the way people speak:
 
 ```clojure
 (fact
@@ -262,7 +262,7 @@ Unless you're a huge fan of higher-order functions and can grasp their meaning i
   [1 3 5 8] => (contains even?))
 ```
 
-This works because `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[collection checkers]] are probably most often used with non-function values. Here are two examples. I've made them fail so you can see what failure output looks like:
+This works because `contains` interprets its arguments using extended equality (so that functions are given actual results as arguments). However, it and other [[collection|checking sequential collections]] [[checkers|checking maps and records]] are probably most often used with non-function values. Here are two examples. I've made them fail so you can see what failure output looks like:
 
 ```clojure
 user=> (fact {:a 1, :b 2} => (just {:a 1, :CCC 333}))
