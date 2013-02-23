@@ -52,3 +52,52 @@ We're going to translate those tests into Midje notation. To do that, you need t
 
 You then use `midje.sweet` in your namespace:
 
+```clojure
+  (:use clojure.test      ;; No harm in retaining this
+        midje.sweet       ;; <<<<  
+        migration.core)
+```
+
+(The name `midje.sweet` is a historical artifact: Midje used to have three distinct top-level namespaces.)
+
+Now you can write Midje code that looks structurally very like the `clojure.test` tests:
+
+```clojure
+(facts "about migration"
+  (fact "Migration produces a new left and right map"
+    (migrate {:a 1} :a {}) 
+    => {:new-left {} :clashes #{} :new-right {:a 1}})
+  (fact "multiple keys can be moved at once"
+    (migrate {:a 1, :b 2} :a :b {}) 
+    => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}}))
+```
+
+Other than using different names, the only difference is that the `(is (= expected actual))` form is replaced by a non-Lispy `actual => expected` pseudo-form. That's done for two reasons:
+
+1. People who grew up with languages written left to right and top to bottom think of time flowing that way. (Look at your English-language calendar.) Since the calculation of the actual result precedes the comparison to the expected result, the actual result should come first. (If I remember correctly, Kent Beck once told me that putting the expected result on the left was an implementation accident in Sunit, the Smalltalk model for Junit.)
+
+2. Look at how Clojure books explain Clojure functions. Here's the notation used by *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*:
+
+    ```clojure
+    (conj [1 2] 3)
+    ;=> [1 2 3]
+    ```
+
+    Notice that it's left-to-right. Notice also that it uses an arrow. Arrows are popular in examples
+    ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That's 
+    natural, since arrows are both associated with the 
+    [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and are also used to 
+    point to something interesting (in this case, the result of the computation). 
+
+    You'd recoil from a Clojure book that wrote its examples like this:
+
+    ```clojure
+    (is (= [1 2 3] (conj [1 2] 3)))
+    ```
+
+    I believe you should have the same reaction to test suites written like that: fidelity to Lisp 
+    style *in tests* exalts purity over efficiency. (Code is a different matter.) 
+    The Midje syntax is definitely more work for 
+    me, its main implementer, but why should you care about that?
+
+
