@@ -68,30 +68,30 @@ Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-C
 
 Arrows are popular in examples ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That makes sense. First of all, people who grew up with languages written left to right and top to bottom typically think of time flowing the same way. (Look at your English-language calendar.) So it's intuitive to think of the `conj` expression on the left: it's evaluated first, *then* you see the result. The arrows are also natural, since they're both associated with the [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and used to point out something interesting that happened. At the very least, arrows serve to visually separate the two forms of interest.
 
-Midje aims to both let you *read* examples of how functions work and also to let you check that they really *do* work that way. So it uses example-like syntax in its *checkables*:
+Midje follows that tradition by using example-like syntax in its *checkables*:
 
 ```clojure
     ;; the following pseudo-expressions are checkables
     (conj [1 2] 3) => [1 2 3]
-    (conj '(1 2) 3) => (3 2 1)
-    (conj (map inc [0 1]) 3) => (3 2 1)
+    (conj '(1 2) 3) => '(3 2 1)
+    (conj (map inc [0 1]) 3) => '(3 2 1)
 ```
 
 Many people find the non-Lispy syntax bizarre. Clojure used to offer an alternate, more conventional syntax:
 
 ```clojure
     (expect (conj [1 2] 3) => [1 2 3])
-    (expect (conj '(1 2) 3) => (3 2 1))
-    (expect (conj (map inc [0 1]) 3) => (3 2 1))
+    (expect (conj '(1 2) 3) => '(3 2 1))
+    (expect (conj (map inc [0 1]) 3) => '(3 2 1))
 ```
 
 (The arrow is semantically relevant: there are other kinds of arrows.)
 
-However, `expect` has rarely been used (and is now deprecated), so it seems Midje users get used to the syntax.
+However, `expect` has rarely been used (and is now deprecated), so it seems Midje users get used to the oddity.
 
 ### Facts
 
-Checkables can't be checked in isolation. The smallest checkable unit in Midje is the *fact*. That name is a gesture toward what we really want: to be able to make claims about our code as strong as mathematical facts. We want to make lofty statements like "for all strings *s* and all regular expressions *re*, it is a fact that `(str/split s re)` is ...". 
+Checkables can't be checked in isolation. The smallest checkable unit in Midje is the *fact*. That name is a gesture toward what we really want: to be able to make claims about our code that are as strong as mathematical facts. We want to make lofty statements like "for all strings *s* and all regular expressions *re*, it is a fact that `(str/split s re)` is ...". 
 
 And indeed, we *do* make such claims. But we can't *back them up*, not like mathematicians can. The best we can do in normal programming is to claim the general fact and provide enough specific examples that we have strong confidence that the general claim is true. That can look like this:
 
@@ -133,25 +133,30 @@ Our programmer wants to write a function that returns the first element of a seq
 ```
 
 However, she's a careful programmer, so she also decided to try her function against various kinds of 
-"emptiness":
+"emptiness" cases as well as a couple of "happy path" cases:
 
 ```clojure
-(fact "default value is returned for empty sequences"
-  (first-element [] :default) => :default
-  (first-element '() :default) => :default
-  (first-element nil :default) => :default
-  (first-element (filter even? [1 3 5]) :default) => :default)
+(facts "about `first-element`"
+  (fact "it normally returns the first element"
+    (first-element [1 2 3] :default) => 1
+    (first-element '(1 2 3) :default) => 1)
+
+  ;; I'm a little unsure how Clojure types map onto the Lisp I'm used to.
+  (fact "default value is returned for empty sequences"
+    (first-element [] :default) => :default
+    (first-element '() :default) => :default
+    (first-element nil :default) => :default
+    (first-element (filter even? [1 3 5]) :default) => :default))
 ```
 
-She is rewarded for her care, because tests fail:
+Notice that she's used nested facts to indicate the difference between the two groups of checkables.
+She is rewarded for her care, because some checks fail:
 
--================== stopped here
+![A lein-midje failure](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/1.jpg)
 
-![A lein-midje failure](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/arithmetic-failure.jpg)
+(I'll be using screen shots to show how Midje uses terminal colors. You can turn [[colorizing]] off if you like.)
 
-(I'll be using screen shots to show how Midje uses terminal colors. You can turn [[colorization]] off if you like.)
-
-The third prediction failed. We'll fix that, but let me first show you how to avoid the slow startup due to having to load the JVM, Clojure, and Midje for each `lein midje`.
+Before fixing that, let me show you how to avoid the slow startup due to having to load the JVM, Clojure, and Midje for each `lein midje`.
 
 ### Autotest
 
@@ -169,23 +174,23 @@ However, I usually find it more useful to use the [[repl tools]].
 
 Do this:
 
-![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/lein-repl-pure-tutorial.jpg)
+![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/2.jpg)
 
 I'll let you explore Midje's in-repl documentation on your own. For now, type the following:
 
-![Autotest in the repl](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/arithmetic-in-autotest.jpg)
+![Autotest in the repl](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/3.jpg)
 
 Notice that you still have the repl prompt, so you can combine autotesting with interactive repl development. For example, you can double-check results:
 
-![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/in-repl.jpg)
+![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/4.jpg)
 
-If you now delete the incorrect claim from `t_core.clj`, you'll see this when you save the file:
+Go ahead and fix the source. Here's what happened as I did, typo and all. 
 
-![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/fixed.jpg)
+![Using the repl tools](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/5.jpg)
 
 ### Extended equality and checkers
 
-Midje doesn't use `=` to compare the left-hand to right-hand sides, but rather its own [[extended equality]]. There are various small – and two large – differences between `=` and extended equality.
+Midje doesn't use `=` to compare the left-hand to right-hand sides, but rather its own [[extended equality]]. There are various small – and two large – differences between equality and extended equality.
 
 The first of the large differences is the handling of regular expressions. Equality is a pretty useless concept for them, since regular expressions aren't even equal to non-identical copies:
 
