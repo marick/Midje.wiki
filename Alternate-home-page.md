@@ -6,7 +6,7 @@
 Many of the examples in the following pages (and some others besides) can be found in the [[tests-as-documentation directory|https://github.com/marick/Midje/tree/master/test/as_documentation]].
 ## The core
 * [[Facts|Facts V2]]: Midje's equivalent of a test.
-* [[Predictions]]: Midje's equivalent of an assertion.
+* [[Checkables]]: Midje's equivalent of an assertion.
 * Checkers: Prepackaged functions that perform common checks.
     * [[Simple checkers|Checkers]]
     * [[Checking sequential collections]]
