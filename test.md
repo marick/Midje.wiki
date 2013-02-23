@@ -32,3 +32,23 @@ user=> (migrate {:*clash* "stays", :MOVE 2} :*clash* :MOVE {:*clash* "also* stay
  :clashes #{:*clash*}, 
  :new-right {:MOVE 2, :*clash* "also* stays"}}
 ```
+
+### Tests and facts
+
+`migrate` has tests. You can find their source [here](https://github.com/marick/midje-clojure-test-tutorial/blob/master/migration/test/migration/core_test.clj). Here are the first two of them:
+
+```clojure
+
+(deftest migration
+  (testing "Migration produces a new left and right map"
+    (is (= {:new-left {} :clashes #{} :new-right {:a 1}}
+           (migrate {:a 1} :a {}))))
+  (testing "multiple keys can be moved at once"
+    (is (= {:new-left {} :clashes #{} :new-right {:a 1 :b 2}}
+           (migrate {:a 1, :b 2} :a :b {})))))
+```
+
+We're going to translate those tests into Midje notation. To do that, you need to add Midje to your project.clj: `[midje "1.5.0"]`. Midje typically goes in the `:dev` dependencies. The tutorial project.clj already has Midje added.
+
+You then use `midje.sweet` in your namespace:
+
