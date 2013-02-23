@@ -18,6 +18,13 @@ Actual result did not agree with the checking function.
 
 Notice that `every-checker` prints which of the checkers failed. `every-checker` stops checking after the first checker fails.
 
+`every-checker` can also take regular expressions, which are treated as with [[extended equality]]:
+
+```clojure
+user=> (fact "aaab" => (every-checker #"a+b" #(= 4 (count %))))
+true
+```
+
 The second function, `some-checker`, fails only if all of its constituent checkers fail. If any succeeds, `some-checker` stops checking and succeeds itself.
 
 ```clojure
