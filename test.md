@@ -179,14 +179,21 @@ Midje comes with a variety of predefined checkers useful for testing.
 
 ### Extended equality
 
-Functions on the right-hand side of the arrow are one example of Midje's [[extended equality]]. Midje defaults to ordinary Clojure equality, but various types on the right-hand side are special-cased. Functions are the most important case. Second to them is regular expressions. Consider this prediction:
+Functions on the right-hand side of the arrow are one example of Midje's [[extended equality]]. Midje defaults to ordinary Clojure equality, but various types on the right-hand side are special-cased. Functions are the most important case. Second to them is regular expressions. On the right-hand side, they are interpreted to mean a comparison using `re-find`:
 
 ```clojure
-(fact
-  (str "the number is " 5) => #"number.*5")
+user=> (fact "aaab" => #"a+b")
+true
 ```
 
-That doesn't mean "the resulting string will be equal to a particular regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression". (To be specific: extended equality uses `re-find`.)
+Extended-equality is pervasive in Midje. For example, here's a way of checking a regular expression against a sequence of values:
+
+```clojure
+user=> (fact ["ab" "aab" "aaab"] => (has every? #"a+b"))
+true
+```
+
+
 
 ### Tabular tests
 
