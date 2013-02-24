@@ -118,5 +118,62 @@ When you run the tests with `lein tests`, Midje failures are printed. To show th
 
 Unfortunately, even though Midje found a failure, clojure.test's failure count doesn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
 
+```clojure
+{:plugins [... [lein-midje "3.0"] ...]}
+```
 
+To show how lein-midje works, I've added back a clojure.test test so that there are both midje and clojure.test failures. Here they are:
+
+![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/2.jpg)
+
+Notice that both Midje and clojure.test output appears (colored so that failures stand out). Both Midje's and clojure.test's failure counts are reported. They are also both used to construct the exit status, which is 0 if there were no problems, a non-zero number otherwise. (Strictly, the exit status is the number of failures, up to 255. So in this case, the exit status is 3.)
+
+Because Clojure and Midje's startup time is slow, you will probably prefer to use "autotest", in which Midje watches your project for changed files. When it sees a change, it reloads the changed file and all files that depend on it (either directly or indirectly). In the following example, I start autotest on a buggy version of `migrate`, make (and save) a syntax error trying to fix it, and then fix it for real. (I've removed the clojure.test test to keep the output from flooding the screen.)
+
+![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/3.jpg)
+
+I personally prefer to start autotest from within the repl, using Midje's [[Repl Tools]]. That makes it easy to fluidly switch between test-driven development and repl-driven development:
+
+![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/4.jpg)
+
+### Checkers
+
+There's a problem with these facts:
+
+```clojure
+(facts "about migration"
+  (fact "Migration produces a new left and right map"
+    (migrate {:a 1} :a {}) 
+    => {:new-left {} :clashes #{} :new-right {:a 1}})
+  (fact "multiple keys can be moved at once"
+    (migrate {:a 1, :b 2} :a :b {}) 
+    => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}}))
+```
+
+The doc strings say nothing about clashes, but the `:clashes` key is just sitting there in the expected value, occupying the reader's attention. Because of that, Midje provides various *checkers* that can appear on the right-hand side and do a better job of checking than pure equality can. For example, consider this:
+
+```clojure
+(facts "about migration"
+  (fact "Migration produces a new left and right map"
+    (migrate {:a 1} :a {}) => (contains {:new-left {} :new-right {:a 1}}))
+  (fact "multiple keys can be moved at once"
+    (migrate {:a 1, :b 2} :a :b {}) => (contains {:new-left {} :new-right {:a 1 :b 2}})))
+```
+
+`contains` is a checker that lets you ignore extra values. It lets you defer discussion of the `:clashes` key until later, allowing the reader to focus on what's special about *this* particular actual and expected value. 
+
+`contains` is no sort of magic. Whenever a function appears on the right-hand-side of an arrow, it's treated specially. The actual result is given to the function. If it returns a value that counts as true in Clojure, all is well. Otherwise, Midje signals a failure.
+
+Here's a simple example:
+
+```clojure
+user=> (fact 3 => even?)
+
+FAIL at (NO_SOURCE_FILE:2)
+Actual result did not agree with the checking function.
+        Actual result: 3
+    Checking function: even?
+```
+
+Midje comes with a variety of predefined checkers useful for testing.
 
