@@ -100,4 +100,11 @@ Other than using different names, the only difference is that the `(is (= expect
     The Midje syntax is definitely more work for 
     me, its main implementer, but why should you care about that?
 
+A lot of the structure in the previous example of a fact is optional. For example, here's a minimalist version:
+
+```clojure
+(fact
+  (migrate {:a 1} :a {}) => {:new-left {} :clashes #{} :new-right {:a 1}}
+  (migrate {:a 1, :b 2} :a :b {}) => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}})
+```
 
