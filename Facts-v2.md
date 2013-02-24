@@ -1,12 +1,26 @@
-The quintessential fact makes a truth claim about some function in your program. Since sweeping truth claims are hard for a computer program to verify, facts contain concrete [[predictions]] that Midje can check. If the predictions come true, you gain confidence in the original claim.
-
-As far as the implementation goes, a fact is a form that contains prediction forms. Here's a fact with one prediction:
+Facts are the smallest form Midje checks. Here's a fact with one [[checkable]]:
 
 ```clojure
 (fact (+ 1 1) => 2)
 ```
 
-Facts can have more than one prediction, and those predictions can be nested inside other code. Most typical are predictions inside a `let`:
+Here's a slightly more complicated fact:
+
+```clojure
+(fact "addition has a unit element, 0, such that (+ x 0) => x"
+  (+ 0 0) => 0
+  (+ 1 0) => 1
+  (+ -1 0) => -1
+  (+ 100000 0) => 100000)
+```
+
+The doc string makes a universal claim, which Midje cannot verify. It can, however, evaluate and check the four [[checkables|checkables]]. Seeing them succeed will give you confidence in the claim (at least until you learn about arithmetic overflow). 
+
+In this user guide, fact doc strings are referred to as "descriptions", because they're stored in fact metadata under the key `:midje/description`. 
+
+#### Nesting
+
+Checkables don't have to be at the top level. Here's a checkable nested inside a `let`:
 
 ```clojure
 (fact
@@ -16,7 +30,9 @@ Facts can have more than one prediction, and those predictions can be nested ins
      (- 3 1) => expected))
 ```
 
-Facts can have descriptions (doc strings) that are printed as a part of a failure message:
+Notice that the checkables can use lexically scoped symbols. 
+
+Fact doc strings used to create failure messages:
 
 ```clojure
 user=> (fact "Twice two is three"
@@ -55,7 +71,9 @@ user=> (facts "about arithmetic"
 FAIL "about arithmetic - twice two is three" at (NO_SOURCE_PATH:3)
 ```
 
-Facts can be [[tabular]]. That looks like this:
+### Tabular facts
+
+Facts can contain tables. That looks like this:
 
 ```clojure
 (tabular "ways to arrive at 2"
