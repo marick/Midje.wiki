@@ -8,7 +8,13 @@ If you want to follow along with this tutorial, you can fetch this project:
 % git clone git@github.com:marick/midje-clojure-test-tutorial.git
 ```
 
-The project is about a whimsical little function called `migrate` that "moves" key/value pairs from one map to another. Migrate calls are written left to right: `(migrate left-map :key-to-migrate right-map)`, and the result is a description of the two new maps plus a set (to be described later):
+The project is about a whimsical little function called `migrate` that "moves" key/value pairs from one map to another. Migrate calls are written left to right:
+
+```clojure
+(migrate left-map :key-to-migrate right-map)
+```
+
+... and the result is a description of the two new maps plus a set (to be described later):
 
 ```clojure
 user=> (migrate {:KEY 1} :KEY {})
@@ -60,7 +66,7 @@ You then use `midje.sweet` in your namespace:
 
 (The name `midje.sweet` is a historical artifact: Midje used to have three distinct top-level namespaces.)
 
-Now you can write Midje code that looks structurally very like the `clojure.test` tests:
+Now you can write Midje code that looks structurally very like the clojure.test tests:
 
 ```clojure
 (facts "about migration"
@@ -72,7 +78,7 @@ Now you can write Midje code that looks structurally very like the `clojure.test
     => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}}))
 ```
 
-Other than using different names, the only difference is that the `(is (= expected actual))` form is replaced by a non-Lispy `actual => expected` pseudo-form. That's done for two reasons:
+Other than using different names than "deftest" and "testing", the only difference is that the `(is (= expected actual))` form is replaced by a non-Lispy `actual => expected` pseudo-form. That's done for two reasons:
 
 1. People who grew up with languages written left to right and top to bottom think of time flowing that way. (Look at your English-language calendar.) Since the calculation of the actual result precedes the comparison to the expected result, the actual result should come first. (If I remember correctly, Kent Beck once told me that putting the expected result on the left was an implementation accident in Sunit, the Smalltalk model for Junit.)
 
@@ -83,7 +89,7 @@ Other than using different names, the only difference is that the `(is (= expect
     ;=> [1 2 3]
     ```
 
-    Notice that it's left-to-right. Notice also that it uses an arrow. Arrows are popular in examples
+    Notice that it's left-to-right/top-to-bottom. Notice also that it uses an arrow. Arrows are popular in examples
     ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That's 
     natural, since arrows are both associated with the 
     [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and are also used to 
@@ -96,11 +102,11 @@ Other than using different names, the only difference is that the `(is (= expect
     ```
 
     I believe you should have the same reaction to test suites written like that: fidelity to Lisp 
-    style *in tests* exalts purity over efficiency. (Code is a different matter.) 
+    style in tests exalts purity over efficiency. (Code is a different matter.) 
     The Midje syntax is definitely more work for 
     me, its main implementer, but why should you care about that?
 
-A lot of the structure in the previous example of a fact is optional. For example, here's a minimalist version:
+A lot of the structure in the previous Midje example is optional. For example, here's a minimalist version:
 
 ```clojure
 (fact
@@ -108,27 +114,37 @@ A lot of the structure in the previous example of a fact is optional. For exampl
   (migrate {:a 1, :b 2} :a :b {}) => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}})
 ```
 
+#### Names
+
+The arrow pseudo-forms are called *checkables*. They're what Midje executes and checks. I chose `fact` or `facts` to name the form that wraps checkables because I'm fond of thinking of my tests as grand claims of eternal truth about my program, with the checkables serving as examples that compel belief in those claims (since they can't be checked programmatically).
+
+Other people think that strings like "Migration produces a new left and right map" are nothing more than doc strings and that the *real* facts are the checkables themselves. 
+
+And other people think all this talk of facts is silly, and that "fact" is a misspelling of "test".
+
+Midje works fine with any of those interpretations. 
+
 ### Running tests
 
-When you run the tests with `lein tests`, Midje failures are printed. To show that, I've changed the code to produce failures. To avoid the clutter of many failures, I've also commented out the clojure.test tests. Here's the output:
+When you run the tests with `lein tests`, Midje failures are printed. To demonstrate that, I changed `migrate` to be buggy. To avoid the clutter of many failures, I also commented out the clojure.test tests. Here's the output:
 
 ![A midje failure message in lein test output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/1.jpg)
 
 (I used a screen shot here to emphasize that Midje by default uses [[terminal colors|colorizing]] in its output.)
 
-Unfortunately, even though Midje found a failure, clojure.test's failure count doesn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
+Unfortunately, even though Midje found a failure, clojure.test's failure count didn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
 
 ```clojure
 {:plugins [... [lein-midje "3.0"] ...]}
 ```
 
-To show how lein-midje works, I've added back a clojure.test test so that there are both midje and clojure.test failures. Here they are:
+To show how lein-midje works, I added back a clojure.test test so that there are both midje and clojure.test failures. Here they are:
 
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/2.jpg)
 
 Notice that both Midje and clojure.test output appears (colored so that failures stand out). Both Midje's and clojure.test's failure counts are reported. They are also both used to construct the exit status, which is 0 if there were no problems, a non-zero number otherwise. (Strictly, the exit status is the number of failures, up to 255. So in this case, the exit status is 3.)
 
-Because Clojure and Midje's startup time is slow, you will probably prefer to use "autotest", in which Midje watches your project for changed files. When it sees a change, it reloads the changed file and all files that depend on it (either directly or indirectly). In the following example, I start autotest on a buggy version of `migrate`, make (and save) a syntax error trying to fix it, and then fix it for real. (I've removed the clojure.test test to keep the output from flooding the screen.)
+Because Clojure and Midje's startup time is slow, you will probably prefer to use [[autotest]], in which Midje watches your project for changed files. When it sees a change, it reloads the changed file and all files that depend on it (either directly or indirectly). In the following example, I started autotest on a buggy version of `migrate`, made (and saved) a syntax error trying to fix it, and then really fixed it. (I also removed the clojure.test test to keep the output from flooding the screen.)
 
 ![Lein midje output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/3.jpg)
 
@@ -138,7 +154,7 @@ I personally prefer to start autotest from within the repl, using Midje's [[Repl
 
 ### Checkers
 
-There's a problem with these facts:
+Here's the earlier translation of the clojure.test tests again: 
 
 ```clojure
 (facts "about migration"
@@ -150,21 +166,16 @@ There's a problem with these facts:
     => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}}))
 ```
 
-The doc strings say nothing about clashes, but the `:clashes` key is just sitting there in the expected value, occupying the reader's attention. Because of that, Midje provides various *checkers* that can appear on the right-hand side and do a better job of checking than pure equality can. For example, consider this:
+I think they're unclear. These tests have nothing to do with clash-handling, but the `:clashes` key is just sitting there in the expected value, distracting the reader from the tests' actual purpose. To help avoid such distractions, Midje provides various *checkers* that do a better job of checking than pure equality can. For example, consider this:
 
 ```clojure
-(facts "about migration"
   (fact "Migration produces a new left and right map"
     (migrate {:a 1} :a {}) => (contains {:new-left {} :new-right {:a 1}}))
-  (fact "multiple keys can be moved at once"
-    (migrate {:a 1, :b 2} :a :b {}) => (contains {:new-left {} :new-right {:a 1 :b 2}})))
 ```
 
 `contains` is a checker that lets you ignore extra values. It lets you defer discussion of the `:clashes` key until later, allowing the reader to focus on what's special about *this* particular actual and expected value. 
 
-`contains` is no sort of magic. Whenever a function appears on the right-hand-side of an arrow, it's treated specially. The actual result is given to the function. If it returns a value that counts as true in Clojure, all is well. Otherwise, Midje signals a failure.
-
-Here's a simple example:
+`contains` is no sort of magic. Whenever a function appears on the right-hand-side of an arrow, it's treated specially. The actual result is given to the function. If it returns a value that counts as true in Clojure, all is well. Otherwise, Midje signals a failure. Here's a simple example:
 
 ```clojure
 user=> (fact 3 => even?)
@@ -175,11 +186,12 @@ Actual result did not agree with the checking function.
     Checking function: even?
 ```
 
-Midje comes with a variety of predefined checkers useful for testing.
+Midje [[comes|checkers]] with a [[variety|checking sequential collections]] of
+[[predefined|checking maps and records]] checkers [[useful|checking sets]] for [[testing|combining checkers]].
 
 ### Extended equality
 
-Functions on the right-hand side of the arrow are one example of Midje's [[extended equality]]. Midje defaults to ordinary Clojure equality, but various types on the right-hand side are special-cased. Functions are the most important case. Second to them is regular expressions. On the right-hand side, they are interpreted to mean a comparison using `re-find`:
+Functions on the right-hand side of a checkable are one example of Midje's [[extended equality]]. Midje defaults to ordinary Clojure equality, but various types on the right-hand side are special-cased. Functions  (which you just saw) are the most important case. Second to them is regular expressions. On the right-hand side, regexps are interpreted to mean a comparison using `re-find`:
 
 ```clojure
 user=> (fact "aaab" => #"a+b")
@@ -189,8 +201,13 @@ true
 Extended-equality is pervasive in Midje. For example, here's a way of checking a regular expression against a sequence of values:
 
 ```clojure
-user=> (fact ["ab" "aab" "aaab"] => (has every? #"a+b"))
-true
+user=> (fact ["ab" "hi, mom!" "aaab"] => (has every? #"a+b"))
+
+FAIL at (NO_SOURCE_FILE:1)
+Actual result did not agree with the checking function.
+        Actual result: ["ab" "hi, mom!" "aaab"]
+    Checking function: (has every? #"a+b")
+false
 ```
 
 
