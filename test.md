@@ -108,3 +108,15 @@ A lot of the structure in the previous example of a fact is optional. For exampl
   (migrate {:a 1, :b 2} :a :b {}) => {:new-left {} :clashes #{} :new-right {:a 1 :b 2}})
 ```
 
+### Running tests
+
+When you run the tests with `lein tests`, Midje failures are printed. To show that, I've changed the code to produce failures. To avoid the clutter of many failures, I've also commented out the clojure.test tests. Here's the output:
+
+![A midje failure message in lein test output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/1.jpg)
+
+(I used a screen shot here to emphasize that Midje by default uses [[terminal colors|colorizing]] in its output.)
+
+Unfortunately, even though Midje found a failure, clojure.test's failure count doesn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
+
+
+
