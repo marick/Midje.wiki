@@ -1,4 +1,4 @@
-Facts are the smallest form Midje checks. Here's a fact with one [[checkable]]:
+Facts are the smallest form Midje checks. Here's a fact with one [[checkable|checkables]]:
 
 ```clojure
 (fact (+ 1 1) => 2)
@@ -16,7 +16,21 @@ Here's a slightly more complicated fact:
 
 The doc string makes a universal claim, which Midje cannot verify. It can, however, evaluate and check the four [[checkables|checkables]]. Seeing them succeed will give you confidence in the claim (at least until you learn about arithmetic overflow). 
 
-In this user guide, fact doc strings are referred to as "descriptions", because they're stored in fact metadata under the key `:midje/description`. 
+In this user guide, fact doc strings are referred to as "descriptions", because they're stored in fact [[metadata]] under the key `:midje/description`. 
+
+Fact descriptions are used to create failure messages:
+
+```clojure
+user=> (fact "Twice two is three"
+         (* 2 2) => 3)
+FAIL "Twice two is three" at (NO_SOURCE_PATH:2)
+    Expected: 3
+      Actual: 4
+false
+```
+
+Notice that the result of the fact is `false`. The result is `true` only if all predictions come true. 
+
 
 #### Nesting
 
@@ -32,18 +46,6 @@ Checkables don't have to be at the top level. Here's a checkable nested inside a
 
 Notice that the checkables can use lexically scoped symbols. 
 
-Fact doc strings used to create failure messages:
-
-```clojure
-user=> (fact "Twice two is three"
-         (* 2 2) => 3)
-FAIL "Twice two is three" at (NO_SOURCE_PATH:2)
-    Expected: 3
-      Actual: 4
-false
-```
-
-Notice that the result of the fact is `false`. The result is `true` only if all predictions come true. 
 
 Facts can be nested arbitrarily deeply:
 
