@@ -6,6 +6,8 @@
 
 * There's been a heavy emphasis on in-repl documentation. There are various `doc` arguments that summarize groups of command or general concepts. A `guide` command makes it easy to jump from the repl to the user manual (wiki).
 
+* The user manual has also been heavily rewritten.
+
 * Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [[in the repl|the compendium]] or via [[lein midje]].
 
 * There is an experimental version of generative testing ("quickcheck"), due to Alex Baranosky.
