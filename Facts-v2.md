@@ -16,7 +16,7 @@ Here's a slightly more complicated fact:
 
 The doc string makes a universal claim, which Midje cannot verify. It can, however, evaluate and check the four [[checkables|checkables]]. Seeing them succeed will give you confidence in the claim (at least until you learn about arithmetic overflow). 
 
-In this user guide, fact doc strings are referred to as "descriptions", because they're stored in fact [[metadata]] under the key `:midje/description`. 
+In this user guide, fact doc strings are referred to as "descriptions", because they're stored in fact [[metadata|syntax and a little semantics]] under the key `:midje/description`. 
 
 Fact descriptions are used to create failure messages:
 
@@ -88,7 +88,7 @@ Facts can contain tables. That looks like this:
 true
 ```
 
-That form has three parts: the symbol `tabular` (and optional description), an ordinary fact with particular symbols marked as special, and a table of that gives values to substitute for special symbols.
+That form has three parts: the symbol `tabular` (and optional description), an ordinary fact with particular symbols marked as special, and a table that gives values to substitute for special symbols.
 
 The above tabular fact is actually expanded into something like this form:
 
@@ -108,13 +108,15 @@ The hedging above ("something like this form") is because failure messages provi
 
 ### Fact metadata
 
-Facts can have [[metadata]]. Here, for example, is metadata tagging a slow test:
+Facts can have metadata. It's described completely in [[syntax and a little semantics]]. As an example, though, here's metadata tagging a slow test:
 
 ```clojure
 (fact "check Takeuchi's number" :slow ...)
 ```
 
-Both lein-midje and the repl tools can be told to skip `:slow` tests (or to run only slow tests). 
+Both [[lein-midje]] and the [[repl tools]] can be told to skip `:slow` tests (or to run only slow tests). See [[using metadata to filter facts]] for more.
+
+### Future facts
 
 Sometimes you want to use a fact as a "todo". That can be written like this:
 
