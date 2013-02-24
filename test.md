@@ -177,3 +177,47 @@ Actual result did not agree with the checking function.
 
 Midje comes with a variety of predefined checkers useful for testing.
 
+### Extended equality
+
+Functions on the right-hand side of the arrow are one example of Midje's [[extended equality]]. Midje defaults to ordinary Clojure equality, but various types on the right-hand side are special-cased. Functions are the most important case. Second to them is regular expressions. Consider this prediction:
+
+```clojure
+(fact
+  (str "the number is " 5) => #"number.*5")
+```
+
+That doesn't mean "the resulting string will be equal to a particular regular expression" (which it could never be). Instead, it means "succeed if there's a substring of the result that matches the regular expression". (To be specific: extended equality uses `re-find`.)
+
+### Tabular tests
+
+Clojure.test has a way of writing tests in a tabular form:
+
+```clojure
+(are [x] (= (+ x x) (* x x))
+     0
+     2)
+```
+
+In Midje, you'd write this:
+
+```clojure
+(tabular
+  (fact (+ ?x ?x) => (* ?x ?x))
+  ?x
+  0
+  2)
+```
+
+### Moving beyond what clojure.test can do
+
+There are, roughly, two styles of test-driven design. One is bottom up, where you construct working simple functions and then write other functions that use them. (This is reminiscent of traditional Lisp repl-driven development). The other style is top down (best described in *[[Growing Object-Oriented Software, Guided by Tests|http://www.growing-object-oriented-software.com]]*, one of the strong early inspirations for Midje). 
+
+Clojure.test supports the first. Midje supports both. Since there are various paths through this user documentation, I'll point you to [[this introduction|The idea behind top down development]] if you're interested in learning about how Midje views the top-down approach in a functional language.
+
+### In summary
+
+With Midje, I've aimed to support bottom-up design, top-down design, and (most importantly) a smooth alternation between the two. I've also aimed to combine the ease of repl-based development with the long-term value of putting tests in files. To judge how well I've met my goals, you'll have to put Midje to use.
+
+### Anything else?
+
+If you're a clojure.test user and you'd like this tutorial (or the whole user guide) to cover anything else, send mail to [marick@exampler.com](mailto:marick@exampler.com).
