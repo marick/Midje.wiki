@@ -88,9 +88,25 @@ Facts can contain tables. That looks like this:
 true
 ```
 
-That form has three parts: the symbol `tabular` (and optional description), an ordinary fact with particular symbols marked as special, and a table of value-for-special-symbol substitutions. (The description can be on either the `tabular` or the `fact`.)
+That form has three parts: the symbol `tabular` (and optional description), an ordinary fact with particular symbols marked as special, and a table of that gives values to substitute for special symbols.
 
-The above tabular fact is actually expanded into two facts: one where `0` is substituted for `?n`, and one where `2` is substituted. In the case of a failure, the output lists the substitutions. 
+The above tabular fact is actually expanded into something like this form:
+
+```clojure
+(fact "ways to arrive at 2"
+  (fact
+    (+ 1 1) => 2)
+  (fact
+    (* 1 2) => 2)
+  (fact
+    (/ 4 2) => 2))
+```
+
+While that's not wildly efficient, it allows much of the power of macroexpansion.
+
+The hedging above ("something like this form") is because failure messages provide more information about what substitution was made than a simple expansion would.
+
+### Fact metadata
 
 Facts can have [[metadata]]. Here, for example, is metadata tagging a slow test:
 
