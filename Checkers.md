@@ -1,34 +1,34 @@
-Midje [[facts|Facts]] can have functions on the right-hand side of assertions. Like this:
+Midje [[checkables]] can have functions on the right-hand side. Like this:
 
 ```clojure
     (fact (f 33) => even?)
 ```
 
-The function is called with the result of the left-hand side. 
+The function is called with the result of the left-hand side. To distinguish such uses from other ones, we say that `even?` is a *checker* in the above checkable.
 
-The rest of this page describes the simpler predefined checkers. See also [[checkers for collections and strings]].
+Midje predefines some checkers that are particularly useful on the right-hand side. (Checkers are also used to match [[prerequisite arguments|describing one checkable's prerequisites]] in [[top-down TDD|the idea behind top-down development]], but that's not covered here.) The rest of this page describes the simpler predefined checkers.
 
 * **truthy** or **TRUTHY**
   
-  `(fact (f) => truthy)` or  `(provided (f truthy) => 3)`
+  `(fact (f) => truthy)`
 
   Use `truthy` when you don't care about a particular truth value, just that it's neither `nil` nor `false`. 
 
 * **falsey** or **FALSEY**
 
-   `(fact (f) => falsey)` or  `(provided (f falsey) => 3)`
+   `(fact (f) => falsey)`
 
    Use `falsey` when you care that the value is either `nil` or `false`, but don't care which.
 
 * **anything** or **irrelevant**
 
-   `(fact (f) => anything)` or `(provided (f anything) => 3)`
+   `(fact (f) => anything)`
 
-   `anything` is usually used for "don't care" arguments in prerequisites but you could also use it to say that you make no assertions about the result of a function. `irrelevant` is a synonym.
+   `anything` is used for "don't care" arguments in [[prerequisites|describing one checkable's prerequisites]] but you could also use it to say that you make no assertions about the result of a function. `irrelevant` is a synonym.
 
 * **(exactly** *fn* **)**
 
-  `(fact (function-generator 3) => (exactly odd?)` or `(provided (f (exactly odd?)) => 3)`
+  `(fact (make-function-with-goedel-number 3) => (exactly odd?)`
 
   Use `exactly` when you want to talk about a particular function as a value, rather than applying it as a checker.
 
@@ -42,7 +42,14 @@ The rest of this page describes the simpler predefined checkers. See also [[chec
    `(fact (explosion) => (throws Exception))`    
    `(fact (explosion) => (throws Exception "boom!"))`     
    `(fact (explosion) => (throws trace-of-c4?))`    
-   `(fact (explosion) => (throws #"boo"))`
+   `(fact (explosion) => (throws #"boom" #"bang" #"smash"))`
 
-  Use `throws` when you expect the function to raise an exception. All of the arguments are optional. You can have more than one `message` or `predicate` argument. The `class` argument names a class. The `message` argument can be either a string or a regular expression.
-
+  Use `throws` when you expect the function to raise an exception. 
+  * The *class* argument names a class. 
+  * The *message* argument can be either a string or a regular expression. In the latter case, 
+      the rules of [[extended equality]] apply.
+  * The *predicate* is a applied to the message to return either a truthy or falsey value.
+  
+  If there is more than one argument, all of them must check successfully against the message. 
+  None of the arguments are required. There can be at most one *class* argument, but there can be
+  more than one *message* or *predicate* argument.
