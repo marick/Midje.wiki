@@ -35,7 +35,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 ## Top-down development
 * [[The idea|The idea behind top-down development]]
 * [[A video introduction|http://www.vimeo.com/19404746]]
-* [[Describing one prediction's prerequisites]]
+* [[Describing one checkable's prerequisites]]
     * [[Variant prerequisite arrows]]
     * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
     * [[Metaconstants as partial packets of values|data prerequisites]]
