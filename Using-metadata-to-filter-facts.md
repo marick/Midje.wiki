@@ -1,10 +1,10 @@
 *This feature is available in Midje 1.5.*
 
-You can control which facts are checked using the [[repl tools]] or [[lein-midje|Using midje at the command line]]. Lein-midje allows simple control with command-line arguments and more complex control from [[config files]]. All these means of control are explained here.
+You can control which facts are checked using the [[repl tools|the compendium]] or [[lein-midje|lein-midje]]. Lein-midje allows simple control with command-line arguments and more complex control from [[configuration files]]. All these means of control are explained here.
 
 ## Metadata
 
-You can find a complete description of metadata [[elsewhere|Metadata syntax and semantics]]. This page describes only the parts relevant to filtering facts.
+You can find a complete description of metadata [[elsewhere|syntax and a little semantics]]. This page describes only the parts relevant to filtering facts.
 
 Metadata is a map stored in the usual way, so you can use `meta` to fetch it:
 
@@ -36,10 +36,10 @@ Here is how you would would load all the facts whose `:core` metadata is truthy:
 Now let's suppose you use `(load-facts :all)` to load all the facts in your project. You can check only the ones not marked `:slow` like this:
 
 ```clojure
-(check-facts (complement slow))
+(check-facts (complement :slow))
 ```
 
-Note that the facts you wanted to check are remembered as the [[working set]]. If you change some code and want to recheck the not-slow tests, you need only type this:
+Note that the facts you wanted to check are remembered as the [[compendium's|the compendium]] working set. If you change some code and want to recheck the not-slow tests, you need only type this:
 
 ```clojure
 (check-facts)
@@ -69,7 +69,7 @@ Notice that, like the repl tools, multiple arguments mean "select tests that mat
 
 `lein midje` only allows you to specify whether a keyword is truthy or falsey. There's no way to instruct it to check all facts with a priority greater than 3.
 
-Note that `lein midje` doesn't use the Unix conventions for options. Keywords come *after* the main arguments. So that if you wanted to check all the core facts in a particular namespace, you'd type:
+Note that `lein midje` doesn't use the Unix conventions for options. Options come *after* the main arguments. If you wanted to check all the core facts in a particular namespace, you'd type:
 
 ```bash
 % lein midje quux.f-transmogrification :filter core
@@ -89,7 +89,7 @@ You can then apply that config file from the command line:
 % lein midje :config only-slow-tests
 ```
 
-Config files are most useful for complicated filters. Here, for example, is a filter to run tests that most likely should be thrown away:
+Config files are most useful for complicated filters. Here, for example, is a filter to check a pretty obnoxious set of facts:
 
 ```clojure
 (change-defaults :fact-filter (every-pred (complement :integration)
