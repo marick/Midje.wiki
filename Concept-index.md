@@ -13,6 +13,8 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Checking sets]].
     * [[Combining checkers]] to create new ones.
 * **Extended equality**: special treatment of the right-hand-side of a *checkable* arrow.
+    * [[Rules|Extended equality]]
+    * [[Use with contents of sequential collections|Checking sequential collections]] and [[maps|Checking maps and records]] and [[sets|Checking sets]].
 * **Facts**: a grouping of *checkables*. 
     * The [[main description|Facts V2]], including tabular facts and future facts.
     * Examples of [[nesting and lexical scope|Facts V2]].
@@ -22,6 +24,9 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Example|Facts V2]].
 * **Leiningen**
     * How Midje works with [[lein test|a tutorial introduction for clojure.test users]].
+* **Records**
+    * [[Applying extended equality|Checking maps and records]] to tests of their values.
+    * [[Use maps on the right-hand side of checkables|extended equality]] if you care about content, not type.
 * **Regular expressions**
     * Treatment in [[extended equality]].
     * Treatment in the [[`has` checker|checking sequential collections]]`.
