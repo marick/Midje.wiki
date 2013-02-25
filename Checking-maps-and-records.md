@@ -1,19 +1,23 @@
+[[Executable examples|https://github.com/marick/Midje/blob/master/test/as_documentation/checkers__for_maps_and_records.clj]]
+
 Using a map on the right-hand side of a prediction means you care about contents, not type:
 
 ```clojure
 (defrecord R [x y])
 
-(fact "using a map implies that you care about contents, not type"
+(fact 
+    ;; That the left-hand side below is a record is irrelevant:
     (R. 1 2) => {:x 1, :y 2}
-    ;; the above uses the same comparision logic as a map comparison:
+    ;; The contents of the left are compared to the right in exactly
+    ;; the same way as if both sides were maps:
     {:x 1, :y 2} => {:x 1, :y 2})
 ```
 
 When testing code that generates records, you may require that the result be one of those records, not, say, some random map:
 
 ```clojure
-(fact "using a record implies that you care about both contents and type"
-  {:x 1, :y 1} =not=> (R. 1 2)
+(fact "using a record on the right implies that you care about *both* contents and type"
+  {:x 1, :y 2} =not=> (R. 1 2)
   (NotR. 1 2)  =not=> (R. 1 2)
   (R. 1 2)     =>     (R. 1 2)))
 ```
