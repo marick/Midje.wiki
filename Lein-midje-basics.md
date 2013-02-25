@@ -1,0 +1,32 @@
+First install `lein-midje` in your `.lein/profiles.clj` file:
+
+```clojure
+{:user {:plugins [[lein-midje "3.0.0"]]}}
+```
+
+To check everything:
+
+```bash
+% lein midje
+```
+
+That checks all facts and clojure.test tests in your project's `:test-paths` *and* `:source-paths`. (Midje users sometimes [[add facts to their source|mixing facts and source code]] as documentation.) You can also name one or more specific namespaces:
+
+```bash
+% lein implementation.t-line-number-reporting user.checkers.t-collection
+```
+
+You can also use `*` to abbreviate multiple namespaces:
+
+```bash`
+% lein midje implementation.emission.*
+```
+
+Note that `*` names a whole namespace subtree. That is, the previous command will check both `implementation.emission.t-api` and `implementation.emission.plugins.t-default`. 
+
+
+
+`lein midje` shows output like this:
+
+![output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/2.jpg)
+```
