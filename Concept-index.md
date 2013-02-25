@@ -2,6 +2,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
 
 
 * **Autotest**: rechecking as source or test code changes.
+    * [[Use|autotest]] (from both lein-midje and the compendium).
 * **Checkables**: a machine-checkable claim.
     * The [[main description|Facts v2]]. 
     * Use of [[extended equality]].
@@ -12,8 +13,10 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Checking maps and records]].
     * [[Checking sets]].
     * [[Combining checkers]] to create new ones.
+* **Compendium**: Where facts are stored in a running image.
+    * [[Description and tools|the compendium]].
 * **Extended equality**: special treatment of the right-hand-side of a *checkable* arrow.
-    * [[Rules|Extended equality]]
+    * [[Rules|Extended equality]].
     * [[Use with contents of sequential collections|Checking sequential collections]] and [[maps|Checking maps and records]] and [[sets|Checking sets]].
 * **Facts**: a grouping of *checkables*. 
     * The [[main description|Facts V2]], including tabular facts and future facts.
@@ -31,6 +34,10 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Treatment in [[extended equality]].
     * Treatment in the [[`has` checker|checking sequential collections]]`.
     * Treatment in [[`every-checker` and `some-checker|combining checkers]]`.
+* **Repl tools**
+    * [[Introduction|repl tools]].
+    * [[Details|the compendium]].
+    * [[Autotest]].
 * **Tabular Facts**
     * [[Explanation|Facts V2]] with an example.
     * Somewhat more [[formal explanation|syntax and a little semantics]].
