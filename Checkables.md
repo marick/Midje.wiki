@@ -10,11 +10,11 @@ most important cases are:
 
     A function on the right-hand side is given the result of
     evaluating the left-hand side.  If the result is any
-    value that Clojure counts as true, the prediction succeeds.
+    value that Clojure counts as true, the check succeeds.
 
 * regular expressions
 
-   This prediction:
+   This checkable:
 
     ```clojure
     (f) => #"foo+"
@@ -29,7 +29,7 @@ most important cases are:
     (`truthy` is a [[checker]] that succeeds when
     given any value that Clojure counts as true.)
 
-`=>` is not the only kind of arrow. Other arrows behave differently. The most important is `=not=>` or `=deny=>`. The prediction comes true only if extended equality does
+`=>` is not the only kind of arrow. Other arrows behave differently. The most important is `=not=>` or `=deny=>`. The check succeeds only if extended equality does
 *not* produce a truthy value.
 
 ```clojure
