@@ -4,7 +4,7 @@ The repl tools allow you to work with that compendium. They also support [[autot
 
 This page gives a brief summary of the various commands.
 
-### Autotesting ([[Details|autotest]])
+## Autotesting ([[Details|autotest]])
 
 ```clojure
 (autotest)
@@ -16,7 +16,7 @@ This page gives a brief summary of the various commands.
 ```
 
  
-### Loading facts into memory and working with them. ([[Details|The compendium]])
+## Loading facts into memory and working with them. ([[Details|The compendium]])
 
 (Some of these commands work with fact [[metadata]].) 
 
@@ -29,7 +29,7 @@ This page gives a brief summary of the various commands.
 (load-facts 'proj.subdir.*)  ;; Load a namespace tree.
 ```
 
-The `:all` argument replaces everything in the compendium. When explicit namespaces are given, they will replace themselves (if they were already present). However, other namespaces stay in the compendium. That is, suppose that you make the following two commands:
+The `:all` argument replaces everything in the compendium. When explicit namespaces are given, existing facts from those namespaces are forgotten, then the namespaces are reloaded. Facts from other namespaces stay in the compendium. That is, suppose that you give the following two commands:
 
 ```clojure
 (load-facts 'proj.util.*)
@@ -45,7 +45,7 @@ Examples of other features:
 
 ;; Load facts works with metadata
 (load-facts :integration)  ;; Load only integration tests
-(load-facts (complement :integration) ;; Load non-namespace tests
+(load-facts (complement :integration) ;; Load non-integration tests
 (load-facts "cute")     ;; Load only facts with "cute" in their names (doc strings)
 (load-facts #"cute[0-6]" ;; Load only facts whose names match the regular expression
 (load-facts some-arbitrary-function-over-a-metadata-map)
@@ -56,7 +56,7 @@ Examples of other features:
 ```clojure
 (check-facts)                       ;; Recheck same facts over again.
 (check-facts *ns* 'proj.t-cursor)   ;; Check a subset of the compendium by namespace.
-(check-facts :all)                  ;; Check everything (if a previous command narrows the "working set")
+(check-facts :all)                  ;; Check everything (if a previous command narrowed the "working set")
 ```
 
 `check-facts` takes the same filter and verbosity arguments as `load-facts`.
@@ -84,13 +84,13 @@ Examples of other features:
 * **check-one-fact**: Check a fact returned from `fetch-facts`.
 
 ```clojure
-(map check-on-fact (fetch-facts))
+(map check-one-fact (fetch-facts))
 ```
 
-### The most recently checked fact
+## The most recently checked fact
 
 * **recheck-fact**: Check the last fact checked again. 
-* **last-fact-checked**: Provide previous fact as a value.
+* **last-fact-checked**: Returns previous fact as a value.
 * **source-of-last-fact-checked**: Show source of previous fact.
 
 ```clojure
