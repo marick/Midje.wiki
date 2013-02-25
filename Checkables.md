@@ -1,4 +1,4 @@
-A *prediction* has three parts: a left-hand side, an arrow,
+A *checkable* has three parts: a left-hand side, an arrow,
 and a right-hand side. With the normal `=>` arrow, the
 left-hand side and right-hand side are evaluated, then the 
 results are compared using [[extended equality]]. Extended
@@ -36,4 +36,4 @@ most important cases are:
 (fact (nth-prime 100) =not=> even?)
 ```
 
-See the [[prediction arrows]] for the other arrows.
+See the [[checkable arrows]] for the other arrows.
