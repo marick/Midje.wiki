@@ -14,7 +14,7 @@ Many of the examples in the following pages (and some others besides) can be fou
     * [[Checking sets]]
     * [[Combining checkers]] to create new ones.
 * [[Repl tools]]: A quick introduction.
-* [[Using Midje at the command line]]
+* [[Lein-midje basics]]: Checking facts, both batch and incrementally ([[autotest]])
 
 ## Bending Midje to your will
 * [[Using metadata to filter facts]]
