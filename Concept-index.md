@@ -27,6 +27,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Example|Facts V2]].
 * **Leiningen**
     * How Midje works with [[lein test|a tutorial introduction for clojure.test users]].
+    * [[Lein-midje basics]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values.
     * [[Use maps on the right-hand side of checkables|extended equality]] if you care about content, not type.
