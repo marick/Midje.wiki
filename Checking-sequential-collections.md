@@ -1,4 +1,7 @@
-The checkers relevant to sequential collections are `just`, `contains`, `has-prefix`, `has-suffix`, `has` and `n-of`.  They apply to strings, too, but the details are more helpfully explained [[separately|checking strings]].
+[[Executable examples|https://github.com/marick/Midje/blob/master/test/as_documentation/checkers__for_sequences.clj]]
+
+
+The checkers relevant to sequential collections are `just`, `contains`, `has-prefix`, `has-suffix`, `has` and `n-of`.  They apply to strings, too, but the details are more helpfully explained [[separately|collection checkers and strings]].
 
 A sequential collection on the right-hand side of a prediction is checked using equality. As is typical for Clojure, that means that lists and vectors and lazy sequences can all be equal to one another:
 
