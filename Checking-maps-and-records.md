@@ -24,7 +24,7 @@ When testing code that generates records, you may require that the result be one
 
 ## `just` applies extended equality to values
 
-Use `just` if you want more than equality comparison for values in maps or records. For example:
+Use `just` if you want a more flexible check of values than equality. For example:
 
 ```clojure
 (fact "`just` provides extended equality"
@@ -47,6 +47,14 @@ Use `contains` when you don't care about parts of a map or record:
   (R. 1 'IGNORE) => (contains {:x odd?}))
 ```
 
+In both of the previous examples, `contains` will ignore the type of the left-hand size. If you want to say specifically that the left-hand side is an `R` that contains an odd `:x`, use a [[combining checker]]:
+
+```clojure
+(fact
+  (R. 1 'IGNORE!) => (every-checker #(instance? R %)
+                                    (contains {:x 1})))
+```
+
 ## `has` works with quantifiers and values
 
 `has` lets you make quantified ("every" "some") claims about the values of a map or record:
@@ -54,6 +62,17 @@ Use `contains` when you don't care about parts of a map or record:
 ```clojure
 (fact "`'has` quantifies over values"
   {:a 1, :b 3} => (has every? odd?))
+```
+
+Making claims about keys is more awkward:
+
+```clojure
+(fact "ways to make claims about keys"
+  (keys {:x 1, :y 1}) => (just #{:x :y})            ;; Contains every key
+  {:x 1, :y 1} => (just {:x anything, :y anything}) ;; a variant
+
+  (keys {:x 1, :y 1}) => (contains #{:x}) ;; Contains some of the keys
+  {:x 1, :y 1} => (contains {:x anything}))
 ```
 
 ## Map entries
