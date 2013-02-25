@@ -1,22 +1,27 @@
 For a tutorial introduction to, and examples of, many concepts, see the [[tutorial|a tutorial introduction]] and [[clojure.test tutorial|a tutorial introduction for clojure.test users]]. 
 
 
-* **autotest**: rechecking as source or test code changes
+* **Autotest**: rechecking as source or test code changes
 * **Checkables**: a machine-checkable claim
     * The [[main description|Facts v2]]. 
-    * A [[formal-ish description of syntax|syntax and a little semantics]]. 
-    * How facts are [[handled at runtime|the compendium]].
-* **Checkers**
-* **Collection checkers**
-* **extended equality**: special treatment of the right-hand-side of a *checkable* arrow.
+    * Use of [[extended equality]].
+    * The different [[checkable arrows]].
+* **Checkers**: Prepackaged functions that perform common checks.
+    * [[Simple checkers|Checkers]].
+    * [[Checking sequential collections]].
+    * [[Checking maps and records]].
+    * [[Checking sets]].
+    * [[Combining checkers]] to create new ones.
+* **Extended equality**: special treatment of the right-hand-side of a *checkable* arrow.
 * **Facts**: a grouping of *checkables*. 
     * The [[main description|Facts V2]], including tabular facts and future facts
-    * The different [[checkable arrows]].
     * Examples of [[nesting and lexical scope|Facts V2]].
     * A [[formal-ish description of syntax|syntax and a little semantics]]. 
+    * How facts are [[handled at runtime|the compendium]].
 * **Future facts**: facts that act as "todo" notes
     * [[Example|Facts V2]]
-* **lein midje**
+* **Leiningen**
+    * How Midje works with [[lein test||a tutorial introduction for clojure.test users]].
 * **Regular expressions**
     * Treatment in [[extended equality]]
     * Treatment in the [[`has` checker|checking sequential collections]]`
