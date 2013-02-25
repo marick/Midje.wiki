@@ -12,7 +12,7 @@ Many of the examples in the following pages (and some others besides) can be fou
     * [[Checking sequential collections]]
     * [[Checking maps and records]]
     * [[Checking sets]]
-    * [[Combining checkers]]
+    * [[Combining checkers]] to create new ones.
 * [[Repl tools]]: A quick introduction.
 * [[Using Midje at the command line]]
 
