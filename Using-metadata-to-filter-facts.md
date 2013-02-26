@@ -98,9 +98,23 @@ Config files are most useful for complicated filters. Here, for example, is a fi
                                           #(< (:priority %) 3)))
 ```
 
-## Repl autotest and filtering
+If a `:filter` is given on the command line, it takes precedence over a `:fact-filter` in the config file.
 
-You can use filters with the repl autotest:
+## Autotest and filtering
+
+[[Autotest]] can also filter. For lein-midje, the syntax is the same as for the non-autotest case:
+
+```bash
+% lein midje :autotest :filter -integration
+```
+
+Note that any directory arguments should precede the filter:
+
+```bash
+lein midje :autotest slowtests oldtests :filter -integration
+```
+
+You can also use filters with the repl's `autotest`:
 
 ```clojure
 user=> (autotest :filters :integration :slow)
@@ -112,4 +126,4 @@ You can combine filters with `:dirs`:
 user=> (autotest :filter :integration :dir "test/m")
 ```
 
-(Note that `:dir` is a synonym for `:dirs`. I use it when there's only one directory.)
+Note that, as with all options that can take one or more arguments, you can use `:filter` or `:filters`. (The same is true of `:dirs`.)
