@@ -50,9 +50,9 @@ You can temporarily change the configuration like this:
 
     By default, Midje facts are checked immediately as they're loaded. When set to `false`, you need to use a [[repl tool|repl tools]] like `check-facts` to check them. Note that [[autotest]] obeys this option.
 
-* **:visible-deprecation** \<true or false>
+* **:visible-deprecation** \<true, false, or :all>
 
-    By default, Midje warns you (once) when you use a deprecated feature. This option can turn off those warnings.
+    By default, Midje warns you (once) when you use a deprecated feature. Set the option to `false` to see no warnings. To see repeated warnings (so you know all the namespaces that need to be fixed), set the option to `:all`.
 
 * **:visible-future** \<true or false>
 
