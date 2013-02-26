@@ -15,6 +15,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Combining checkers]] to create new ones
 * **Compendium**: Where facts are stored in a running image
     * [[Description and tools|the compendium]]
+    * [[Production mode]]: preventing Midje forms in production code from being compiled
 * **Configuration**
     * [[Specifying a configuration file with lein-midje|configuration files]]
     * [[Adjusting the configuration in the repl|configuration files]]
