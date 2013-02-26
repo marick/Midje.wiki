@@ -26,6 +26,6 @@ It can be noticed if you have a file in your source path that's not required (ei
 
 Such tests can serve as ready documentation for the code near them: a sort of [[literate programming|http://en.wikipedia.org/wiki/Literate_programming]].
 
-To prevent Midje forms from being included in your production builds, set midje.sweet/*include-midje-checks* to false.
+To prevent Midje forms from being included in your production builds, set `midje.sweet/*include-midje-checks*` to `false`.
 
 [[midje-mode]] can hide such facts when you want to look at just the code.
