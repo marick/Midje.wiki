@@ -6,12 +6,17 @@ The verbosity of Midje's output can be controlled in several ways. They all use 
 
     This causes Midje to omit its normal summary message, which otherwise looks like this:
     ```
-    All claims (17) have been confirmed.
+    All checks (17) succeeded.
     ```
+
+    That is, the only output will come from checkable failures.
 
 * `:print nothing` (-2)
 
-   There is no output. However, Midje still keeps track of pass/fail counts. You can see whether a fact fails by checking whether it returned true or false. [[Repl functions|repl tools]] like `load-facts` and `check-facts` process a stream of facts. They return a small map with the number of failures: `{:failures 23}`.
+   There is no output, even for failures. However, Midje still keeps track of failures. You can get that information in three ways:
+    * Facts return `false` if any of their checkables failed; `true` otherwise. 
+    * [[Repl functions|repl tools]] like `load-facts` and `check-facts` process a stream of facts. They return a small map with the number of failures: `{:failures 23}`.
+    * Lein-midje exits with a non-zero status in the case of failures.
 
 There are also more verbose print levels:
 
@@ -25,13 +30,8 @@ There are also more verbose print levels:
 
 * `:print-facts` (2) 
 
-  This prints the doc string of facts before they're checked:
-
-  ```
-  Checking eagerly doesn't barf on sorted-sets with custom comparators... See issue: #158
-  ``` 
-
-  If there is no doc string, the file and line number are printed.
+  This prints the description of a fact before it's checked. (This is the same description as is printed in case of failure.)
+If there is no description, the file and line number are printed.
 
 Each symbolic (keyword) print level is associated with an integer. You can use that integer wherever a print level is called for. So, if you like shorthand, you can speak of "print level 2" instead of `:print-facts`. 
 
@@ -56,4 +56,3 @@ Many of the [[repl tools]] take a print-level argument:
 ```clojure
 (load-facts 'namespace :print-facts)
 ```
-
