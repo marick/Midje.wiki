@@ -57,6 +57,22 @@ If more than one argument is given, any matching fact is checked. (Consider the 
 (check-facts (complement :slow) #(> (:priority %) 3))
 ```
 
+### Autotest
+
+You can also use filters with `autotest`, but you have to give an explicit `:filters` (or `:filter`) option:
+
+```clojure
+user=> (autotest :filters :integration :slow)
+```
+
+You can combine filters with `:dirs`:
+
+```clojure
+user=> (autotest :filter :integration :dir "test/m")
+```
+
+Order is unimportant.
+
 ## Lein midje command-line arguments
 
 Lein-midje filters according to arguments after the `:filter` keyword. The following selects tests that are core or not slow:
@@ -74,6 +90,21 @@ Note that `lein midje` doesn't use the Unix conventions for options. Options com
 ```bash
 % lein midje quux.f-transmogrification :filter core
 ```
+
+### Autotest
+
+The `:filter` option is used in the same way as the non-autotest case:
+
+```bash
+% lein midje :autotest :filter -integration
+```
+
+Note that any directory arguments should precede the filter:
+
+```bash
+lein midje :autotest slowtests oldtests :filter -integration
+```
+
 
 ## lein midje and config files
 
@@ -100,30 +131,3 @@ Config files are most useful for complicated filters. Here, for example, is a fi
 
 If a `:filter` is given on the command line, it takes precedence over a `:fact-filter` in the config file.
 
-## Autotest and filtering
-
-[[Autotest]] can also filter. For lein-midje, the syntax is the same as for the non-autotest case:
-
-```bash
-% lein midje :autotest :filter -integration
-```
-
-Note that any directory arguments should precede the filter:
-
-```bash
-lein midje :autotest slowtests oldtests :filter -integration
-```
-
-You can also use filters with the repl's `autotest`:
-
-```clojure
-user=> (autotest :filters :integration :slow)
-```
-
-You can combine filters with `:dirs`:
-
-```clojure
-user=> (autotest :filter :integration :dir "test/m")
-```
-
-Note that, as with all options that can take one or more arguments, you can use `:filter` or `:filters`. (The same is true of `:dirs`.)
