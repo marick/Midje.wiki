@@ -98,3 +98,18 @@ Config files are most useful for complicated filters. Here, for example, is a fi
                                           #(< (:priority %) 3)))
 ```
 
+## Repl autotest and filtering
+
+You can use filters with the repl autotest:
+
+```clojure
+user=> (autotest :filters :integration :slow)
+```
+
+You can combine filters with `:dirs`:
+
+```clojure
+user=> (autotest :filter :integration :dir "test/m")
+```
+
+(Note that `:dir` is a synonym for `:dirs`. I use it when there's only one directory.)
