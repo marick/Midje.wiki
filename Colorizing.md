@@ -2,7 +2,7 @@ Midje and [[Lein-midje]] obey the `MIDJE_COLORIZE` environment variable. It can 
 
 * **true**
 
-    This turns coloring on. Failures are in red. Future facts are in cyan. [[Lein-midje]] colors summary  lines either red or green so that you can easily check whether all facts passed or some failed. See the [[tutortial|a tutorial introduction]] for examples.
+    This turns coloring on. Failures are in red. Future facts are in cyan. [[Lein-midje]] colors summary  lines either red or green so that you can easily check whether all facts passed or some failed. See the [[tutorial|a tutorial introduction]] for examples.
 
 * **false**
 
