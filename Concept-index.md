@@ -28,6 +28,10 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
 * **Leiningen**
     * How Midje works with [[lein test|a tutorial introduction for clojure.test users]].
     * [[Lein-midje basics]]
+    * Lein-midje and [[filtering facts|using metadata to filter facts]]
+* **Metadata** (on facts)
+    * [[Syntax|syntax and a little semantics]]
+    * [[Filtering facts|using metadata to filter facts]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values.
     * [[Use maps on the right-hand side of checkables|extended equality]] if you care about content, not type.
@@ -36,9 +40,10 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Treatment in the [[`has` checker|checking sequential collections]]`.
     * Treatment in [[`every-checker` and `some-checker|combining checkers]]`.
 * **Repl tools**
-    * [[Introduction|repl tools]].
-    * [[Details|the compendium]].
-    * [[Autotest]].
+    * [[Introduction|repl tools]]
+    * [[Details|the compendium]]
+    * [[Autotest]]
+    * [[Filtering facts|using metadata to filter facts]]
 * **Tabular Facts**
-    * [[Explanation|Facts V2]] with an example.
-    * Somewhat more [[formal explanation|syntax and a little semantics]].
+    * [[Explanation|Facts V2]] with an example
+    * Somewhat more [[formal explanation|syntax and a little semantics]]
