@@ -162,7 +162,7 @@ user=> (fact (+ 1 1) => 2)
 
 Only "after" will be printed when the fact is checked.
 
-That implies that you can (in effect) undo a `namespace-state-changes` like this:
+You can completely undo a `namespace-state-changes` like this:
 
 ```clojure
 (namespace-state-changes)
