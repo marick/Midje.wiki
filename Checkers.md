@@ -9,7 +9,7 @@ The function is called with the result of the left-hand side. To distinguish suc
 Often, checkers will take arguments that describe the expected value. These are built with function-generating functions:
 
 ```clojure
-user=> (defn each-element-is-one-of[expected-elements]
+user=> (defn each-element-is-one-of [expected-elements]
         (fn [actual]
          (every? (set expected-elements) actual)))
 user=> (fact [1 2] => (each-element-is-one-of [1 2 3 4]))
