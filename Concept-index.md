@@ -7,6 +7,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * The [[main description|Facts v2]] 
     * Use of [[extended equality]]
     * The different [[checkable arrows]]
+    * [[About private functions|private functions]]
 * **Checkers**: Functions used on the right-hand side of a checkable
     * [[Simple checkers|Checkers]]
     * [[Checking sequential collections]]
