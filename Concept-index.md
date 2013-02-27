@@ -13,6 +13,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Checking maps and records]]
     * [[Checking sets]]
     * [[Combining checkers]] to create new ones
+    * [[Chatty checkers]] that print diagnostic information
 * **Compendium**: Where facts are stored in a running image
     * [[Description and tools|the compendium]]
     * [[Production mode]]: preventing Midje forms in production code from being compiled
@@ -64,5 +65,5 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[The simple form|setup and teardown]]
     * [[The baroque form|deprecated setup and teardown]]
 * **Tabular Facts**
-    * [[Explanation|Facts V2]] with an example
+    * [[Main description|tabular facts]]
     * Somewhat more [[formal explanation|syntax and a little semantics]]
