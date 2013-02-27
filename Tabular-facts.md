@@ -66,9 +66,9 @@ Tabular facts behave exactly like regular facts. They can be turned into [[futur
 
 They obey [[fact-wide prerequisites|Establishing fact-wide prerequisites]], [[setup/teardown|setup and teardown]], and so on. 
 
-You can have many predictions within the `fact`.
+You can have many checkables within the fact.
 
-Doc strings (and other [metadata]) can be after the `tabular` if you find that more readable than after the `fact`.
+Doc strings (and other [[metadata]]) can be put with either the `tabular` or the `fact`.
 
 ```clojure
      (tabular "increment works"
