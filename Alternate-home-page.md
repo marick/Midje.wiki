@@ -60,6 +60,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[AOT-compiling metaconstants]]: It should usually work, but here's what to do if it doesn't.
 * [[Caching]]: Checking memoization and caching.
 * [[Partial prerequisites]]: Undescribed function calls can go to the real function.
+* [[Defining checkers for use in prerequisites]]
 * [[Mixing facts and source code]]
 * Background: Now-discouraged forms that combine setup/teardown with fact-wide prerequisites.
     * [[How to use for setup and teardown|deprecated setup and teardown]] 
