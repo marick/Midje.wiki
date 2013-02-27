@@ -38,7 +38,7 @@ Many of the examples in the following pages (and some others besides) can be fou
     * [[Variant prerequisite arrows]]
     * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
     * [[Metaconstants as partial packets of values|data prerequisites]]
-    * [[Using private functions as prerequisites]]
+    * [[Using private functions in prerequisites]]
 * [[Establishing fact-wide prerequisites]]
 
 ## Integration
