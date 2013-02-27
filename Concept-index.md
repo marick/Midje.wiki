@@ -7,13 +7,13 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * The [[main description|Facts v2]] 
     * Use of [[extended equality]]
     * The different [[checkable arrows]]
-* **Checkers**: Prepackaged functions that perform common checks
+* **Checkers**: Functions used on the right-hand side of a checkable
     * [[Simple checkers|Checkers]]
     * [[Checking sequential collections]]
     * [[Checking maps and records]]
     * [[Checking sets]]
     * [[Combining checkers]] to create new ones
-    * [[Chatty checkers]] that print diagnostic information
+    * Making checkers [[provide more information|chatty checkers]] about failures
 * **Compendium**: Where facts are stored in a running image
     * [[Description and tools|the compendium]]
     * [[Production mode]]: preventing Midje forms in production code from being compiled
