@@ -18,7 +18,7 @@ I might write a couple of examples to clarify what `halts?` does:
   (halts? '(fn recursive [n] (recursive (dec n))) 1) => false)
 ```
 
-Implementing `halts?` will require some thought. While I'm thinking, I don't want to see a failure each time I check my suite of facts. But I don't want to comment the tests out, lest I forget about them. So I replace the `fact` with `future-fact`:
+Implementing `halts?` will require some thought. While I'm thinking, I don't want to see a failure each time I check my suite of facts. But I don't want to comment out the fact, lest I forget to implement it. So I replace the `fact` token with `future-fact`:
 
 
 ```clojure
