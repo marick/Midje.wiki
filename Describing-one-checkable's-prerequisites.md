@@ -162,7 +162,7 @@ Here, then, is a fact that both checks the requirement and ensures our code won'
 
 ## Prerequisites use a variant of extended equality to match arguments
 
-Prerequisites don't just say that a function was called. They say that it was called with _particular arguments_. Most often, arguments are given explicitly and compared with equality. Here's a typical, if somewhat contrived, example:
+Prerequisites don't just check that a function was called. They check that it was called with _particular arguments_. Most often, arguments are given explicitly and compared with equality. Here's a typical, if somewhat contrived, example:
 
 ```clojure
 (unfinished g)
@@ -183,7 +183,7 @@ You never said #'g would be called with these arguments:
     ("hello: world")
 ```
 
-However, you don't always want exact argument matching. For that reason, Midje uses something close to [[extended equality]] for argument matching. For example, when you use a regular expression as a prerequisite argument, the comparison is not done using equality, but rather `re-find`. So, if all we care is that the argument to `g` contains both of `f`'s arguments, we could write this:
+You don't always want exact argument matching. For that reason, Midje uses something close to [[extended equality]] for argument matching. For example, when you use a regular expression as a prerequisite argument, the comparison is not done using equality, but rather `re-find`. So, if all we care is that the argument to `g` contains both of `f`'s arguments, we could write this:
 
 ```clojure
 (fact 
@@ -209,7 +209,7 @@ Or if you don't actually care *what* argument `g` is called with, you can use `a
 ```
 
 
-Argument matching isn't quite the same as extended equality, though. It differs in the handling of functions *other than* predefined checkers. Given how common higher-order functions are in Clojure, it's much more likely that a function as an argument is meant to be taken literally than to be used as a checker. Therefore, in the following:
+Argument matching isn't quite the same as extended equality, though. It differs in the handling of functions *other than* predefined checkers. Given how common higher-order functions are in Clojure, it's much more likely that a function as an argument is meant to be taken literally than to be used for matching. Therefore, in the following:
 
 ```clojure
 (fact 
@@ -225,7 +225,7 @@ Argument matching isn't quite the same as extended equality, though. It differs 
     (hilbertian (as-checker even?)) => ..hilbertian-result..))
 ```
 
-To summarize: The difference between the extended equality used on the right-hand side of checkables, and that used for argument matching in prerequisites is entirely in the handling of ordinary Clojure functions, those not explicitly marked as "official" Midje checkers. To make your own official checker, see [[defining checkers for use in prerequisites]].
+To summarize: There's a difference between the extended equality used on the right-hand side of checkables and that used for argument matching in prerequisites. The difference is entirely in the handling of ordinary Clojure functions, those not explicitly marked as "official" Midje checkers. You can temporarily mark an ordinary function with `as-checker`. To make a permanently marked checker with the same status as `roughly` or `anything`, see [[defining checkers for use in prerequisites]].
 
 ## Call counts
 
