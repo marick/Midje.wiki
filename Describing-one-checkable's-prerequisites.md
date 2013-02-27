@@ -1,4 +1,6 @@
-Here is an example of using a prerequisite in the development of a function that combines the `:test-paths` and `:source-paths` keys in a Leiningen project file. We'll pretend there's already a function called `read-project-file`:
+[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__checkable_specific.clj)
+
+Here is an example of using a prerequisite in the development of a function that combines the `:test-paths` and `:source-paths` keys in a Leiningen project file. We know we'll eventually have to read the project file, but let's defer worrying about that. Instead, we simply declare there'll someday be a function named `read-project-file`:
 
 ```clojure
 (unfinished read-project-file)
@@ -11,8 +13,6 @@ user=> (read-project-file)
 Error #'read-project-file has no implementation, but it was called like this:
 (read-project-file )  midje.util.exceptions/user-error (exceptions.clj:13)
 ```
-
-Such an error alerts you that the function under test uses the prerequisite but your fact doesn't mention it.
 
 Let's begin with an empty `fetch-project-paths` and write a fact:
 
@@ -27,12 +27,12 @@ Let's begin with an empty `fetch-project-paths` and write a fact:
                              :source-paths ["source1"]}))
 ```
 
-Note the somewhat peculiar syntax. The `provided` form *follows* the prediction; it isn't enclosed in it. A `provided` form can contain several prerequisites. Each of them describes a function call with arguments. When that function is called with matching arguments, it is made to return the right-hand side of the arrow.
+Note the somewhat peculiar syntax. The `provided` form *follows* the [[checkable|checkables]]; it isn't enclosed in it. A `provided` form can contain several prerequisites. Each of them describes a function call with arguments. When that function is called with matching arguments, it is made to return the right-hand side of the arrow.
 
 Checking this fact will fail because it predicted a triplet but the actual value was `nil`:
 
 ```clojure
-FAIL "test and source paths are returned, tests first" at (prerequisites__prediction_specific.clj:15)
+FAIL "test and source paths are returned, tests first" at (prerequisites__checkable_specific.clj:15)
     Expected: ["test1" "test2" "source1"]
       Actual: nil
 false
@@ -41,12 +41,12 @@ false
 However, it also fails because the prerequisite function was never called:
 
 ```clojure
-FAIL at (prerequisites__prediction_specific.clj:17)
+FAIL at (prerequisites__checkable_specific.clj:17)
 These calls were not made the right number of times:
     (read-project-file) [expected at least once, actually never called]
 ```
 
-We've made two predictions, neither one of which came true:
+The combination of checkable and prerequisite made two checkable claims, neither of which succeed:
 * `fetch-project-paths` will return a certain value.
 * In doing so, it will call `read-project-file` in a certain way.
 
@@ -57,7 +57,9 @@ We can now implement `fetch-project-paths`. Just for fun, we'll do it in a silly
     (flatten ((juxt :test-paths :source-paths) (read-project-file))))
 ```
 
-We're not done with the implementation, though. What if the project file doesn't exist? In that case, we want `fetch-project-paths` to return `["test"]`. It might be better to do that in a separate fact, but I'm going to tack it on to the existing one to show how predictions with prerequisites stack up in a fact:
+The fact now succeeds.
+
+We're not done with the implementation, though. What if the project file doesn't exist? In that case, we want `fetch-project-paths` to return `["test"]`. It might be better to do that in a separate fact, but I'm going to tack it on to the existing one to show how checkables with prerequisites stack up in a fact:
 
 ```clojure
 (fact "fetch-project-paths"
@@ -76,10 +78,10 @@ Notice that I've defined something new about the not-yet-implemented `read-proje
 When this fact is checked, the result is this:
 
 ```clojure
-FAIL "fetch-project-paths" at (prerequisites__prediction_specific.clj:20)
+FAIL "fetch-project-paths" at (prerequisites__checkable_specific.clj:20)
     Expected: ["test"]
       Actual: java.lang.Error: boom!
-              as_documentation...(prerequisites__prediction_specific.clj:14)
+              as_documentation...(prerequisites__checkable_specific.clj:14)
 ```
 
 Now we can fix the code:
@@ -109,9 +111,9 @@ The fact will now check out. And here's a prettier version of the test:
 
 ## Metaconstants
 
-Generally, I don't like constants like `"test1"` and the like in my facts. In the fact above, they're harmless, but sometimes when you read them, you wonder: "Is this just a randomly-chosen value, or is there something special about it? something that matters to what the function under test does?" 
+Generally, I don't like constants like `"test1"` and the like in my facts. In the one above, they're harmless, but sometimes when you read them, you wonder: "Is this just a randomly-chosen value, or is there something special about it?—something that matters to what the function under test does?" 
 
-To avoid such questions, Midje has *metaconstants*. A metaconstant explicitly has no properties except identity and whatever properties you give to it in a prerequisite. Here's an alternative to the first of the two facts above:
+To help you avoid such questions, Midje provides *metaconstants*. A metaconstant explicitly has no properties except identity and whatever properties you assign it via a prerequisite. Here's an alternative to the first of the two facts above:
 
 ```clojure
 (fact "fetch-project-paths returns the project file's test and source paths, in that order"
@@ -123,30 +125,40 @@ To avoid such questions, Midje has *metaconstants*. A metaconstant explicitly ha
 
 This leaves no doubt that the actual names have nothing to do with `fetch-project-paths`: all that can matter is the contents of two vectors.
 
-To show how metaconstants work with prerequisites, consider a function that computes a grade point average from a student and a list of courses:
+To show how metaconstants work with prerequisites, consider a function that computes a grade point average from a list of courses:
 
 ```clojure
 (fact "GPA is weighted by credit hours"
-  (gpa ..student.. [{:credit-hours 1, :grade 5}
-                    {:credit-hours 2, :grade 3}])
+  (gpa [{:credit-hours 1, :grade 5}
+        {:credit-hours 2, :grade 3}])
   => (roughly 3.66 0.01))
 ```
 
-However, there's a catch. The child of a wealthy alumnus gets an automatic half point increase in GPA (up to a maximum of 5.0). Here's how that could be written:
+Simple enough. However, the University administration has a new requirement for GPA calculation: the child of a wealthy alumnus gets an automatic half point increase in GPA. 
+
+`gpa` will need to take an argument describing the student. However, we don't want to assume too much about the data structure. In fact, we want to assume nothing more than that it provides the information `gpa` needs.
+
+Here, then, is a fact that both checks the requirement and ensures our code won't be overly coupled to the student data structure:
 
 ```clojure
 (fact
-  (let [three-six-six-coursework [{:credit-hours 1, :grade 5}
-                                  {:credit-hours 2, :grade 3}]]
+  (let [correct-gpa 3.66
+        tolerance 0.01
+        coursework [{:credit-hours 1, :grade 5}
+                    {:credit-hours 2, :grade 3}]]
 
-    (gpa ..student.. three-six-six-coursework) => (roughly 3.66 0.01)
+    (gpa ..student.. coursework) => (roughly correct-gpa tolerance)
     (provided (child-of-wealthy-alumnus? ..student..) => false)
-
-    (gpa ..student.. three-six-six-coursework) => (roughly (+ 3.66 0.5) 0.01)
+    
+    (gpa ..student.. coursework) => (roughly (+ correct-gpa 0.5) tolerance)
     (provided (child-of-wealthy-alumnus? ..student..) => true)))
 ```
 
-Notice that we're committing to very little about whatever sort of data structure "student" might eventually be. All we know is that one predicate takes it as an argument.
+**Exercises**: 
+
+1. Unlikely as it may seem to you, class warrior that you are, a [legacy admission](http://collegeapps.about.com/od/theartofgettingaccepted/f/legacy-admissions.htm) might have the work ethic to get good marks, ones leading to, say, a GPA of 4.7. Our [thumb-on-the-scale](http://www.usingenglish.com/forum/english-idioms-sayings/67998-thumb-scale.html) computation would produce a GPA of 5.2, which is higher than the maximum possible. Update the fact to make 5.0 the maximum result of the `gpa` function. Improve the existing [implementation](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__checkable_specific.clj).
+
+2. You might have found updating the fact somewhat annoying or tedious. There's an old saying: if the testing is hard, the problem is probably in your design. In this case, I think it's a problem that `gpa` smooshes two responsibilities together: that of making a fair GPA calculation, and that of cheating in some cases. Split the existing fact into two parts: one that describes fair calculations done by `fair-gpa`, and one that describes how `gpa` uses `fair-gpa`. The second fact should use a `..coursework..` metaconstant.
 
 ## Arguments
 
@@ -191,7 +203,7 @@ Just for grins, you can also give a function:
      (f 1) => 1 :times even?))
 ```
 
-The function is given the actual count of how often the function was called. If it returns a truthy value, your prediction checks out.
+The function is given the actual count of how often the function was called. If it returns a truthy value, all is well.
 
 ### The "not-called" case
 
