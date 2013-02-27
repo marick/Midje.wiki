@@ -1,4 +1,7 @@
-Testing code that works with mutable state often requires that you change that state before or after a fact or individual prediction. Midje has two ways to do that, [[one baroque and deprecated|setup, teardown, and state]], one simpler and encouraged. It's my hope that the simpler way will suit the vast majority of needs. If not, [[let me know|mailto:marick@exampler.com]].
+[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/setup_and_teardown.clj)
+
+
+Testing code that works with mutable state often requires that you change that state before or after a fact or [[checkable|checkables]]. Midje has two ways to do that, [[one baroque and deprecated|deprecated setup and teardown]], one simpler and encouraged. It's my hope that the simpler way will suit the vast majority of needs. If not, [let me know](mailto:marick@exampler.com).
 
 For now, the simpler mechanism is built on top of the baroque one. Because of that, some oddities leak through into the syntax.
 
@@ -19,11 +22,11 @@ Here is an expression that sets the atom to 0 before every fact in its scope:
   ...)
 ```
 
-In this simpler mechanism, `:facts` is the only keyword that can appear in its spot. Consider it a historical legacy. The older mechanism allowed you to wrap setup and teardown around individual predictions, but I now think it's better to do that by putting each such prediction in its own fact. 
+In this simpler mechanism, `:facts` is the only keyword that can appear in its spot. Consider it a historical legacy. The older mechanism allowed you to wrap setup and teardown around individual checkables, but I now think it's better to do that by putting each such checkable in its own nested fact. 
 
 ### Multiple forms
 
-Annoyingly, `before` only accepts a single form. If you give more than one, you'll get an error message something like this:
+Annoyingly, `before` only accepts a single form (like the "then" part of an `if`, rather than like a `when` body). If you give more than one, you'll get an error message something like this:
 
 ```
 Midje could not understand something you wrote: 
@@ -46,18 +49,15 @@ Sorry about that.
 If nested facts both have `before` forms, they are evaluated in outside-in order for *each* nested fact. Consider the following:
 
 ```clojure
-(facts swap!
-  (with-state-changes [(before :facts (reset! state 0))]
-    (fact "uses a function to update the current value"
-      (swap! state inc)
-      @state => 1)
-
-    (fact "that function can take additional args"
-      (swap! state - 33)
-      @state => -33)
-
-    (fact "swap returns the new value"
-      (swap! state inc) => 1)))
+(with-state-changes [(before :facts (println "outer setup"))]
+  (fact "outer"
+    (println "starting outer fact")
+    (with-state-changes [(before :facts (println "  inner setup"))]
+      (println "  going to check inner fact")
+      (fact "inner"
+        (println "  Here I am in the inner fact"))
+      (println "  done checking inner fact")
+    (println "finishing outer fact")))
 ```
 
 The output is this:
@@ -73,7 +73,7 @@ outer setup                   ;; note that the outer setup gets done *again* for
 finishing outer fact
 ```
 
-This is likely The Wrong Thing, and it will likely be phased out in the future. Avoid depending on it. (The easiest way to do that is make your setup code [idempotent](http://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning), meaning that it sets the state the same way no matter how many times it's called. With an atom `(reset! state 0)` is idempotent, whereas `(swap state dec)` is not.
+This is likely The Wrong Thing, and it will likely be phased out in the future. Avoid depending on it. (The easiest way to do that is make your setup code [idempotent](http://en.wikipedia.org/wiki/Idempotence#Computer_science_meaning), meaning that it sets the state the same way no matter how many times it's called. With an atom `(reset! state 0)` is idempotent, whereas `(swap state dec)` is not.)
    
 ## Teardown
 
@@ -116,13 +116,15 @@ Teardown code is executed even if the body of a fact throws an exception. Howeve
   (fact ...))
 ```
 
-... "after" will not be printed. The [[deprecated version|setup, teardown, and state]] of `with-state-changes` has a form that catches errors in the setup part.
+... "after" will not be printed. The [[deprecated version|deprecated setup and teardown]] of `with-state-changes` has a form that catches errors in the setup part.
 
-## Repl support
+## Repl and whole-file support
 
 Some people using Midje from their editor or IDE use special keypresses that send the current fact to the repl and handle its results. That's awkward if you have a `with-state-changes` surrounding 30 facts, 29 of which you don't care about. Do you really have to send that entire 30-fact form to the repl, just to get the setup or teardown for the one fact you care about? 
 
-Not necessarily. `repl-state-changes` can be used to establish global (namespace-specific) setup and teardown for a repl session. To see how that works, consider again the earlier example of testing `swap!`:
+Not necessarily. `namespace-state-changes` can be used to establish global (namespace-specific) setup and teardown for a repl session. Or, if you dislike big wrapping forms, you can put it at the beginning of a namespace to affect all facts in the file.
+
+To see how that works, consider again the earlier example of testing `swap!`:
 
 ```clojure
 (facts swap!
@@ -142,26 +144,26 @@ Not necessarily. `repl-state-changes` can be used to establish global (namespace
 The first fact can be tested in isolation like this:
 
 ```clojure
-user=> (repl-state-changes [(before :facts (reset! state 0))])
+user=> (namespace-state-changes [(before :facts (reset! state 0))])
 user=> (fact "uses a function to update the current value"
          (swap! state inc)
          @state => 1)
 ```
 
-Notice that `repl-state-changes` has the same syntax as `with-state-changes`, except there's no form after the vector. That makes it easy to copy and paste a `with-state-changes` into the repl.
+Notice that `namespace-state-changes` has the same syntax as `with-state-changes`, except there's no form after the vector. That makes it easy to copy and paste a `with-state-changes` into the repl. You can also leave off the square brackets, which I'll do in the following.
 
-Any new use of `repl-state-changes` erases the effect of the previous use. Consider this:
+Any new use of `namespace-state-changes` erases the effect of the previous use. Consider this:
 
 ```clojure
-user=> (repl-state-changes [(before :facts (println "before"))])
-user=> (repl-state-changes [(after :facts (println "after"))])
+user=> (namespace-state-changes (before :facts (println "before")))
+user=> (namespace-state-changes (after :facts (println "after")))
 user=> (fact (+ 1 1) => 2)
 ```
 
 Only "after" will be printed when the fact is checked.
 
-That implies that you can (in effect) undo a `repl-state-changes` like this:
+That implies that you can (in effect) undo a `namespace-state-changes` like this:
 
 ```clojure
-(repl-state-changes [(after :facts identity)])
+(namespace-state-changes [])
 ```
