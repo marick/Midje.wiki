@@ -96,7 +96,7 @@ Actual result did not agree with the checking function.
 false
 ```
 
-## Data-laden falsehood
+## Adding notes to checker failures
 
 *Note: this implementation is nicely functional and all that, but it's actually awkward for the Midje implementation and prone to [error](https://github.com/marick/Midje/issues/175). It may be replaced in later versions of Midje.*
 
