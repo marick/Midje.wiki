@@ -1,4 +1,9 @@
-Suppose you want a [[checker|checkers]] that checks integers to see if they're not only primes, but specifically [[Mersenne primes|http://en.wikipedia.org/wiki/Mersenne_prime]]. Such a checker might look like this:
+Chatty [[checkers]] provide extra information about a failure. There are three ways to create them. Two depend on a checker function having the right "shape". The other is less convenient, but more general.
+
+## Chatty results from boolean combinations
+
+Suppose you want to check integer results to see if they're not only primes, but specifically [[Mersenne primes|http://en.wikipedia.org/wiki/Mersenne_prime]]. Mersenne primes are both Marsenne numbers and primes. 
+You could write such a checker this way:
 
 ```clojure
 (defn mersenne-prime [actual]
@@ -9,82 +14,84 @@ Suppose you want a [[checker|checkers]] that checks integers to see if they're n
 Here's a false `fact` and its failure report:
 
 ```clojure
-(fact 131071 => mersenne-prime)
-```
-```
+user=> (fact 131071 => mersenne-prime)
+
 FAIL at (t_bug.clj:27)
 Actual result did not agree with the checking function.
         Actual result: 131071
     Checking function: mersenne-prime
 ```
 
-That's not hugely helpful. Did it fail because it's not prime or because it's not Mersenne? You really want to see the results of each condition in the `and` expression. That's done like this:
+That's not hugely helpful. Did it fail because it's not prime or because it's not Mersenne? To write a more expressive checker, use [[combining checkers]]:
 
 ```clojure
-(def mersenne-prime
-     (chatty-checker [actual]
-       (and (= prime? actual)
-            (mersenne-number? actual))))
-```
+user=> (def mersenne-prime (every-checker prime? mersenne-number?))
+user=> (fact 131071 => mersenne-prime)
 
-With such a checker, the result has additional information:
-
-```
-FAIL at (t_bug.clj:32)
+FAIL at (NO_SOURCE_FILE:2)
 Actual result did not agree with the checking function.
         Actual result: 131071
-    Checking function: mersenne-prime
-    During checking, these intermediate values were seen:        <<<=== additional information
-       (= prime? actual) => false
-       (mersenne-number? actual) => true
-```
-
-Notice that all the `and`-conditions are printed out. That's because chatty-checkers are a general-purpose mechanism<sup><a href="#footnote_1">1</a></sup>. They work with any top-level form and print out the values of its "interesting" direct descendants. For example, consider this checker:
-
-```clojure
-(defn my-checker [expected]
-     (chatty-checker [actual]
-       (multicompare 3
-                     expected
-                     (f actual)
-                     (g (h actual)))))
-```
-A failure might look like this:
-```
-FAIL at (t_bug.clj:26)
-Actual result did not agree with the checking function.
-        Actual result: {:types [:vector :number], :base 3}
-    Checking function: (my-checker 3)
+    Checking function: mersenne-prime?
     During checking, these intermediate values were seen:
-       (f actual) => [1 2 3]
-       (g (h actual)) => nil
+       mersenne-number? => false
+false
 ```
 
-* The number `3` isn't printed because you would be bored to read that the value of `3` is 3.
+## Chatty results from subcalculations
 
-* The value of `expected` isn't printed because you already know that value from looking at the description of the checking function<sup><a href="#footnote_2">2</a></sup>. 
-
-* The value of `(h actual)` isn't printed because it's too deeply nested.
-
-These rules are intended to balance the annoyance of too much output against the annoyance of not having the information you need.
-
-## An ever-so-slightly-better way to define chatty checkers
-
-It's marginally useful to [[define checkers|writing your own checkers]] in a way that tells Midje that a checker is not just any old function. `chatty-checker` automatically does that when you use it like this:
+Generous [angel investors](http://en.wikipedia.org/wiki/Angel_investor) our funding our [Big Data](http://en.wikipedia.org/wiki/Big_data) startup. Key to its success is the ability to crunch data so that the output, when "lateralized" produces a descending sequence of values. Such output is referred to as "nonelian". Put in concrete terms, success depends on implementing code such that facts like the following check out: 
 
 ```clojure
-(def my-checker (chatty-checker [actual] ...)
+(fact (crunch :by-county :gauss 5.0) => nonelian)
 ```
 
-When defining a checker that takes arguments, use `defchecker` as well as `chatty-checker`:
+Here's the definition of the `nonelian` checker:
 
 ```clojure
-(defchecker my-checker [expected]
-     (chatty-checker [actual] ...))
+(defn nonelian [actual] (apply > (lateralize actual)))
 ```
 
------
+And here's the result of a check:
 
-<sup><a name="footnote_1">1</a></sup> It would be better to special-case `and` and `or` so that they short-circuit in chatty checkers the same way they do in ordinary Clojure code. An [[issue|https://github.com/marick/Midje/issues/128]] has been filed.
+```clojure
+user=> (fact (crunch :by-county :gauss 5.0) => nonelian)
 
-<sup><a name="footnote_2">2</a></sup> If a base symbol refers to a dynamically-bound var, the value might not be obvious. I could be talked into making symbols (perhaps only those with \*earmuffs\*?) "interesting".
+FAIL at (NO_SOURCE_FILE:1)
+Actual result did not agree with the checking function.
+        Actual result: [1.7 8.32 2.0 8.3 0.0 0.0 12.01]
+    Checking function: nonelian
+false
+```
+
+This isn't horrible information, but it would also be nice to see the intermediate results of `lateralize`. Fortunately, that's easy to do by using `chatty-checker` in place of `fn`:
+
+```clojure
+user=> (def nonelian (chatty-checker [actual] (apply > (lateralize actual))))
+user=> (fact (crunch :by-county :gauss 5.0) => nonelian)
+
+FAIL at (NO_SOURCE_FILE:1)
+Actual result did not agree with the checking function.
+        Actual result: [1.7 8.32 2.0 8.3 0.0 0.0 12.01]
+    Checking function: nonelian
+    During checking, these intermediate values were seen:
+       (lateralize actual) => [5.0 4.98 4.63 4.62 5.0 4.3]
+false
+```
+
+`chatty-checker` converts each top-level function application in its body into a form that reports its results. 
+
+It's equally easy to use `chatty-checker` to make checkers that take arguments. Let's change "nonelian" so that there are variants. The one you've already seen is "Strictly down nonelian" (because it uses `>`). "Strictly up nonelian" uses `<`, etc. So here's a checker that's parameterized by direction:
+
+```clojure
+user=> (defn nonelian [comparison]
+         (chatty-checker [actual] (apply comparison (lateralize actual))))
+user=> (fact (crunch :by-county :gauss 5.0) => (nonelian >))
+
+FAIL at (NO_SOURCE_FILE:1)
+Actual result did not agree with the checking function.
+        Actual result: [1.7 8.32 2.0 8.3 0.0 0.0 12.01]
+    Checking function: (nonelian >)
+    During checking, these intermediate values were seen:
+       (lateralize actual) => [5.0 4.98 4.63 4.62 5.0 4.3]
+false
+```
