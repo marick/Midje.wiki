@@ -6,6 +6,18 @@ Midje [[checkables]] can have functions on the right-hand side. Like this:
 
 The function is called with the result of the left-hand side. To distinguish such uses from other ones, we say that `even?` is a *checker* in the above checkable.
 
+Often, checkers will take arguments that describe the expected value. These are built with function-generating functions:
+
+```clojure
+user=> (defn each-element-is-one-of-these [& expected-elements]
+        (fn [actual]
+         (every? (set expected-elements) actual)))
+user=> (fact [1 2] => (each-element-is-one-of-these 1 2 3 4))
+true
+```
+
+## Predefined checkers
+
 Midje predefines some checkers that are particularly useful on the right-hand side. (Checkers are also used to match [[prerequisite arguments|describing one checkable's prerequisites]] in [[top-down TDD|the idea behind top-down development]], but that's not covered here.) The rest of this page describes the simpler predefined checkers.
 
 * **truthy** or **TRUTHY**
