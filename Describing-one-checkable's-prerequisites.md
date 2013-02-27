@@ -160,17 +160,72 @@ Here, then, is a fact that both checks the requirement and ensures our code won'
 
 2. You might have found updating the fact somewhat annoying or tedious. There's an old saying: if the testing is hard, the problem is probably in your design. In this case, I think it's a problem that `gpa` smooshes two responsibilities together: that of making a fair GPA calculation, and that of cheating in some cases. Split the existing fact into two parts: one that describes fair calculations done by `fair-gpa`, and one that describes how `gpa` uses `fair-gpa`. The second fact should use a `..coursework..` metaconstant.
 
-## Arguments
+## Prerequisites use a variant of extended equality to match arguments
 
-Prerequisites don't just say that a function was called. They say that it was called with _particular arguments_. If you don't care about the arguments, you can use the `anything` checker:
-
+Prerequisites don't just say that a function was called. They say that it was called with _particular arguments_. Most often, arguments are given explicitly and compared with equality. Here's a typical, if somewhat contrived, example:
 
 ```clojure
-     (fact
-       ...
-       (provided
-         (f anything) => 1))
+(unfinished g)
+
+(defn f [w1 w2] (inc (g (str w1 ", " w2))))
+
+(fact 
+  (f "hello" "world") => 13
+  (provided 
+    (g "hello, world") => 12))
 ```
+
+If the calculation of g's argument were slightly changed, the fact would fail because it was called incorrectly:
+
+```clojure
+FAIL at (NO_SOURCE_FILE:4)
+You never said #'g would be called with these arguments:
+    ("hello: world")
+```
+
+However, you don't always want exact argument matching. For that reason, Midje uses something close to [[extended equality]] for argument matching. For example, when you use a regular expression as a prerequisite argument, the comparison is not done using equality, but rather `re-find`. So, if all we care is that the argument to `g` contains both of `f`'s arguments, we could write this:
+
+```clojure
+(fact 
+  (f "hello" "world") => 13
+  (provided 
+    (g #"hello.*world") => 12))
+```
+
+Calls to `g` will now return 12 if given "hello, world", "hello: world", or "hello! world of mine".
+
+You can also use predefined checkers. For example, if you're testing a function `f` that does floating point computations to calculate the argument to `g`, you might want to use `roughly`:
+
+```clojure
+   (provided 
+     (g (roughly 5.0 0.01)) => 89))
+```
+
+Or if you don't actually care *what* argument `g` is called with, you can use `anything`:
+
+```clojure
+   (provided 
+     (g anything) => 89))
+```
+
+
+Argument matching isn't quite the same as extended equality, though. It differs in the handling of functions *other than* predefined checkers. Given how common higher-order functions are in Clojure, it's much more likely that a function as an argument is meant to be taken literally than to be used as a checker. Therefore, in the following:
+
+```clojure
+(fact 
+  (function-under-test 3) => ..hilbertian-result..
+  (provided
+    (hilbertian even?) => ..hilbertian-result..))
+```
+
+... the prerequisite predicts that `hilbertian` will be called with the function `even?`, rather than with an even number. If you actually want a plain function to be used as an argument matcher, wrap it in `as-checker`:
+
+```clojure
+  (provided
+    (hilbertian (as-checker even?)) => ..hilbertian-result..))
+```
+
+To summarize: The difference between the extended equality used on the right-hand side of checkables, and that used for argument matching in prerequisites is entirely in the handling of ordinary Clojure functions, those not explicitly marked as "official" Midje checkers. To make your own official checker, see [[defining checkers for use in prerequisites]].
 
 ## Call counts
 
@@ -212,43 +267,6 @@ Suppose you want to predict that a function will never be called. The syntax for
 ```clojure
    (provided
     (f anything) => irrelevant :times 0))
-```
-
-## Prerequisites use a variant of extended equality
-
-Sometimes you might not know the exact value that will be given to a prerequisite. You can use any of the predefined checkers to match an argument (like they're used to match an actual result). This works, for example:
-
-```clojure
-   (provided 
-     (f (roughly 5.0 0.01)) => 89))
-```
-
-You can also use regular expressions:
-
-```clojure
-   (provided
-     (f #"Hello.world") => 3)
-```
-
-Argument matching isn't quite the same as [[extended equality]], though. It differs in the handling of functions. Given how common higher-order functions are in Clojure, it's much more likely that a function as an argument is meant to be taken literally than to be used as a checker. Therefore, in the following:
-
-```clojure
-(unfinished hilbertian)
-
-(defn function-under-test [n]
-  (hilbertian (if (pos? n) even? odd?)))
-
-(fact 
-  (function-under-test 3) => ..hilbertian-result..
-  (provided
-    (hilbertian even?) => ..hilbertian-result..))
-```
-
-... the prerequisite predicts that `hilbertian` will be called with the function `even?`, rather than with an even number. If you actually want a plain function to be used as an argument matcher, wrap it in `as-checker`:
-
-```clojure
-  (provided
-    (hilbertian (as-checker even?)) => ..hilbertian-result..))
 ```
 
 ## Prerequisite function calls can be nested
