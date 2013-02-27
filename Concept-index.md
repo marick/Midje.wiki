@@ -38,6 +38,9 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * How Midje works with [[lein test|a tutorial introduction for clojure.test users]]
     * [[Lein-midje basics]]
     * Lein-midje and [[filtering facts|using metadata to filter facts]]
+* **Metaconstants**: Constant data with no properties except those explicitly given
+    * [[Motivation|the idea behind top-down development]]
+    * [[Syntax and semantics|syntax and a little semantics]]
 * **Metadata** (on facts)
     * [[Syntax|syntax and a little semantics]]
     * [[Filtering facts|using metadata to filter facts]]
@@ -49,6 +52,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Suppressing [[deprecation warnings|configuration files]]
     * Suppressing [[future facts]]
 * **Prerequisites**
+    * [[Motivation|the idea behind top-down development]]
     * [[That fall through to the real function|partial prerequisites]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values
