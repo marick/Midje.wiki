@@ -165,5 +165,5 @@ Only "after" will be printed when the fact is checked.
 That implies that you can (in effect) undo a `namespace-state-changes` like this:
 
 ```clojure
-(namespace-state-changes [])
+(namespace-state-changes)
 ```
