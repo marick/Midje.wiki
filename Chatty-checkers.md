@@ -95,3 +95,27 @@ Actual result did not agree with the checking function.
        (lateralize actual) => [5.0 4.98 4.63 4.62 5.0 4.3]
 false
 ```
+
+## Data-laden falsehood
+
+*Note: this implementation is nicely functional and all that, but it's actually awkward for the Midje implementation and prone to [error](https://github.com/marick/Midje/issues/175). It may be replaced in later versions of Midje.*
+
+Midje checkables work with an extended notion of falsehood, called "data-laden falsehood". A data-laden falsehood is a map that can contain a `:notes` key whose value is a sequence of strings. Those strings are printed alongside the failure.
+
+If, for some strange reason, you wanted a checker that recorded the date of the failure, you could write it like this:
+
+```clojure
+user=> (require '[midje.checking.core :as checking])
+user=> (defn chatty-neg? [actual]
+         (or (neg? actual)
+             (checking/as-data-laden-falsehood {:notes [(str (new java.util.Date))]})))
+user=> (fact 1 => chatty-neg?)
+
+FAIL at (NO_SOURCE_FILE:2)
+Actual result did not agree with the checking function.
+        Actual result: 1
+    Checking function: chatty-neg?
+    The checker said this about the reason:
+        Wed Feb 27 15:33:42 CST 2013
+false
+```
