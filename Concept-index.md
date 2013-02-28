@@ -51,7 +51,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Including the [[namespace in failure output|configuration files]]
     * Suppressing [[deprecation warnings|configuration files]]
     * Suppressing [[future facts]]
-* **Prerequisites**
+* **Prerequisites**: how facts can describe relationships between functions
     * [[Motivation|the idea behind top-down development]]
     * [[Extended discussion, with examples|Describing one checkable's prerequisites]]. The discussion encompasses:
         * the role of [[metaconstants]]
