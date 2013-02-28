@@ -12,6 +12,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Simple checkers|Checkers]]
     * [[Checking sequential collections]]
     * [[Checking maps and records]]
+    * [[Collection checkers and strings]] (extended equality is usually more useful)
     * [[Checking sets]]
     * [[Combining checkers]] to create new ones
     * Making checkers [[provide more information|chatty checkers]] about failures
@@ -64,11 +65,15 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
         * how to claim that a function will never be called
         * how nested calls to functions are handled
         * argument arity
+    * [[Variant prerequisite arrows]]
     * [[Prerequisites that apply to a fact and all subfacts|establishing fact-wide prerequisites]], rather than just one checkable
     * [[Prerequisites that fall through to the real function|partial prerequisites]]
+    * [[Prerequisites and protocols]]
+    * [[Using private functions in prerequisites]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values
     * [[Use maps on the right-hand side of checkables|extended equality]] if you care about content, not type
+    * [[Prerequisites and protocols]]
 * **Regular expressions**
     * Treatment in [[extended equality]]
     * Treatment in the [[`has` checker|checking sequential collections]]`
