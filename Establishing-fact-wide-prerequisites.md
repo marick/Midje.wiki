@@ -1,20 +1,20 @@
-It's often the case that you have prerequisites that you want to apply to many predictions. As a simple example, consider this:
+It's often the case that you have prerequisites that you want to apply to many checkables. As a simple example, consider this:
 
 
 ```clojure
 (fact
   (function-under-test 1 1) => 3
   (provided
-    (x-handler 1) => 1                ;; same topic
-    (y-handler 1) => 2)               ;; duplicate
+    (x-handler 1) => 1                
+    (y-handler 1) => 2)               ;; 1
 
   (function-under-test 8 1) => 1
   (provided
-    (x-handler 8) => -1               ;; same topic
-    (y-handler 1) => 2))              ;; duplicate
+    (x-handler 8) => -1               
+    (y-handler 1) => 2))              ;; 1
 ```
 
-Look first at the lines marked "duplicate". They're identical. As such, they distract from what's special about each prediction. So let's "extract" them so that they apply to all predictions in the fact:
+Look at the lines marked "1". They're identical. As such, they distract from what's special about each checkable. So let's extract them so that they apply to all checkables in the fact:
 
 ```clojure
 (fact
@@ -29,9 +29,9 @@ Look first at the lines marked "duplicate". They're identical. As such, they dis
     (x-handler 8) => -1))
 ```
 
-That helps make it clear that all the predictions in this fact depend on a particular property of `y-handler`.
+That helps make it clear that all the checkables in this fact depend on a particular property of `y-handler`.
 
-There's something more that can be done. This fact is about how `function-under-test` depends on both `x-handler` and `y-handler`. As such, it might be helpful to group the `x-handler`'s different prerequisites together so that, when we code it, its properties (and their regularities) are presented to us as a checklist we have to implement. That could look like this:
+You can have more than one fact-wide prerequisite. For example, you might gather all the prerequisites together at the top of the fact:
 
 ```clojure
 (fact
@@ -43,11 +43,13 @@ There's something more that can be done. This fact is about how `function-under-
   (function-under-test 8 1) => 1)
 ```
 
-(Note that you can use either `prerequisite` or `prerequisites`. We at [[MidjeCo|http://exampler.com/contact.html]] are very respectful of [grammatical number](http://en.wikipedia.org/wiki/Grammatical_number). 
+(I probably wouldn't do that: it obscures the connection between the the first argument to `function-under-test` and the single argument to `x-handler`.)
+
+Note that you can use either `prerequisite` or `prerequisites`. We at [[MidjeCo|http://exampler.com/contact.html]] are very respectful of [grammatical number](http://en.wikipedia.org/wiki/Grammatical_number). 
 
 ## Fact-wide prerequisites do not have to be used
 
-When you create a prerequisite with `provided`, you predict it will be called at least once. If not, Midje will signal a failure. Prerequisites created with `prerequisites` do not need to be called. As a motivating example, consider a flight checklist. The plane can take off only if all of the pilot, copilot, and engines are ready:
+When you create a prerequisite with `provided`, you predict it will be called at least once. If not, Midje will signal a failure. Prerequisites created with `prerequisites` do not need to be called. To see why, consider a flight checklist. The plane can take off only if all of the pilot, copilot, and engines are ready:
 
 ```clojure
 (fact
@@ -61,7 +63,7 @@ When you create a prerequisite with `provided`, you predict it will be called at
   (flight-ready? ..flight..) => falsey (provided (engines-ready? ..flight..) => falsey))
 ```
 
-Whether `flight-ready?` is implemented with `and` or `every-pred`, it will stop checking for false values after it finds the first one. *One* of the three "ready?" prerequisites has to be evaluated first. In the prediction where that one is false, the remaining two default prerequisites will be ignored. It would be annoying if they complained they hadn't been called.
+Whether `flight-ready?` is implemented with `and` or `every-pred`, it will stop checking for false values after it finds the first one. *One* of the three "ready?" prerequisites has to be evaluated first. In the checkable where that one is false, the remaining two default prerequisites will be ignored. It would be annoying if they complained they hadn't been called.
 
 ## Nesting and ordering
 
@@ -70,6 +72,7 @@ Prerequisites apply to any facts included in the fact where they're defined.
 ```clojure
 (fact "prerequisites can be nested"
   (prerequisite (x-handler 1) => 8000)
+
   (fact 
     (prerequisite (y-handler 1) => 80)
     (function-under-test 1 1) => 8080)
