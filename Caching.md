@@ -1,21 +1,21 @@
-Suppose that you want to check whether a function is properly memoized, such that it doesn't execute the second time it's called. You can do that by specifying a zero [[call count|specifying call counts]]:
+Suppose that you want to check whether a function is properly memoized, such that it doesn't execute the second time it's called. You can do that by specifying a zero call count:
 
 ```clojure
       (unfinished called-function)
       
-      (def myfun (memoize (fn [n] (+ 500 (called-function n)))))
+      (def myfun (memoize (fn [n] (+ 500 (expensive-calculation n)))))
       
       (fact "First use causes calculation"
         (myfun 3) => 503
-        (provided (called-function 3) => 3))
+        (provided (expensive-calculation 3) => 3))
       
       (fact "Second use uses cache"
         (myfun 3) => 503
-        (provided (called-function anything) => anything :times 0))
+        (provided (expensive-calculation anything) => anything :times 0))
 
 ```
 
-That's a bit annoyingly indirect: you're checking that the function is not being called by checking that it in turn doesn't call what it otherwise would. If you're willing to use two names for the function and an atypical memoization, you could instead do this:
+That's annoyingly indirect: you're checking that the function is not being called by checking that it in turn doesn't call what it otherwise would. If you're willing to use two names for the function and an atypical memoization, you could instead do this:
 
 
 ```clojure
