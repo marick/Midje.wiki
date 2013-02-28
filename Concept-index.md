@@ -61,7 +61,8 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
         * how to claim that a function will never be called
         * how nested calls to functions are handled
         * argument arity
-    * [[That fall through to the real function|partial prerequisites]]
+    * [[Prerequisites that apply to a fact and all subfacts|establishing fact-wide prerequisites]], rather than just one checkable
+    * [[Prerequisites that fall through to the real function|partial prerequisites]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values
     * [[Use maps on the right-hand side of checkables|extended equality]] if you care about content, not type
