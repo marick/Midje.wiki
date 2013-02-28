@@ -1,4 +1,4 @@
-Because Clojure treats strings as a sequence of characters, the [[sequence checkers|checking sequential collections]] checkers apply. Given regular expressions, they are not that often useful.
+Because Clojure treats strings as a sequence of characters, the [[sequence checkers|checking sequential collections]] checkers apply. Given regular expressions, they're seldom useful.
 
 Here are some examples:  
 
@@ -7,7 +7,7 @@ Here are some examples:
      "abc" => (contains "ac" :gaps-ok)       ;; Same as #"a.*c"
      "abc" => (contains "ba" :in-any-order)  ;; Can't do this one with regular expressions.
 
-     "abc" => (has-suffix "bc")    ;; Could use Java's ".endsWith"
+     "abc" => (has-suffix "bc")    ;; More expressive than `(.endsWith "abc" "bc") => truthy`
 
      "123" => (has every? #(Character/isDigit %))
      "11"  => (two-of \\1)
@@ -45,6 +45,6 @@ Strings can be compared to individual characters or collections of characters.
 Note that the reverse is not true: you can't directly compare a collection of characters to an expected string. To do that, convert the string into a vector:
 
 ```clojure
-      [\a \b] => (just "ab")       ; false
-      [\a \b] => (just (vec "ab")) ; true
+      [\a \b] => (just "ab")       ; fails
+      [\a \b] => (just (vec "ab")) ; succeeds
 ```
