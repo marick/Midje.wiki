@@ -1,4 +1,4 @@
-Why the name "Midje"? Well, I've long thought of tests as examples that teach both programmers and users how the code should behave. Among their other properties, good examples should be neither too concrete nor too abstract. When I think of that, I think of the myth of [[Icarus and Daedelus|http://www.island-ikaria.com/culture/myth.asp]]:
+Why the name "Midje"? Well, I've [long](http://www.exampler.com/old-blog/2003/08/22/#agile-testing-project-2) thought of tests as examples that teach both programmers and users how the code should behave. Among their other properties, good examples should be neither too concrete nor too abstract. When I think of that, I think of the myth of [[Icarus and Daedelus|http://www.island-ikaria.com/culture/myth.asp]]:
 
 > Daedalus conceived to escape from the Labyrinth 
 > with Icarus from Crete by constructing wings 
