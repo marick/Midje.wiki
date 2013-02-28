@@ -229,7 +229,7 @@ To summarize: There's a difference between the extended equality used on the rig
 
 ## Call counts
 
-Prerequisites defined by `provided` *must* be called once. They *may* be called more than once. You can, however, adjust that. Here's how you insist that a prerequisite be called exactly two times:
+Prerequisites defined by `provided` *must* be called once and *may* be called more than once. You can, however, adjust that expectation. Here's how you insist that a prerequisite be called exactly two times:
 
 ```clojure
    (provided
@@ -262,53 +262,52 @@ The function is given the actual count of how often the function was called. If 
 
 ### The "not-called" case
 
-Suppose you want to predict that a function will never be called. The syntax for that is awkward:
-    
+Suppose you want to predict that a function will never be called. That's awkward for two reasons:
+
+1. You have to describe the arguments the function would be called with, were it ever called, which it's not supposed to be. 
+2. You have to provide the value the function would return, were it ever called, which it's not supposed to be.
+
+So:
+ 
 ```clojure
    (provided
     (f anything) => irrelevant :times 0))
 ```
 
-## Prerequisite function calls can be nested
+Sorry. This will eventually be fixed.
+
+## Shorthand for prerequisite chaining
+
+To make up for the previous section's awkwardness, here's a case where Midje works in a friendly way.
 
 Consider this code:
 
 ```clojure
 (defn function-under-test [n]
- (-> (first-est 1 n) second-est inc))
+ (inc (happens-second (happens-first 1 n))))
 ```
 
-It's a fact that `function-under-test` depends on `first-est` and `second-est`. We can say more: it's a fact that it depends on a particular call to `first-est`. Also, the result of that call must be passed to `second-est`. Note that we don't actually care what the output of `first-est` is: the correctness of our function depends only on the composition of the two functions, not what the first of them actually does.
-
-These relationships could be expressed like this:
+Let's suppose we want to get `function-under-test` right before working on `happens-second` and `happens-first`. We could work from this fact:
 
 ```clojure
 (fact
   (function-under-test 5) => 101
   (provided
-    (first-est 1 5) => ..some-result..
-    (second-est ..some-result..) => 100))
+    (happens-first 1 5) => ..some-result..
+    (happens-second ..some-result..) => 100))
 ```
 
-However, if that intermediate value (`..some-result..`) really is irrelevant, it's annoying that we need to talk about it at all. Midje accommodates that by "unfolding" prerequisites. The previous fact is equivalent to this one:
+This is too wordy. What matters for understanding the function relationships is that `happens-second` works on the result of `happens-first`. What that result is doesn't matter to `function-under-test` (only to the two subsidiary functions). So there's no reason to give it a name: the two lines about its production and use just add clutter. We want one line. Like this:
 
 ```clojure
 (fact
   (function-under-test 5) => 101
   (provided
-    (second-est (first-est 1 5)) => 100))
+    (happens-second (happens-first 1 5)) => 100))
 ```
 
-Midje actually constructs the two prerequisites of the previous version, generating the intermediate metaconstant for you.
+Midje expands that single prerequisite into the two prerequisites of the previous version, generating the intermediate metaconstant for you.
 
-Unfortunately, due to the care Midje has to take about expanding macros, you can't write the prerequisite in the threading form `function-under-test` uses. 
-
-```clojure
-(fact "This does NOT work"
-  (function-under-test 5) => 101
-  (provided
-    (-> (first-est 1 5) second-est) => 100))
-```
 
 
 ## Things that will annoy you about prerequisites
