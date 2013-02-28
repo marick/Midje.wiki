@@ -308,26 +308,30 @@ This is too wordy. What matters for understanding the relationships between func
 
 Midje expands that single prerequisite into the two prerequisites of the previous version, generating the intermediate metaconstant for you.
 
-
-
-## Things that will annoy you about prerequisites
-
-* **Fixed argument arity**
+## An annoyance: argument arity
 
     Suppose you have a function with four arguments. All you care about is the first value. You 
     wish you could write this:
 
     ```clojure
     (provided
-      (f 3 ...) => 8)
+      (f 3 & anything) => 8)
     ```
 
-    You can't. You have to write this:
+    You can't. You have to mention each argument specifically:
 
     ```clojure
     (provided
       (f 3 anything anything anything) => 8)
     ```
 
-* **not called**
-    (See "The not-called case" above.)
+Sorry. We're working on implementing the first form.
+
+Subject to the constraint that you have to mention each argument, variable-arity argument lists are not a problem. That is, you can write facts like this:
+
+```clojure
+(fact (f 1) => 8
+  (provided
+    (g 1) => 3
+    (g 1 1) => 5))
+```
