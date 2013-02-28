@@ -297,7 +297,7 @@ Let's suppose we want to get `function-under-test` right before working on `happ
     (happens-second ..some-result..) => 100))
 ```
 
-This is too wordy. What matters for understanding the function relationships is that `happens-second` works on the result of `happens-first`. What that result is doesn't matter to `function-under-test` (only to the two subsidiary functions). So there's no reason to give it a name: the two lines about its production and use just add clutter. We want one line. Like this:
+This is too wordy. What matters for understanding the relationships between functions is that `happens-second` works on the result of `happens-first`. What that result is doesn't matter to `function-under-test` (only to the two subsidiary functions). So there's no reason to give it a name: the two lines about its production and use just add clutter. We want one line. Like this:
 
 ```clojure
 (fact
