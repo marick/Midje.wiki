@@ -22,6 +22,9 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Specifying a configuration file with lein-midje|configuration files]]
     * [[Adjusting the configuration in the repl|configuration files]]
     * [[Configuration options|configuration files]]
+* **Emacs**
+    * [[Midje mode]]
+    * [[clojure-jump-to-file]]
 * **Extended equality**: special treatment of the right-hand-side of a *checkable* arrow
     * [[Rules|Extended equality]]
     * [[Use with contents of sequential collections|Checking sequential collections]] and [[with maps|Checking maps and records]] and [[with sets|Checking sets]]
