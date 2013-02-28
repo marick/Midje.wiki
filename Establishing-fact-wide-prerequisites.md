@@ -63,7 +63,13 @@ When you create a prerequisite with `provided`, you predict it will be called at
   (flight-ready? ..flight..) => falsey (provided (engines-ready? ..flight..) => falsey))
 ```
 
-Whether `flight-ready?` is implemented with `and` or `every-pred`, it will stop checking for false values after it finds the first one. *One* of the three "ready?" prerequisites has to be evaluated first. In the checkable where that one is false, the remaining two default prerequisites will be ignored. It would be annoying if they complained they hadn't been called.
+Suppose `flight-ready?` is implemented like this:
+
+```clojure
+(def flight-ready? (every-pred pilot-ready? copilot-ready? engines-ready?))
+```
+
+In the second checkable, `pilot-ready?` returns false. That means `every-pred` won't check the remaining two predicates. It would be annoying if Midje complained they hadn't been called.
 
 ## Nesting and ordering
 
