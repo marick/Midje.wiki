@@ -53,6 +53,13 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Suppressing [[future facts]]
 * **Prerequisites**
     * [[Motivation|the idea behind top-down development]]
+    * [[Extended discussion, with examples|Describing one checkable's prerequisites]]. The discussion encompasses:
+        * the role of [[metaconstants]]
+        * the prerequisites use a slightly different variant [[extended equality]]
+        * specifying how often a prerequisite will be called
+        * how to claim that a function will never be called
+        * how nested calls to functions are handled
+        * argument arity
     * [[That fall through to the real function|partial prerequisites]]
 * **Records**
     * [[Applying extended equality|Checking maps and records]] to tests of their values
