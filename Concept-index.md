@@ -16,6 +16,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Checking sets]]
     * [[Combining checkers]] to create new ones
     * Making checkers [[provide more information|chatty checkers]] about failures
+    * Defining checkers to work with [[prerequisite arguments|defining checkers for use in prerequisites]] the way Midje's built-in checkers do.
 * **Compendium**: Where facts are stored in a running image
     * [[Description and tools|the compendium]]
     * [[Production mode]]: preventing Midje forms in production code from being compiled
@@ -65,8 +66,8 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
         * how to claim that a function will never be called
         * how nested calls to functions are handled
         * argument arity
-    * [[Variant prerequisite arrows]]
     * [[Prerequisites that apply to a fact and all subfacts|establishing fact-wide prerequisites]], rather than just one checkable
+    * [[Variant prerequisite arrows]]
     * [[Prerequisites that fall through to the real function|partial prerequisites]]
     * [[Prerequisites and protocols]]
     * [[Using private functions in prerequisites]]
