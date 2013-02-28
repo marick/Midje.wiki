@@ -1,3 +1,5 @@
+*I'm doubtful this feature is actually a good idea (over just using maps). I'm leaving it in the documentation because it does work, and maybe someone likes it. (If that someone is you: [tell me](mailto:marick@exampler.com).)*
+
 ##Short version
 
 [[Metaconstants]] can be assigned values that are accessed as if the metaconstant were a map or record:
@@ -8,11 +10,11 @@
   (provided ..m.. =contains=> {:a 1}))
 ```
 
-You can also use these *data prerequisites* with [[against-background|background prerequisites]]:
+You can also use these *data prerequisites* with [[fact-wide-prerequisites]]:
 
 ```clojure
 (fact "`keys`, `values`, and `contains?` work on metaconstants"
-  (against-background ..m.. =contains=> {:a 3, :b 4})
+  (background ..m.. =contains=> {:a 3, :b 4})
   (keys ..m..) => [:a :b]
   (vals ..m..) => [3 4]
   (contains? ..m.. :a) => truthy
@@ -32,7 +34,7 @@ Languages like Ruby and Smalltalk make it difficult for objects to rummage aroun
 
 That's not idiomatic, though. `(:one thing)` and `(one thing`) convey different messages to the reader. The first says "This is data that already exists. It's cheap to get." The latter at least suggests that the data might need to be calculated, fetched across the network, etc. Indeed, given the pervasiveness of the idiom, seeing a function access for something that seems like it could just be a keyword lookup raises suspicions that _something_ weird must be going on in that function.
 
-Midje supports this idiom by letting you describe, in a [[prerequisite|Facts]], data that a [[metaconstant|Metaconstants]] contains. That's written like this:
+Midje supports this idiom by letting you describe, in a [[prerequisite|prerequisites]], data that a [[metaconstant|Metaconstants]] contains. That's written like this:
 
 ```clojure
 (fact
@@ -101,7 +103,7 @@ Here's what you can rely on within `f`:
     ```
 
     The contents are merged together. (As with `merge`, in case of conflicts, the later value takes precedence.)     
-    Prerequisite metaconstants described in `background` and `against-background` forms are also merged with those from `provided` clauses. The `provided` keys take precedence.
+    Prerequisite metaconstants described in `prerequisite` forms are also merged with those from `provided` clauses. The `provided` keys take precedence.
 
 * You can describe both a metaconstant's contents and how it's used in functions:
 
