@@ -41,6 +41,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
 * **Metaconstants**: Constant data with no properties except those explicitly given
     * [[Motivation|the idea behind top-down development]]
     * [[Syntax and semantics|syntax and a little semantics]]
+    * [[As containers of key/value pairs|data prerequisites]]
 * **Metadata** (on facts)
     * [[Syntax|syntax and a little semantics]]
     * [[Filtering facts|using metadata to filter facts]]
