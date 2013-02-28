@@ -37,7 +37,6 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Describing one checkable's prerequisites]]
     * [[Variant prerequisite arrows]]
     * [[Prerequisites and protocols]]: Extra work is required to override protocol functions in facts.
-    * [[Metaconstants as partial packets of values|data prerequisites]]
     * [[Using private functions in prerequisites]]
 * [[Establishing fact-wide prerequisites]]
 
@@ -62,6 +61,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Partial prerequisites]]: Undescribed function calls can go to the real function.
 * [[Defining checkers for use in prerequisites]]
 * [[Mixing facts and source code]]
+* [[Metaconstants as partial packets of values|data prerequisites]]
 * Background: Now-discouraged forms that combine setup/teardown with fact-wide prerequisites.
     * [[How to use for setup and teardown|deprecated setup and teardown]] 
     * [[How to use for fact-wide prerequisites|background prerequisites]].
