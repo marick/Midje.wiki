@@ -43,7 +43,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 ## Integration
 * [[Midje-mode]]: Emacs mode for using Midje with a REPL.
 * [[clojure-jump-to-file]]: Jump to a line of Clojure code from any Emacs buffer (usually a shell buffer)
-* [[Cascalog functions|https://github.com/sritchie/midje-cascalog]]
+* [[Cascalog support|https://github.com/nathanmarz/cascalog/tree/develop/midje-cascalog]]
 
 
 ## Videos
