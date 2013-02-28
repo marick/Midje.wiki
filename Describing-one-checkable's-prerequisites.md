@@ -310,20 +310,19 @@ Midje expands that single prerequisite into the two prerequisites of the previou
 
 ## An annoyance: argument arity
 
-    Suppose you have a function with four arguments. All you care about is the first value. You 
-    wish you could write this:
+Suppose you have a function with four arguments. For the fact you're writing, all you care about is the first one. You wish you could write this:
 
-    ```clojure
-    (provided
-      (f 3 & anything) => 8)
-    ```
+```clojure
+(provided
+  (f 3 & anything) => 8)
+```
 
-    You can't. You have to mention each argument specifically:
+You can't. You have to mention each argument specifically:
 
-    ```clojure
-    (provided
-      (f 3 anything anything anything) => 8)
-    ```
+```clojure
+(provided
+  (f 3 anything anything anything) => 8)
+```
 
 Sorry. We're working on implementing the first form.
 
@@ -333,5 +332,5 @@ Subject to the constraint that you have to mention each argument, variable-arity
 (fact (f 1) => 8
   (provided
     (g 1) => 3
-    (g 1 1) => 5))
+    (g 1 2 3 4 5) => 50))
 ```
