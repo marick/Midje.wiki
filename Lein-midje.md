@@ -39,7 +39,13 @@ Autotest works in terms of directories full of Clojure files, not namespaces. Yo
 
 Notes:
 * Pathnames are relative to the project's root.
-* Changes do not propagate "through" unmentioned directories. For example, suppose that the test namespace `midje.util.t-final` depends on source namespace `midje.emission.api`, which itself depends on source namespace `midje.util.ecosystem`. A change to `midje.util.ecosystem` would *not* cause the facts in `midje.util.t-final` to be rechecked because `src/midje/emission` is not being watched for changes.
+* Changes do not propagate "through" unmentioned directories. Consider the picture below, where the 
+  shaded directories have been mentioned to autotest:
+
+  ![](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/other/dependencies.png)
+
+  File `t_a.clj` tests `a.clj`, and `t_b.clj` tests `b.clj`. It also happens that `b.clj` requires `a.clj`. Now consider what happens when `a.clj` changes. It's reloaded. `t_a.clj` is reloaded because it depends on `a.clj`. `b.clj` is *not* reloaded because we didn't ask autotest to watch it. Further, `t_b.clj` is also not reloaded, even though autotest is watching it, because autotest doesn't know of the indirect dependency through `b.clj`.
+
 * There is no way to point `:autotest` at individual files.
 
 ### :filter
