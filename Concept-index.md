@@ -30,6 +30,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
 * **Extended equality**: special treatment of the right-hand-side of a *checkable* arrow
     * [[Rules|Extended equality]]
     * [[Use with contents of sequential collections|Checking sequential collections]] and [[with maps|Checking maps and records]] and [[with sets|Checking sets]]
+    * [[Using it directly|extended-equality]] rather than via a checkable's arrow
 * **Facts**: a grouping of *checkables*
     * The [[main description|Facts V2]], including tabular facts and future facts
     * Examples of [[nesting and lexical scope|Facts V2]]
@@ -46,9 +47,11 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
 * **Metaconstants**: Constant data with no properties except those explicitly given
     * [[Motivation|the idea behind top-down development]]
     * [[Syntax and semantics|syntax and a little semantics]]
+    * [[Tolerance to typos|syntax and a little semantics]]
     * [[As containers of key/value pairs|data prerequisites]]
 * **Metadata** (on facts)
     * [[Syntax|syntax and a little semantics]]
+    * [[Automatically defined metadata|syntax and a little semantics]]
     * [[Filtering facts|using metadata to filter facts]]
 * **Output**
     * Verbosity [[print levels]]
@@ -66,6 +69,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
         * how to claim that a function will never be called
         * how nested calls to functions are handled
         * argument arity
+    * [[Syntax|syntax and a little semantics]]
     * [[Prerequisites that apply to a fact and all subfacts|establishing fact-wide prerequisites]], rather than just one checkable
     * [[Variant prerequisite arrows]]
     * [[Prerequisites that fall through to the real function|partial prerequisites]]
