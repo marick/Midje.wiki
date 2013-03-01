@@ -2,11 +2,9 @@ When facts are loaded, they're converted into values (functions with a particula
 
 The repl tools allow you to work with that compendium. They also support [[autotesting|autotest]], which tracks changes to files and reloads (and rechecks) them as needed. 
 
-This page gives a brief summary of the various commands.
+This page gives a brief summary of the various commands. Some of them work with fact [[metadata]]. 
 
 ## Loading facts into memory and working with them. ([[Details|The compendium]])
-
-(Some of these commands work with fact [[metadata]].) 
 
 * **load-facts**: Load namespaces and check facts.
 
