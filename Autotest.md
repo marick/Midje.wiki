@@ -1,39 +1,39 @@
-*In-repl autotesting is only available in Midje 1.5*
+In the jargon, "autotesting" refers to a program that watches for changes to files. When it sees a file change, it reruns any tests that depend on the changed file. To be more exact: if namespace `FACTS` depends on namespace `SOURCE`, a change to `SOURCE` will cause `FACTS` to be reloaded. That will cause the facts in `FACTS` to be rechecked. 
 
-In the jargon, "autotesting" refers to a program that watches for changes to files. When it sees a file change, it reruns any tests that depend on the changed file. Midje supports autotesting.
+Rechecking happens even if the dependency is indirect. If `FACTS` depends on `INTERMEDIATE`, which depends on `SOURCE`, a change in `SOURCE` will cause `FACT` to be reloaded.
 
-There are two simple ways to use it, from the command line and from the repl.
+By default, Midje's autotesting tracks changes in a Leiningen project's `:test-paths` and `:source paths`. Those defaults can be changed to arbitrary directories. Take care when choosing to track only some directories, since untracked directories can mean that some dependent files won't be reloaded. Consider the picture below, where the shaded directories are being tracked:
 
-Command line:
-```bash
+![](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/other/dependencies.png)
+
+File `t_a.clj` tests `a.clj`, and `t_b.clj` tests `b.clj`. It also happens that `b.clj` requires `a.clj`. Now consider what happens when `a.clj` changes. It's reloaded. `t_a.clj` is reloaded because it depends on `a.clj`. `b.clj` is *not* reloaded because we didn't ask autotest to watch it. Further, `t_b.clj` is also not reloaded, even though autotest is watching it, because autotest doesn't know of the indirect dependency through `b.clj`.
+
+## Autotest options
+
+Midje supports autotesting via the repl's `autotest` command and `lein midje`. Here's how you track the default directories:
+
+```plain
+user=> (autotest)
 % lein midje :autotest
 ```
 
-Repl:
-```clojure
-user=> (use 'midje.repl)
-user=> (autotest)
+If you're working on a source file and its fact file, track the containing directories:
+
+```text
+user=> (autotest :dirs "test/subdir" "src/subdir") ; You can use `:dir` instead.
+% lein midje :autotest test/subdir src/subdir
 ```
 
-Autotest tracks changes in files. That is, if namespace *TEST* depends on namespace *SOURCE*, a change to *SOURCE* will cause *TEST* to be reloaded. If *TEST* contains facts, they will be rechecked. 
+At the moment, you can't track particular files within a directory: it's all or nothing.
 
-Rechecking happens even if the dependency is indirect. If *TEST* depends on *INTERMEDIATE*, which depends on *SOURCE*, a change in *SOURCE* will cause *TEST* to be reloaded.
+Autotest supports [[filtering with metadata|using metadata to filter facts]]:
 
-When used as shown above, autotesting tracks changes in the Leiningen project's `:test-paths` and `:source paths`. 
-
-Autotesting works on filesystem directories. (This is a consequence of the library Midje uses.) You can restrict the directories it considers using the `:dirs` argument. Like this:
-
-Command line:
-```bash
-% lein midje autotest :dirs dir1 dir2 
+```plain
+user=> (autotest :filter :core (complement :slow))
+% lein midje :autotest :filter core -slow
 ```
 
-Repl:
-```clojure
-user=> (autotest :dirs dir1 dir2)
-```
-
-Note that choosing particular directories can cause changes to be missed. Consider the above example, where *TEST* depends on *INTERMEDIATE*, which depends on *SOURCE*. If *INTERMEDIATE* is not in one of the watched directories, a change in *SOURCE* won't cause *TEST* to be reloaded. 
+In both cases you can use `:filters` instead. The `:filter` and `dirs` options can be combined, and used in either order. 
 
 By default, autotesting checks for changes twice each second. That can't be changed from the commmand line. It can be changed in the repl:
 
