@@ -1,6 +1,6 @@
 *This covers version 3.x+ of `lein midje`, which only runs under Leiningen 2 and Midje 1.5.X+. For information on older versions, see the [lein-midje project page](https://github.com/marick/lein-midje) or use `lein help midje`.*
 
-The basic `lein midje` options were covered in [[command-line tools]]. They are:
+The basic `lein midje` options were covered in [[lein-midje basics]]. They are:
 
 ```bash
 % lein midje                        # Check facts in source and test namespaces
@@ -12,7 +12,7 @@ The basic `lein midje` options were covered in [[command-line tools]]. They are:
 
 `lein midje` has further options. Options have Clojure keyword syntax. (Thus, `:autotest` is an option.) When options take arguments, they are all the following tokens, up to the next option or the end of the arguments.
 
-## Common options
+## Options
 
 ### :config
 
@@ -29,7 +29,7 @@ Notes:
 
 As a result of the last, `:config` with no arguments means that Midje reads no config files.
 
-## `:autotest`
+### `:autotest`
 
 Autotest works in terms of directories full of Clojure files, not namespaces. You can limit which directories it considers by giving it specific directories:
 
@@ -42,7 +42,7 @@ Notes:
 * Changes do not propagate "through" unmentioned directories. For example, suppose that the test namespace `midje.util.t-final` depends on source namespace `midje.emission.api`, which itself depends on source namespace `midje.util.ecosystem`. A change to `midje.util.ecosystem` would *not* cause the facts in `midje.util.t-final` to be rechecked because `src/midje/emission` is not being watched for changes.
 * There is no way to point `:autotest` at individual files.
 
-## Options without `:autotest`
+## :filter
 
 Midje facts have [[metadata]] that allows you to tag them with arbitrary information. Here are three examples:
 
@@ -65,14 +65,16 @@ To run the core tests in only the utility directory, you'd use:
 % lein midje utility.* :filter core
 ```
 
-Filter terms can be negated by preceding them with `-`. Here is how you'd check all the facts that aren't marked as slow:
+Filter terms can be negated by preceding them with `-`. Here is how you'd autotest all the facts that aren't marked as slow:
 
 ```bash
-% lein midje :filter -slow
+% lein midje :autotest :filter -slow
 ```
 
 When there is more than one filter term, facts that match any of them are run. For example, the following runs all the fast (not `:slow`) tests, but runs core tests even if they're slow.
 
 ```bash
-% lein midje :filter -slow core
+% lein midje :filters -slow core
 ```
+
+Note that `:filters` is a synonym for `:filter`.
