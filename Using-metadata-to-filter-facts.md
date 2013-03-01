@@ -1,5 +1,3 @@
-*This feature is available in Midje 1.5.*
-
 You can control which facts are checked using the [[repl tools|the compendium]] or [[lein-midje|lein-midje]]. Lein-midje allows simple control with command-line arguments and more complex control from [[configuration files]]. All these means of control are explained here.
 
 ## Metadata
