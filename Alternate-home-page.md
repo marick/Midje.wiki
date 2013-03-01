@@ -71,6 +71,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Extended equality]]
 * [[Syntax and a little semantics]]
     * [[Checkable arrows]]
+    * [[Variant prerequisite arrows]]
 * [[Lein midje]] 
 * Working in the repl
     * [[Repl tools]]
