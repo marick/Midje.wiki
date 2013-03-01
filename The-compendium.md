@@ -13,7 +13,7 @@ These commands work on the compendium:
 * **last-checked-fact**: Provide previous fact as a value.
 * **source-of-last-checked-fact**: Show source of previous fact.
 
-See [repl tools] for brief example of each. Read on for the details.
+See [[repl tools]] for brief example of each. Read on for the details.
 
 
 ## About the working set
@@ -32,10 +32,10 @@ The first changes the working set to what it already was. The second uses the or
 
 If you give arguments to `load-facts`, you also change the working set. So consider these commands:
 
-```clojure 
-(load-facts 'scratch.util.* :core)
-(check-facts)
-(load-facts)
+```clojure
+user=> (load-facts 'scratch.util.* :core)
+user=> (check-facts)
+user=> (load-facts)
 ```
 
 The first command loads a particular set of facts (the "core" facts in the `scratch.util` namespaces). Thereafter, both the argument-free `check-facts` and `load-facts` will act as if you'd repeated the arguments. 
@@ -43,8 +43,8 @@ The first command loads a particular set of facts (the "core" facts in the `scra
 As another example, consider the following: 
 
 ```clojure
-(load-facts :all)  ;; 
-(check-facts 'scratch.util.fun)
+(load-facts :all)  ;; Load everything
+(check-facts 'scratch.util.fun) ;; Recheck a subset
 (check-facts)
 ```
 
@@ -52,7 +52,7 @@ The first `check-facts` restricts the working set to one namespace. The followin
 
 ## Print levels (verbosity)
 
-Midje allows you to adjust its [[print level|print levels]] to adjust the verbosity of output. The new print levels are given as keyword arguments to compendium functions. For example, the following loads all namespaces and prints each namespace as it's loaded:
+Midje allows you to change its [[print level|print levels]] to adjust the verbosity of output. The new print levels are given as keyword arguments to compendium functions. For example, the following loads all namespaces and prints each namespace as it's loaded:
 
 ```clojure
 user=> (load-facts :all :print-namespaces)
@@ -102,14 +102,31 @@ Within those namespaces, facts can also be filtered by metadata. There are five 
 * **functions** are passed a fact's metadata. If the function returns a truthy value, the fact is included.
 
      ```clojure
-     (fetch-facts #(> (:midje/name %) 33))  ;; fetch facts with really long names
-     (load-facts :all (complement :slow))   ;; load facts that are not slow.
+     (fetch-facts #(> (count (fact-name %)) 33)) ;; facts with really long names
+     (fetch-facts :all (complement :slow)) ;; facts that are not slow
+     ```
 
 * **multiple filters** select facts that match any of the filters.
 
     ```clojure
     (load-facts (complement :slow) :core)   ;; Load facts that are not slow or are core.
     ```
+
+## Fact functions
+
+The repl tools provide shorthand for fetching fact metadata:
+
+```clojure
+user=> (fact "hello" (+ 1 1) => 2)
+true
+user=> (fact-name (last-fact-checked))
+"hello"
+user=> (fact-line (last-fact-checked))
+1
+user=> (fact-source (last-fact-checked))
+(fact "hello" (+ 1 1) => 2)
+```
+The complete list of fact metadata can be found inside the [[syntax and a little semantics]] page.
 
 ## Redefining facts in the compendium.
 
@@ -152,7 +169,7 @@ Before loading new namespaces, `load-facts` clears them from the compendium. It 
 
 ### check-facts: check compendium facts
 
-When `check-facts` is given no arguments, it repeats the working set of the previous `load-facts`, `check-facts`, or `fetch-facts. (This is the normal behavior.)
+When `check-facts` is given no arguments, it repeats the working set of the previous `load-facts`, `check-facts`, or `fetch-facts`. (This is the normal behavior.)
 
 ### fetch-facts: fetch, but do not execute, compendium facts
 
@@ -178,7 +195,7 @@ user=> (load-facts)
 ```clojure
 user=> (fact "fred" 1 => 1)
 true
-user=> (:midje/name (meta (last-fact-checked)))
+user=> (fact-name (last-fact-checked))
 "fred"
 ```
 
@@ -188,7 +205,7 @@ The same as `(check-one-fact (last-fact-checked))`, but with a little additional
 
 ```clojure
 user=> (recheck-fact)
-All claims (1) have been confirmed.
+All checks (1) succeeded.
 true
 ```
 
@@ -200,4 +217,3 @@ The same as `(:midje/source (meta (last-fact-checked)))`.
 user=> (source-of-last-fact-checked)
 (fact "fred" 1 => 1)
 ```
-
