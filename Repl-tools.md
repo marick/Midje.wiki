@@ -4,19 +4,6 @@ The repl tools allow you to work with that compendium. They also support [[autot
 
 This page gives a brief summary of the various commands.
 
-## Autotesting ([[Details|autotest]])
-
-```clojure
-(autotest)
-(autotest :dirs "test/midje/util" "src/midje/util")
-(autotest :filter :core) ; Check only core facts.
-
-(autotest :pause)
-(autotest :resume)
-(autotest :stop)
-```
-
- 
 ## Loading facts into memory and working with them. ([[Details|The compendium]])
 
 (Some of these commands work with fact [[metadata]].) 
@@ -86,6 +73,18 @@ Examples of other features:
 
 ```clojure
 (map check-one-fact (fetch-facts))
+```
+
+## Autotesting ([[Details|autotest]])
+
+```clojure
+(autotest)
+(autotest :dirs "test/midje/util" "src/midje/util")
+(autotest :filter :core) ; Check only core facts.
+
+(autotest :pause)
+(autotest :resume)
+(autotest :stop)
 ```
 
 ## The most recently checked fact
