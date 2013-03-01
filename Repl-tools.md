@@ -9,6 +9,7 @@ This page gives a brief summary of the various commands.
 ```clojure
 (autotest)
 (autotest :dirs "test/midje/util" "src/midje/util")
+(autotest :filter :core) ; Check only core facts.
 
 (autotest :pause)
 (autotest :resume)
