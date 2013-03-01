@@ -42,7 +42,7 @@ Notes:
 * Changes do not propagate "through" unmentioned directories. For example, suppose that the test namespace `midje.util.t-final` depends on source namespace `midje.emission.api`, which itself depends on source namespace `midje.util.ecosystem`. A change to `midje.util.ecosystem` would *not* cause the facts in `midje.util.t-final` to be rechecked because `src/midje/emission` is not being watched for changes.
 * There is no way to point `:autotest` at individual files.
 
-## :filter
+### :filter
 
 Midje facts have [[metadata]] that allows you to tag them with arbitrary information. Here are three examples:
 
