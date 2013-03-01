@@ -39,13 +39,7 @@ Autotest works in terms of directories full of Clojure files, not namespaces. Yo
 
 Notes:
 * Pathnames are relative to the project's root.
-* Changes do not propagate "through" unmentioned directories. Consider the picture below, where the 
-  shaded directories have been mentioned to autotest:
-
-  ![](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/other/dependencies.png)
-
-  File `t_a.clj` tests `a.clj`, and `t_b.clj` tests `b.clj`. It also happens that `b.clj` requires `a.clj`. Now consider what happens when `a.clj` changes. It's reloaded. `t_a.clj` is reloaded because it depends on `a.clj`. `b.clj` is *not* reloaded because we didn't ask autotest to watch it. Further, `t_b.clj` is also not reloaded, even though autotest is watching it, because autotest doesn't know of the indirect dependency through `b.clj`.
-
+* Changes do not propagate "through" unmentioned directories. See [[the autotest page|autotest]] for an explanation and an example.
 * There is no way to point `:autotest` at individual files.
 
 ### :filter
