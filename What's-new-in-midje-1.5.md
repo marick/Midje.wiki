@@ -8,7 +8,7 @@
 
 * The user manual has also been heavily rewritten.
 
-* Facts can now have [[metadata]]. It can be used to pick a subset of facts to be checked, whether [[in the repl|the compendium]] or via [[lein midje]].
+* Facts can now have [[syntax and a little semantics]]. It can be used to [[pick a subset of facts|using metadata to filter facts]] to be checked, whether [[in the repl|the compendium]] or via [[lein midje]].
 
 * There is an experimental version of generative testing ("quickcheck"), due to Alex Baranosky.
 
