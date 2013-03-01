@@ -1,6 +1,6 @@
 * `=>` 
 
-    The claim checks out only if extended equality
+    The claim checks out only if [[extended equality]]
     produces a truthy value.
 
     ```clojure
