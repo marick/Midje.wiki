@@ -53,6 +53,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Syntax|syntax and a little semantics]]
     * [[Automatically defined metadata|syntax and a little semantics]]
     * [[Filtering facts|using metadata to filter facts]]
+    * [[Repl functions to fetch fact metadata|The Compendium]]
 * **Output**
     * Verbosity [[print levels]]
     * [[Colorizing]]
@@ -85,7 +86,11 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * Treatment in [[`every-checker` and `some-checker|combining checkers]]`
 * **Repl tools**
     * [[Introduction|repl tools]]
-    * [[Details|the compendium]]
+    * [[Features common to the tools|the compendium]]
+        * Focusing on a "working set" of facts
+        * Changing output verbosity
+        * Fetching fact metadata
+        * Redefining facts such that old versions are replaced
     * [[Autotest]]
     * [[Filtering facts|using metadata to filter facts]]
 * **State**: setup and teardown
