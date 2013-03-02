@@ -80,16 +80,13 @@ Now you can write Midje code that looks structurally very like the clojure.test 
 
 Other than using different names than "deftest" and "testing", the only difference is that the `(is (= expected actual))` form is replaced by a non-Lispy `actual => expected` pseudo-form. That's done for two reasons:
 
-1. People who grew up with languages written left to right and top to bottom think of time flowing that way. (Look at your English-language calendar.) Since the calculation of the actual result precedes the comparison to the expected result, the actual result should come first. (If I remember correctly, Kent Beck once told me that putting the expected result on the left was an implementation accident in Sunit, the Smalltalk model for Junit.)
+1. People who grew up with languages written left to right and top to bottom think of time flowing that way. (Look at your German or Spanish or English calendar.) Since the calculation of the actual result precedes the comparison to the expected result, the actual result should come first. (If I remember correctly, Kent Beck once told me that putting the expected result on the left was an implementation accident in Sunit, the Smalltalk model for Junit.)
 
 2. Look at how Clojure books explain Clojure functions. Here's the notation used by *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*:
 
-    ```clojure
-    (conj [1 2] 3)
-    ;=> [1 2 3]
-    ```
+    ![](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/other/truthy.jpg)
 
-    Notice that it's left-to-right/top-to-bottom. Notice also that it uses an arrow. Arrows are popular in examples
+    Notice that it's left-to-right. (In longer examples, they put the expected result below the calculation, just as I did in the translation above.) Notice also that their notation uses an arrow. Arrows are popular in examples
     ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That's 
     natural, since arrows are both associated with the 
     [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and are also used to 
@@ -101,8 +98,8 @@ Other than using different names than "deftest" and "testing", the only differen
     (is (= [1 2 3] (conj [1 2] 3)))
     ```
 
-    I believe you should have the same reaction to test suites written like that: fidelity to Lisp 
-    style in tests exalts purity over efficiency. (Code is a different matter.) 
+    I believe you should have the same reaction to test suites written like that: a slavish adherence to Lisp 
+    style *in tests* incorrectly exalts purity over user-friendliness. (Code style is a different matter.) 
     The Midje syntax is definitely more work for 
     me, its main implementer, but why should you care about that?
 
@@ -116,7 +113,7 @@ A lot of the structure in the previous Midje example is optional. For example, h
 
 #### Names
 
-The arrow pseudo-forms are called *checkables*. They're what Midje executes and checks. I chose `fact` or `facts` to name the form that wraps checkables because I'm fond of thinking of my tests as grand claims of eternal truth about my program, with the checkables serving as examples that compel belief in those claims (since they can't be checked programmatically).
+The arrow pseudo-forms are called *checkables*. They're what Midje executes and checks. I chose `fact` or `facts` to name the form that wraps checkables because I'm fond of thinking of my tests as grand claims of eternal truth about my program, with the checkables serving as examples that compel belief in those claims (since grand universal claims can't be checked programmatically).
 
 Other people think that strings like "Migration produces a new left and right map" are nothing more than doc strings and that the *real* facts are the checkables themselves. 
 
@@ -126,7 +123,7 @@ Midje works fine with any of those interpretations.
 
 ### Running tests
 
-When you run the tests with `lein tests`, Midje failures are printed. To demonstrate that, I changed `migrate` to be buggy. To avoid the clutter of many failures, I also commented out the clojure.test tests. Here's the output:
+When you run the tests with `lein tests`, Midje failures are printed. To demonstrate that, I changed `migrate` to be buggy. (If you're following along, I changed the `drop 1` to a `drop 2`.) To avoid the clutter of many failures, I also commented out the clojure.test tests. Here's the output:
 
 ![A midje failure message in lein test output](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/1.jpg)
 
@@ -135,7 +132,7 @@ When you run the tests with `lein tests`, Midje failures are printed. To demonst
 Unfortunately, even though Midje found a failure, clojure.test's failure count didn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
 
 ```clojure
-{:plugins [... [lein-midje "3.0"] ...]}
+{:plugins [... [lein-midje "3.0-RC1"] ...]}
 ```
 
 To show how lein-midje works, I added back a clojure.test test so that there are both midje and clojure.test failures. Here they are:
@@ -240,7 +237,7 @@ Clojure.test supports the first. Midje supports both. Since there are various pa
 
 ### In summary
 
-With Midje, I've aimed to support bottom-up design, top-down design, and (most importantly) a smooth alternation between the two. I've also aimed to combine the ease of repl-based development with the long-term value of putting tests in files. To judge how well I've met my goals, you'll have to put Midje to use.
+With Midje, I've aimed to support bottom-up design, top-down design, repl-driven development, and (most importantly) a smooth switching between them all. I believe you can get the long-term value of repeatable tests without sacrificing the immediate feedback we're used to from the repl. To judge how well I've met my goals, you'll have to put Midje to use.
 
 ### Anything else?
 
