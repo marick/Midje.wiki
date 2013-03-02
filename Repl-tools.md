@@ -9,6 +9,7 @@ This page gives a brief summary of the various commands. Some of them work with 
 * **load-facts**: Load namespaces and check facts.
 
 ```clojure
+(use 'midje.repl)  ;; namespace of the midje repl functions
 (load-facts)       ;; Initially, load everything. Subsequently, load the last "working set"
 (load-facts :all)  ;; Load everything.
 (load-facts 'proj.namespace 'proj.other.namespace)
