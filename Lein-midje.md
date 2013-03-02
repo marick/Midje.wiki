@@ -1,4 +1,4 @@
-*This covers version 3.x+ of `lein midje`, which only runs under Leiningen 2 and Midje 1.5.X+. For information on older versions, see the [lein-midje project page](https://github.com/marick/lein-midje) or use `lein help midje`.*
+*This covers version 3.x+ of `lein midje`, which only runs under Leiningen 2 and Midje 1.5.X+. For information on older versions, use `lein help midje`.*
 
 The basic `lein midje` options were covered in [[lein-midje basics]]. They are:
 
