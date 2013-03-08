@@ -6,8 +6,6 @@ h3. Core features
 * [[Facts and prerequisites|facts]]: How you describe claims about your code.
 * [[Extended equality]]: `=` extended for regular expressions, functions, etc.
 * [[Checkers]]: Prepackaged functions that perform common checks.
-* [[Command line tools]]: Checking facts from the command line: `lein midje` or `lein test`
-    ** [[Lein midje]]: More details
 
 h3. Other features
 
