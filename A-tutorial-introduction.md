@@ -1,7 +1,7 @@
 Add this to your `.lein/profiles.clj` file: 
 
 ```clojure
-{:user {:plugins [[lein-midje "3.0-RC1"]]}}
+{:user {:plugins [[lein-midje "3.0.0"]]}}
 ```
 
 Then find the temporary directory of your choice and type this:
@@ -22,7 +22,7 @@ The project.clj file contains Midje itself as a development dependency:
 (defproject quux "0.0.1-SNAPSHOT"
   :description "Cool new project to do things and stuff"
   :dependencies [[org.clojure/clojure "1.4.0"]]
-  :profiles {:dev {:dependencies [[midje "1.5-RC1"]]}})  ;; <<==
+  :profiles {:dev {:dependencies [[midje "1.5.0"]]}})  ;; <<==
 ```
 
 For historical reasons, the main namespace for Midje is oddly named:
