@@ -78,3 +78,4 @@ Many of the examples in the following pages (and some others besides) can be fou
     * [[Repl tools]]
     * [[The compendium]]: Working with loaded facts
     * [[Autotesting|Autotest]]: Tracking file changes and reloading facts
+* [[Older versions of some of these pages|old versions]]
