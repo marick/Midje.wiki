@@ -5,7 +5,7 @@ This tutorial shows a clojure.test user how to migrate to Midje. That migration 
 If you want to follow along with this tutorial, you can fetch this project:
 
 ```bash
-% git clone git@github.com:marick/midje-clojure-test-tutorial.git
+% git clone git://github.com/marick/midje-clojure-test-tutorial.git
 ```
 
 The project is about a whimsical little function called `migrate` that "moves" key/value pairs from one map to another. Migrate calls are written left to right:
