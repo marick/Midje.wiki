@@ -118,6 +118,22 @@ Teardown code is executed even if the body of a fact throws an exception. Howeve
 
 ... "after" will not be printed. The [[deprecated version|deprecated setup and teardown]] of `with-state-changes` has a form that catches errors in the setup part.
 
+## Around
+
+If you need code executed around facts, use `around`:
+
+```clojure
+(with-state-changes [(around :facts (transaction ?form (rollback)))]
+  (fact ...)
+  (fact ...))
+```
+
+Importantly note the ?form which represents the body of the wrapped facts.
+
+Around can be useful for example for wrapping your tests in a database transaction and rolling back to keep a clean database.
+
+Like `before`, `around` takes only one form to evaluate.
+
 ## Repl and whole-file support
 
 Some people using Midje from their editor or IDE use special keypresses that send the current fact to the repl and handle its results. That's awkward if you have a `with-state-changes` surrounding 30 facts, 29 of which you don't care about. Do you really have to send that entire 30-fact form to the repl, just to get the setup or teardown for the one fact you care about? 
