@@ -1,4 +1,5 @@
 ### [[What's new in Midje 1.5]]
+[[What's new in Midje 1.6]] (development version)
 
 ## [[A tutorial introduction]]
 ## [[A tutorial introduction (and sales pitch) for clojure.test users|A tutorial introduction for clojure.test users]]
