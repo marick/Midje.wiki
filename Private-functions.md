@@ -1,4 +1,4 @@
-[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/about_privates/how_to_refer_to_privates_in_facts.clj)
+[Executable examples](https://github.com/marick/Midje/blob/1.5/test/as_documentation/about_privates/how_to_refer_to_privates_in_facts.clj)
 
 One Clojure idiom for reaching functions that have been declared private is to call them via their var, rather than via an interned symbol:
 
