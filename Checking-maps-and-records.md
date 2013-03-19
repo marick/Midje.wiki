@@ -1,4 +1,4 @@
-[[Executable examples|https://github.com/marick/Midje/blob/master/test/as_documentation/checkers__for_maps_and_records.clj]]
+[[Executable examples|https://github.com/marick/Midje/blob/1.5/test/as_documentation/checkers__for_maps_and_records.clj]]
 
 Using a map on the right-hand side of a prediction means you care about contents, not type:
 
