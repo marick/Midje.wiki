@@ -1,4 +1,4 @@
-[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/setup_and_teardown.clj)
+[Executable examples](https://github.com/marick/Midje/blob/1.5/test/as_documentation/setup_and_teardown.clj)
 
 
 Testing code that works with mutable state often requires that you change that state before or after a fact or [[checkable|checkables]]. Midje has two ways to do that, [[one baroque and deprecated|deprecated setup and teardown]], one simpler and encouraged. It's my hope that the simpler way will suit the vast majority of needs. If not, [let me know](mailto:marick@exampler.com).
