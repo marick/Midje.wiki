@@ -1,4 +1,4 @@
-Midje 1.6 is currently being developed. 
+Midje 1.6 is currently being developed. See [the main page](http://github.com/marick/Midje) for the most recent version number.
 
 * **autotest can take file arguments** (Joseph Wilk)
 
