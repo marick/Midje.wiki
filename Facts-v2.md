@@ -1,4 +1,4 @@
-[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/facts.clj)
+[Executable examples](https://github.com/marick/Midje/blob/1.5/test/as_documentation/facts.clj)
 
 Facts are the smallest form Midje checks. Here's a fact with one [[checkable|checkables]]:
 
