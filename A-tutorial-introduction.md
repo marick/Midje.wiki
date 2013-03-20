@@ -39,8 +39,8 @@ Suppose you were writing a book on Clojure and you wanted to explain `conj`. You
 
 ```clojure
 (conj [1 2] 3)           ;; [1 2 3]
-(conj '(1 2) 3)          ;; (3 2 1)
-(conj (map inc [0 1]) 3) ;; (3 2 1)
+(conj '(1 2) 3)          ;; (3 1 2)
+(conj (map inc [0 1]) 3) ;; (3 1 2)
 ```
 
 Or like this (the style of my own *[Functional Programming for the Object-Oriented Programmer](https://leanpub.com/fp-oo)*):
@@ -49,9 +49,9 @@ Or like this (the style of my own *[Functional Programming for the Object-Orient
 user=> (conj [1 2] 3)
 [1 2 3]
 user=> (conj '(1 2) 3)
-(3 2 1)
+(3 1 2)
 user=> (conj (map inc [0 1]) 3)
-(3 2 1)
+(3 1 2)
 ```
 
 Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-Clojure-Thinking-Way/dp/1935182641)*):
@@ -61,9 +61,9 @@ Or like this (the style of *[The Joy of Clojure](http://www.amazon.com/The-Joy-C
 (conj [1 2] 3)
 ;=> [1 2 3]
 (conj '(1 2) 3)
-;=> (3 2 1)
+;=> (3 1 2)
 (conj (map inc [0 1]) 3)
-;=> (3 2 1)
+;=> (3 1 2)
 ```
 
 Arrows are popular in examples ([see also](http://www.amazon.com/Programming-Clojure-Stuart-Halloway/dp/1934356867/)). That makes sense. First of all, people who grew up with languages written left to right and top to bottom typically think of time flowing the same way. (Look at your English-language calendar.) So it's intuitive to think of the `conj` expression on the left: it's evaluated first, *then* you see the result. The arrows are also natural, since they're both associated with the [movement of time](http://lmgtfy.com/?q=%22time+flies+like+an+arrow%22) and used to point out something interesting that happened. At the very least, arrows serve to visually separate the two forms of interest.
@@ -73,16 +73,16 @@ Midje follows that tradition by using example-like syntax in its *checkables*:
 ```clojure
     ;; the following pseudo-expressions are checkables
     (conj [1 2] 3) => [1 2 3]
-    (conj '(1 2) 3) => '(3 2 1)
-    (conj (map inc [0 1]) 3) => '(3 2 1)
+    (conj '(1 2) 3) => '(3 1 2)
+    (conj (map inc [0 1]) 3) => '(3 1 2)
 ```
 
 Many people find the non-Lispy syntax bizarre. Clojure used to offer an alternate, more conventional syntax:
 
 ```clojure
     (expect (conj [1 2] 3) => [1 2 3])
-    (expect (conj '(1 2) 3) => '(3 2 1))
-    (expect (conj (map inc [0 1]) 3) => '(3 2 1))
+    (expect (conj '(1 2) 3) => '(3 1 2))
+    (expect (conj (map inc [0 1]) 3) => '(3 1 2))
 ```
 
 (The arrow is semantically relevant: there are other kinds of arrows.)
