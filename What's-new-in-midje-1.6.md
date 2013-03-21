@@ -22,3 +22,24 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
     Periods mean success, "F" means failure, and "P" represents a [[future fact|future facts]].
 
     After the tests are run, the normal failure messages and summary are printed.
+
+* **Optional arguments in prerequisites** (Joseph Wilk)
+
+    If you don't care about arguments at the end of the argument list, you can do this:
+
+    ```clojure
+    (fact 
+        (find-letter) => ..letter-result..
+        (provided
+          (letter "x" & anything) => ..letter-result..))
+    ```
+
+    The value after the `&` is compared to the remaining arguments using [[extended equality]]. 
+    Therefore, you can do this:
+
+    ```clojure
+    (fact
+      (find-letter) => ..letter-result..
+      (provided
+        (letter & (contains ["x" "y"])) => ..letter-result..))
+    ```
