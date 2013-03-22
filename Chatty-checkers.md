@@ -39,7 +39,7 @@ false
 
 ## Chatty results from subcalculations
 
-Generous [angel investors](http://en.wikipedia.org/wiki/Angel_investor) our funding our [Big Data](http://en.wikipedia.org/wiki/Big_data) startup. Key to its success is the ability to crunch data so that the output, when "lateralized" produces a descending sequence of values. Such output is referred to as "nonelian". Put in concrete terms, success depends on implementing code such that facts like the following check out: 
+Generous [angel investors](http://en.wikipedia.org/wiki/Angel_investor) are funding our [Big Data](http://en.wikipedia.org/wiki/Big_data) startup. Key to its success is the ability to crunch data so that the output, when "lateralized" produces a descending sequence of values. Such output is referred to as "nonelian". Put in concrete terms, success depends on implementing code such that facts like the following check out: 
 
 ```clojure
 (fact (crunch :by-county :gauss 5.0) => nonelian)
