@@ -46,7 +46,7 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
 * **Setting colorize via .midje.clj config** (Joseph Wilk)
 
-    You can turn off color used in the terminal output by setting "colorize" in your .midje.clj config. You can also still use the ENV variable COLORIZE=false or COLORIZE=true. The environment always takes precedent. 
+    You can turn off color used in the terminal output by setting "colorize" in your .midje.clj config. You can also still use the ENV variable MIDJE_COLORIZE=false or MIDJE_COLORIZE=true. The environment always takes precedent. 
     ```clojure
     (change-defaults :colorize false)
     ```
