@@ -1,5 +1,3 @@
-*This feature is available as of Midje 1.5-alpha2.*
-
 ## Short version
 
 In your source:
@@ -30,19 +28,55 @@ With `lein repl`:
 
 ### Defining metadata
 
-There are two ways to define metadata:
+Metadata is ( *\<string\>* | *\<name\>* | *\<keyword\>* | *\<map\>* )*.
+
+A **map** is merged onto a compiled fact's metadata. 
+
+A **keyword** `:foo` is equivalent to `{:foo true}`.
+
+A **string** `"foo"` is equivalent to `{:midje/description "foo"}`.
+
+A **symbol** `foo` is equivalent to `{:midje/name "foo")}`.
+
+Note that metadata is auto-quoted. In the following, neither the name nor the map value need be quoted:
 
 ```clojure
-;; A map can be given:
-(fact "My favorite fact"
-  {:group core, :speed slow} 
-  ...)
-
-;; Isolated keywords are taken to be metadata keys whose value is `true`:
-(fact :integration ...)
+user=> (fact fred-fact {:key value})
+true
+user=> (:key (meta (last-fact-checked)))
+"fred-fact"
+user=> (:key (meta (last-fact-checked)))
+value
 ```
 
-Note that metadata is auto-quoted. In the first fact above, the metadata didn't need to be quoted. The same is true of symbols that name facts.
+In addition to `:midje/name` and `:midje/description`, there is other automatic metadata. They're all defined here:
+
+**:midje/description**    
+The fact's outermost doc string, if given. It is the description that is printed when a fact fails.
+
+**:midje/name**     
+The name of the fact. If a symbol is given in the metadata position, the string name of that symbol becomes the `name`. Otherwise, if a doc string is given, it becomes the name. Otherwise, there is no name. (Names are relevant to redefining facts when reloading. See [[the compendium]].)
+
+**:midje/file**, **:midje/line**, **midje/namespace**:     
+These identify the source of the fact. The line number is that of the beginning of the fact. The namespace is the symbol name of the enclosing namespace, not the namespace itself.
+
+**:midje/source**: The original source of the fact.
+
+**:midje/guid**: A unique identifier constructed from the body of the fact (excluding metadata). It's used to detect when new fact definition is the same as one that's already been seen.
+
+Here are examples of `:midje/description` and `:midje/name`:
+
+```clojure
+;; "doc string" is both the name and the description.
+(fact "doc string" ...)
+
+;; The string "cons" is the name. There is no description.
+(fact cons ...)
+
+;; The string "cons" is the name. "Cons tests" is the description.
+(fact "Cons tests" cons 
+  ...)
+```
 
 ### Fact nesting
 
@@ -88,31 +122,3 @@ Tabular facts can take metadata. It can be placed either after the `tabular` tok
      2      2     4)
 ```
 
-### Automatic metadata
-
-All facts also get some predefined metadata: 
-
-**:midje/description**    
-The fact's outermost doc-string, if given. It is the description that is printed when a fact fails.
-
-**:midje/name**     
-The name of the fact. If a symbol is given in the metadata position, the string name of that symbol becomes the `name`. Otherwise, if a doc string is given, it becomes the name. Otherwise, there is no name. (Names are relevant to redefining facts when reloading. See [[the compendium]].
-
-**:midje/file**, **:midje/line**, **midje/namespace**:     
-These identify the source of the fact. The line number is that of the beginning of the fact. The namespace is the symbol name of the enclosing namespace, not the namespace itself.
-
-**:midje/source**: The original source of the fact.
-
-Here are examples of `:midje/description` and `:midje/name`:
-
-```clojure
-;; "doc string" is both the name and the description.
-(fact "doc string" ...)
-
-;; The string "cons" is the name. There is no description.
-(fact cons ...)
-
-;; The string "cons" is the name. "Cons tests" is the description.
-(fact "Cons tests" cons 
-  ...)
-```
