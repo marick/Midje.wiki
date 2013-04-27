@@ -102,8 +102,9 @@ If you only want code to execute after a :check or :fact, use this:
 ```clojure
       (after :checks (... code ....))
 ```
+### Wrapping blocks of code larger than a fact (even *more* deprecated)
 
-In addition to `:facts` and `:checks`, you can also use `:contents`. Suppose you want a database connection to be established for several facts, not for each of them separately. That would be done like this:
+In addition to `:facts` and `:checks`, you can also use `:contents`. It refers to the entire body of the argument to `against-background`. Suppose you want a database connection to be established for several facts, not for each of them separately. That would be done like this:
 
 ```clojure
      (against-background [(around :contents  (sql/with-connection db ?form))]
@@ -112,13 +113,35 @@ In addition to `:facts` and `:checks`, you can also use `:contents`. Suppose you
           (fact....))
 ```
 
+That is equivalent to this:
+
+```clojure
+    (sql/with-connection db 
+       (fact ...)
+       (fact ...)
+       (fact ...))
+```
+
+`:contents` is a remnant of an earlier version of Midje that didn't have nested facts. Better than either of the previous forms is this one:
+
+```clojure
+    (facts "that have something to do with a connection" 
+      (sql/with-connection db 
+         (fact ...)
+         (fact ...)
+         (fact ...)))
+```
+
+It's better than the first because it's clearer what happens and when. It's better than the second because the `with-connection` won't be executed in [[production mode]]. 
+
 You can also use `:contents` in a `background` that applies to the whole file, like this:
 
 ```clojure
     (background (before :contents (...code...)))
+    ;; The rest of the file. *Not* wrapped by the `background` form.
 ```
 
-This is exactly the same thing as executing the code directly, except that the execution doesn't happen if you're in [[production mode]]. 
+I doubt there's any good reason to use this form. If you do, note that *both* `before` and `after` code are executed immediately. (Clojure provides no way to know when the rest of a file is fully loaded, so there's no way for "after" to mean "after all the rest of the code in the namespace".) `around` is similarly nonsensical.
 
 ### Access to lexical scope
 
