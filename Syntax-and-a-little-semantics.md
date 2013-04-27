@@ -66,30 +66,7 @@ It is not an error if a given heading symbol doesn't appear in the fact, nor if 
 
 ## Metadata
 
-Metadata is ( *\<string\>* | *\<name\>* | *\<keyword\>* | *\<map\>* )*.
-
-A **map** is merged onto a compiled fact's metadata. 
-
-A **keyword** `:foo` is equivalent to `{:foo true}`.
-
-A **string** `"foo"` is equivalent to `{:midje/description "foo"}`.
-
-A **symbol** `foo` is equivalent to `{:midje/name (str 'foo)}`.
-
-In addition to `:midje/name` and `:midje/description`, there is other automatic metadata. They're all defined here:
-
-**:midje/description**    
-The fact's outermost doc string, if given. It is the description that is printed when a fact fails.
-
-**:midje/name**     
-The name of the fact. If a symbol is given in the metadata position, the string name of that symbol becomes the `name`. Otherwise, if a doc string is given, it becomes the name. Otherwise, there is no name. (Names are relevant to redefining facts when reloading. See [[the compendium]].
-
-**:midje/file**, **:midje/line**, **midje/namespace**:     
-These identify the source of the fact. The line number is that of the beginning of the fact. The namespace is the symbol name of the enclosing namespace, not the namespace itself.
-
-**:midje/source**: The original source of the fact.
-
-**:midje/guid**: A unique identifier constructed from the body of the fact (excluding metadata). It's used to detect when new fact definition is the same as one that's already been seen.
+... has its own [[page|metadata]]. 
 
 ## Checkables
 
