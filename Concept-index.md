@@ -37,6 +37,7 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * A [[formal-ish description of syntax|syntax and a little semantics]]
     * How facts are [[handled at runtime|the compendium]]
     * Preventing facts from being [[checked at load time|configuration files]]
+    * [[Fact groups|metadata]] allow top-level facts to share *metadata*.
 * **Future facts**: facts that act as "todo" notes
     * [[Example|Facts V2]]
     * [[:visible-future configuration option|configuration files]]
@@ -50,10 +51,11 @@ For a tutorial introduction to, and examples of, many concepts, see the [[tutori
     * [[Tolerance to typos|syntax and a little semantics]]
     * [[As containers of key/value pairs|data prerequisites]]
 * **Metadata** (on facts)
-    * [[Syntax|syntax and a little semantics]]
-    * [[Automatically defined metadata|syntax and a little semantics]]
+    * [[Syntax|metadata]]
+    * [[Automatically defined metadata|metadata]]
     * [[Filtering facts|using metadata to filter facts]]
     * [[Repl functions to fetch fact metadata|The Compendium]]
+    * [[Fact groups|metadata]] allow top-level facts to share metadata.
 * **Output**
     * Verbosity [[print levels]]
     * [[Colorizing]]
