@@ -78,7 +78,7 @@ Here are examples of `:midje/description` and `:midje/name`:
   ...)
 ```
 
-### Fact nesting
+### Fact nesting and fact groups
 
 With the exception of the `:midje/description` (which is used to compose failure messages), metadata in interior facts is ignored. You cannot, for example, choose to run only one sub-fact of an outer fact.
 
