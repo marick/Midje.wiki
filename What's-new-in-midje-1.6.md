@@ -10,6 +10,14 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
     (autotest :files "test/midje/t_repl.clj" "src/midje")
     ```
 
+* **JUnix/XML style output** (Joseph Wilk)
+
+    By putting `(change-defaults :emitter 'midje.emission.plugins.junit)` in a config file, 
+    you get the style of XML output traditionally associated with JUnit. It's supported by various
+    continuous integration servers. 
+
+    Output doesn't go to the screen. It's put in a `report.xml` file in the root of your project.
+
 * **a progress-meter style of reporting** (Joseph Wilk)
 
     By setting the `:emitter` config option to `'midje.emission.plugins.progress`, you get "dot style" 
