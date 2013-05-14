@@ -12,7 +12,14 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
 * **JUnix/XML style output** (Joseph Wilk)
 
-    By putting `(change-defaults :emitter 'midje.emission.plugins.junit :print-level :print-facts)` in a config file, 
+    By putting:
+
+    ```clojure
+    (change-defaults :emitter 'midje.emission.plugins.junit 
+                     :print-level :print-facts 
+                     :colorize false)
+    ```
+    in a config file, 
     you get the style of XML output traditionally associated with JUnit. It's supported by various
     continuous integration servers. 
 
