@@ -21,6 +21,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Using metadata to filter facts]]
 * [[Print levels]]: Control verbosity
 * [[Configuration files]]: Control everything
+* [[Using Midje without Leiningen]]
 * [[Colorizing]]: Highlight failing and future facts
 * [[Customizing reporting]]: Making Midje speak such that your continuous build server (for example) understands
 * [[Production mode]]: Preventing Midje code from being compiled into production code
