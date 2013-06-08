@@ -7,9 +7,13 @@ In your source:
 (fact "a core fact" :core)
 (fact "metadata map" {:priority 5})
 
+(fact :slow      ; all enclosed facts are also slow
+  (fact ...)
+  (fact ...))
+
 (fact-group :slow ; all enclosed facts have metadata `:slow`.
-   (fact ...)
-   (fact ...))
+  (fact ...)      ; but they can still be run independently
+  (fact ...))
 ```
 
 In the repl:
