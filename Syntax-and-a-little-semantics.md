@@ -64,9 +64,9 @@ It is not an error if a given heading symbol doesn't appear in the fact, nor if 
   2)
 ```
 
-## Metadata
+## Metadata and fact groups
 
-... has its own [[page|metadata]]. 
+... have their own [[page|metadata]]. 
 
 ## Checkables
 
