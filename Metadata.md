@@ -6,6 +6,10 @@ In your source:
 (fact :slow ...) ; Runs slowly
 (fact "a core fact" :core)
 (fact "metadata map" {:priority 5})
+
+(fact-group :slow ; all enclosed facts have metadata `:slow`.
+   (fact ...)
+   (fact ...))
 ```
 
 In the repl:
