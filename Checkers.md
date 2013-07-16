@@ -40,7 +40,7 @@ Midje predefines some checkers that are particularly useful on the right-hand si
 
 * **(exactly** *fn* **)**
 
-  `(fact (make-function-with-goedel-number 3) => (exactly odd?)`
+  `(fact (make-function-with-goedel-number 3) => (exactly odd?))`
 
   Use `exactly` when you want to talk about a particular function as a value, rather than applying it as a checker.
 
