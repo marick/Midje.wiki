@@ -1,8 +1,8 @@
 `clojure-jump-to-file` lets you put your cursor on a line that contains a filename/line-number, press a single keystroke, and jump to that line in that file. Also, you can navigate between source and corresponding test files via C-c C-t.
 
-[Video](http://www.youtube.com/watch?v=EA7zjWNoB0I)
+[First feature](http://www.youtube.com/watch?v=EA7zjWNoB0I)
 and
-[Video](https://vimeo.com/70406441)
+[Second feature](https://vimeo.com/70406441)
 
 The magic keypress is C-h j.
 
