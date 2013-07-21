@@ -25,6 +25,10 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
     Output doesn't go to the screen. It's put in a `report.xml` file in the root of your project.
 
+* **TAP output** (Giorgio Valoti)
+
+    [Description TBD - in alpha3]
+
 * **a progress-meter style of reporting** (Joseph Wilk)
 
     By setting the `:emitter` config option to `'midje.emission.plugins.progress`, you get "dot style" 
@@ -66,3 +70,9 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
     (change-defaults :colorize false)
     (change-defaults :colorize reverse)
     ```
+
+* **Colorizing works in nrepl** (Colin Jones)
+
+    [TBD - in alpha 3]
+
+* **A variety of improvements around error-reporting and autotest**
