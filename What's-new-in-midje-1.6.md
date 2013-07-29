@@ -84,4 +84,4 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
 * **Autotest works in nrepl** (Colin Jones)
 
-* **A variety of improvements around error-reporting and autotest**
+* **A variety of improvements around error reporting and autotest**
