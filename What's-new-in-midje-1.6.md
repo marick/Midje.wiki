@@ -27,7 +27,16 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
 * **TAP output** (Giorgio Valoti)
 
-    [Description TBD - in alpha3]
+    By putting:
+
+    ```clojure
+    (change-defaults :emitter 'midje.emission.plugins.tap 
+                     :print-level :print-facts 
+                     :colorize false)
+    ```
+    in a config file, 
+    you get [[TAP|http://en.wikipedia.org/wiki/Test_Anything_Protocol]]-format output. In contrast to 
+    the JUnit format, output goes to standard out. (Which is better?)
 
 * **a progress-meter style of reporting** (Joseph Wilk)
 
