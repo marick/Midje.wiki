@@ -82,6 +82,6 @@ Midje 1.6 is currently being developed. See [the main page](http://github.com/ma
 
 * **Colorizing works in nrepl** (Colin Jones)
 
-    [TBD - in alpha 3]
+* **Autotest works in nrepl** (Colin Jones)
 
 * **A variety of improvements around error-reporting and autotest**
