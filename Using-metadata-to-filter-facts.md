@@ -2,7 +2,7 @@ You can control which facts are checked using the [[repl tools|the compendium]] 
 
 ## Metadata
 
-You can find a complete description of metadata [[elsewhere|syntax and a little semantics]]. This page describes only the parts relevant to filtering facts.
+You can find a complete description of metadata [[elsewhere|metadata]]. This page describes only the parts relevant to filtering facts.
 
 Metadata is a map stored in the usual way, so you can use `meta` to fetch it:
 
