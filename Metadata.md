@@ -36,7 +36,7 @@ With `lein repl`:
 
 ### Defining metadata
 
-Metadata is ( *\<string\>* | *\<name\>* | *\<keyword\>* | *\<map\>* )*.
+Metadata lies between a fact symbol (`fact`, `facts`, `future-fact`, `fact-group`, etc.) and the first non-metadata form. Metadata forms match ( *\<string\>* | *\<name\>* | *\<keyword\>* | *\<map\>* )*.
 
 A **map** is merged onto a compiled fact's metadata. 
 
@@ -46,18 +46,7 @@ A **string** `"foo"` is equivalent to `{:midje/description "foo"}`.
 
 A **symbol** `foo` is equivalent to `{:midje/name "foo")}`.
 
-Note that metadata is auto-quoted. In the following, neither the name nor the map value need be quoted:
-
-```clojure
-user=> (fact fred-fact {:key value})
-true
-user=> (:key (meta (last-fact-checked)))
-"fred-fact"
-user=> (:key (meta (last-fact-checked)))
-value
-```
-
-In addition to `:midje/name` and `:midje/description`, there is other automatic metadata. They're all defined here:
+You can put any metadata you like on a fact. Certain keys are special:
 
 **:midje/description**    
 The fact's outermost doc string, if given. It is the description that is printed when a fact fails.
@@ -84,6 +73,49 @@ Here are examples of `:midje/description` and `:midje/name`:
 ;; The string "cons" is the name. "Cons tests" is the description.
 (fact "Cons tests" cons 
   ...)
+```
+
+### Quoting and metadata
+
+All variants of metadata declarations follow Clojure's normal quoting rules, *except* that the symbol name is auto-quoted: 
+
+```clojure
+user=> (fact fred-fact 1 => 1)
+true
+```
+
+(Note: in Midje 1.5.X, metadata described in a map was also autoquoted. That was a bad idea, and it's been undone in Midje 1.6. To see why it was a bad idea, read on.)
+
+Because of this, you cannot use the ordinary syntax to generate facts with computed descriptions or names. That is:
+
+```clojure
+(doseq [name ["check it" "double check it" "*triple* check it"]]
+  (fact name 1 => 2))
+```
+
+... will *not* generate three facts with three different descriptions. It will first create a fact named `name`. It will then process another fact declaration with an identical name. Midje considers that a redefinition (as with reloading a file of facts in the repl), and so it replaces the previous definition. The same happens with the third iteration. The end result is a single fact named `name`.
+
+To get the desired effect, define `:midje/description` in a map:
+
+```clojure
+(doseq [name ["check it" "double check it" "*triple* check it"]]
+  (fact {:midje/description name} 1 => 2))
+```
+
+That produces this output:
+
+```
+FAIL "check it" at (NO_SOURCE_FILE:3)
+    Expected: 2
+      Actual: 1
+
+FAIL "double check it" at (NO_SOURCE_FILE:3)
+    Expected: 2
+      Actual: 1
+
+FAIL "*triple* check it" at (NO_SOURCE_FILE:3)
+    Expected: 2
+      Actual: 1
 ```
 
 ### Fact nesting and fact groups
@@ -129,4 +161,3 @@ Tabular facts can take metadata. It can be placed either after the `tabular` tok
      1      2     3
      2      2     4)
 ```
-
