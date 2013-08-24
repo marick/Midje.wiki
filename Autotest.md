@@ -13,14 +13,14 @@ File `t_a.clj` tests `a.clj`, and `t_b.clj` tests `b.clj`. It also happens that 
 Midje supports autotesting via the repl's `autotest` command and `lein midje`. Here's how you track the default directories:
 
 ```plain
-user=> (autotest)
+user=> (midje.repl/autotest)
 % lein midje :autotest
 ```
 
 If you're working on a source file and its fact file, track the containing directories:
 
 ```text
-user=> (autotest :dirs "test/subdir" "src/subdir") ; You can use `:dir` instead.
+user=> (midje.repl/autotest :dirs "test/subdir" "src/subdir") ; You can use `:dir` instead.
 % lein midje :autotest test/subdir src/subdir
 ```
 
@@ -29,7 +29,7 @@ At the moment, you can't track particular files within a directory: it's all or 
 Autotest supports [[filtering with metadata|using metadata to filter facts]]:
 
 ```plain
-user=> (autotest :filter :core (complement :slow))
+user=> (midje.repl/autotest :filter :core (complement :slow))
 % lein midje :autotest :filter core -slow
 ```
 
@@ -39,7 +39,7 @@ By default, autotesting checks for changes twice each second. That can't be chan
 
 
 ```clojure
-user=> (autotest :interval 1000)
+user=> (midje.repl/autotest :interval 1000)
 ```
 
 Since intervals are measured in milliseconds, that checks once per second.
