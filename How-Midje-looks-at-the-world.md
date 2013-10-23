@@ -64,7 +64,7 @@ While that's true, we might want to document the relationship between `f` and `g
 
 ```clojure
 (fact "f returns whatever g returns"
-  (f 1) => 1)
+  (f 1) => 1
   (provided 
     (g 1) => 1))
 ```
@@ -77,7 +77,7 @@ A reader might find the fact clearer if it were written like this:
 
 ```clojure
 (fact "f returns whatever g returns"
-  (f ..whatever..) => ..result..)
+  (f ..whatever..) => ..result..
   (provided 
     (g ..whatever..) => ..result..))
 ```
