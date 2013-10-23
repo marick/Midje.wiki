@@ -32,7 +32,7 @@ Note the somewhat peculiar syntax. The `provided` form *follows* the [[checkable
 Checking this fact will fail because it predicted a triplet but the actual value was `nil`:
 
 ```clojure
-FAIL "test and source paths are returned, tests first" at (prerequisites__checkable_specific.clj:15)
+FAIL "test and source paths are returned, tests first" at (prerequisites__the_basics.clj:15)
     Expected: ["test1" "test2" "source1"]
       Actual: nil
 false
@@ -41,7 +41,7 @@ false
 However, it also fails because the prerequisite function was never called:
 
 ```clojure
-FAIL at (prerequisites__checkable_specific.clj:17)
+FAIL at (prerequisites__the_basics.clj:17)
 These calls were not made the right number of times:
     (read-project-file) [expected at least once, actually never called]
 ```
@@ -78,10 +78,10 @@ Notice that I've defined something new about the not-yet-implemented `read-proje
 When this fact is checked, the result is this:
 
 ```clojure
-FAIL "fetch-project-paths" at (prerequisites__checkable_specific.clj:20)
+FAIL "fetch-project-paths" at (prerequisites__the_basics.clj:20)
     Expected: ["test"]
       Actual: java.lang.Error: boom!
-              as_documentation...(prerequisites__checkable_specific.clj:14)
+              as_documentation...(prerequisites__the_basics.clj:14)
 ```
 
 Now we can fix the code:
@@ -156,7 +156,7 @@ Here, then, is a fact that both checks the requirement and ensures our code won'
 
 **Exercises**: 
 
-1. Unlikely as it may seem to you, class warrior that you are, a [legacy admission](http://collegeapps.about.com/od/theartofgettingaccepted/f/legacy-admissions.htm) might have the work ethic to get good marks, ones leading to, say, a GPA of 4.7. Our [thumb-on-the-scale](http://www.usingenglish.com/forum/english-idioms-sayings/67998-thumb-scale.html) computation would produce a GPA of 5.2, which is higher than the maximum possible. Update the fact to make 5.0 the maximum result of the `gpa` function. Improve the existing [implementation](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__checkable_specific.clj).
+1. Unlikely as it may seem to you, class warrior that you are, a [legacy admission](http://collegeapps.about.com/od/theartofgettingaccepted/f/legacy-admissions.htm) might have the work ethic to get good marks, ones leading to, say, a GPA of 4.7. Our [thumb-on-the-scale](http://www.usingenglish.com/forum/english-idioms-sayings/67998-thumb-scale.html) computation would produce a GPA of 5.2, which is higher than the maximum possible. Update the fact to make 5.0 the maximum result of the `gpa` function. Improve the existing [implementation](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__the_basics.clj).
 
 2. You might have found updating the fact somewhat annoying or tedious. There's an old saying: if the testing is hard, the problem is probably in your design. In this case, I think it's a problem that `gpa` smooshes two responsibilities together: that of making a fair GPA calculation, and that of cheating in some cases. Split the existing fact into two parts: one that describes fair calculations done by `fair-gpa`, and one that describes how `gpa` uses `fair-gpa`. The second fact should use a `..coursework..` metaconstant.
 
