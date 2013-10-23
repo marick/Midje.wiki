@@ -1,4 +1,4 @@
-[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__checkable_specific.clj)
+[Executable examples](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites__the_basics.clj)
 
 Here is an example of using a prerequisite in the development of a function that combines the `:test-paths` and `:source-paths` keys in a Leiningen project file. We know we'll eventually have to read the project file, but let's defer worrying about that. Instead, we simply declare there'll someday be a function named `read-project-file`:
 
