@@ -40,7 +40,7 @@ The meaning of a tabular fact with *n* rows is that of one outer-level fact with
   (fact "doc string" (+ ?a ?b) => ?c)
   ?a ?b ?c
   1  2  3
-  8  9  17))
+  8  9  17)
 ```
 
 That is equivalent to the following nested facts:
@@ -61,7 +61,7 @@ It is not an error if a given heading symbol doesn't appear in the fact, nor if 
       1  2
       2  1))
   ?c
-  2)
+  3)
 ```
 
 ## Metadata and fact groups
