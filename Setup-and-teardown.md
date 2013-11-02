@@ -38,7 +38,7 @@ To have multiple forms, you'll have to use `do`:
 
 ```clojure
 (with-state-changes [(before :facts (do (println "Before code")
-                                        (reset! state inc)))])
+                                        (reset! state inc)))]
    (fact...))
 ```
 
