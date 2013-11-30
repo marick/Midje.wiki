@@ -1,4 +1,4 @@
-Sometimes it's convenient to illustrate a fact with a table of values. For example, [Conway's Life](http://en.wikipedia.org/wiki/Conway%27s_Game_of_Life#Rules) has rules for when cells are born, stay alive, or die. They look nice expressed as a table:
+Sometimes it's convenient to illustrate a fact with a table of values. For example, [Conway's Game of Life](http://en.wikipedia.org/wiki/Conway%27s_Game_of_Life#Rules) has rules for when cells are born, stay alive, or die. They look nice expressed as a table:
 
 ```clojure
      (tabular
