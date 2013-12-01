@@ -23,6 +23,8 @@
 
     Output doesn't go to the screen. It's put in a `report.xml` file in the root of your project.
 
+    There are still glitches around Junit output. See the [issues](https://github.com/marick/Midje/issues?state=open). 
+
 * **TAP output** (Giorgio Valoti)
 
     By putting:
