@@ -1,4 +1,3 @@
-
 * **autotest can take file arguments** (Joseph Wilk)
 
     The `:dirs` option is deprecated, replaced by `:files` or `:file`. The arguments
@@ -79,8 +78,8 @@
     (change-defaults :colorize reverse)
     ```
 
-* **Colorizing works in nrepl** (Colin Jones)
+* **Colorizing works in nrepl and cider** (Colin Jones, Bozhidar Batsov)
 
-* **Autotest works in nrepl** (Colin Jones)
+* **Autotest works in nrepl and cider** (Colin Jones)
 
 * **A variety of improvements around error reporting and autotest**
