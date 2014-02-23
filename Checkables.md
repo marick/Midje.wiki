@@ -26,7 +26,7 @@ most important cases are:
     (re-find #"foo+" (f)) => truthy
     ```
 
-    (`truthy` is a [[checker]] that succeeds when
+    (`truthy` is a [[checker|Checkers]] that succeeds when
     given any value that Clojure counts as true.)
 
 `=>` is not the only kind of arrow. Other arrows behave differently. The most important is `=not=>` or `=deny=>`. The check succeeds only if extended equality does
