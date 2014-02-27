@@ -8,7 +8,7 @@
     (autotest :files "test/midje/t_repl.clj" "src/midje")
     ```
 
-* **JUnix/XML style output** (Joseph Wilk)
+* **JUnit/XML style output** (Joseph Wilk)
 
     By putting:
 
