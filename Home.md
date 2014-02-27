@@ -51,6 +51,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 ## Videos
 * [[An introduction to Midje for clojure.test users|http://www.youtube.com/watch?v=a7YtkcIiLGI]]
 * An [[example|http://www.vimeo.com/19404746]] showing [[top-down testing]] using [[metaconstants]] ([[alternate download|https://github.com/marick/Midje-videos/raw/master/robozzle.mov]])
+* [[A termcast about Testing with clojure.test and Midje|http://offcode.blogspot.hu/2014/02/testing-with-clojuretest-and-midje.html]]
 * [[An Emacs minor mode for Midje|http://www.youtube.com/watch?v=HK2HG9U3anA]]
 * [[Emacs code to jump to a particular location in a Clojure file|http://www.youtube.com/watch?v=EA7zjWNoB0I]]
 
