@@ -11,11 +11,11 @@ We've known about this style of design for [a zillion years](http://en.wikipedia
 As an example, suppose I were working on a program to decide for me what movie to watch this weekend. Some of my program's rating should depend on those of my favorite critics, but I also want to bump the rating up a bit if the movie has one of my favorite actors in it. Here's a test:
 
 ```clojure
-     (fact
-       (my-rating ...movie...) => (roughly (* 3 1.2))
-       (provided
-         (critics-rating ...movie...) => 3
-         (has-favorite-actor? ...movie...) => true))
+(fact
+  (my-rating ...movie...) => (roughly (* 3 1.2))
+  (provided
+    (critics-rating ...movie...) => 3
+    (has-favorite-actor? ...movie...) => true))
 ```
 
 Here, `...movie...` is a metaconstant. The only way the test restricts the real data is to declare that `critics-rating` and `has-favorite-actor?` must apply to it. 
@@ -23,10 +23,14 @@ Here, `...movie...` is a metaconstant. The only way the test restricts the real 
 Here's an implementation that passes the test:
 
 ```clojure
-     (defn my-rating [movie]
-       (if (has-favorite-actor? movie)
-         (* (critics-rating movie) 1.2)
-         (critics-rating movie)))
+(defn has-favorite-actor? [movie])
+
+(defn critics-rating [movie])
+
+(defn my-rating [movie]
+  (if (has-favorite-actor? movie)
+    (* (critics-rating movie) 1.2)
+    (critics-rating movie)))
 ```
 
 You can see that the metaconstants and the implementation's variables are at the same level of abstraction.
