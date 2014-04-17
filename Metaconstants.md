@@ -15,7 +15,7 @@ As an example, suppose I were working on a program to decide for me what movie t
        (my-rating ...movie...) => (roughly (* 3 1.2))
        (provided
          (critics-rating ...movie...) => 3
-         (has-favorite-actor? ...movie...) => truthy))
+         (has-favorite-actor? ...movie...) => true))
 ```
 
 Here, `...movie...` is a metaconstant. The only way the test restricts the real data is to declare that `critics-rating` and `has-favorite-actor?` must apply to it. 
