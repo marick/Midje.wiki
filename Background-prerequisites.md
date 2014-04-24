@@ -95,12 +95,12 @@ If you have backgrounds that apply to many `facts`, you can use a wrapper macro.
 ``` clojure
       (against-background [(pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true]
        
-        (fact (ready) => truthy
+        (fact (ready) => truthy)
      
         (fact "exceptions"
          (ready) => falsey (provided (pilot-ready) => false)
          (ready) => falsey (provided (copilot-ready) => false)
-         (ready) => falsey (provided (flight-engineer-ready) => false))))
+         (ready) => falsey (provided (flight-engineer-ready) => false)))
 ```
 You can also set a background that applies to the rest of the file:
 
