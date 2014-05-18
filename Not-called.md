@@ -1,3 +1,6 @@
+**This feature no longer exists in modern versions of Midje. Instead, use [[variant prerequisite arrows]].**
+
+
 If you want to check that a function is never called, do this:
 
 
