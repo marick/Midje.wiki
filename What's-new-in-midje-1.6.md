@@ -21,7 +21,7 @@
     you get the style of XML output traditionally associated with JUnit. It's supported by various
     continuous integration servers. 
 
-    Output doesn't go to the screen. It's put in a `report.xml` file in the root of your project.
+    Output doesn't go to the screen. It's put in a `target/surefire-reports/TEST-modulename.xml` file in the root of your project.
 
     There are still glitches around Junit output. See the [issues](https://github.com/marick/Midje/issues?state=open). 
 
