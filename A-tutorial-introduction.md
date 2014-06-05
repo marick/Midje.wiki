@@ -1,4 +1,4 @@
-Add this to your `.lein/profiles.clj` file: 
+Add this to your `~/.lein/profiles.clj` file: 
 
 ```clojure
 {:user {:plugins [[lein-midje "3.0.0"]]}}
