@@ -174,7 +174,7 @@ It works even though `deftest's` macroexpansion actually just shoves its body - 
 
 ### Default prerequisite facts
 
-Since both [[default prerequisite facts|Background-prerequisites] and state wrappers use `background` and `against-background`, they can be mixed:
+Since both [[default prerequisite facts|Background-prerequisites]] and state wrappers use `background` and `against-background`, they can be mixed:
 
 ```clojure
       (background (around :facts (sql/with-connection db ?form))
