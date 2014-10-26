@@ -21,6 +21,26 @@ As you can see, the metadata is a mixture of Midje-generated key/value pairs (th
 
 If a keyword's value is to be `true`, you need only mention the keyword. Otherwise, you provide the key and value in a map.
 
+### Metadata applies only to the top level
+
+Metadata in interior facts is ignored. Consider this: 
+
+```clojure
+(fact "top level"
+  (fact :slow
+  ...))
+```
+
+You can't control whether the inner fact is run with its metadata. A somewhat kludgy workaround for that is `fact-group`:
+
+```clojure
+(fact-group 
+  (fact :slow "top level"
+  ...))
+```
+
+See the [[metadata page|https://github.com/marick/Midje/wiki/Metadata#fact-nesting-and-fact-groups]] for more.
+
 ## Using the repl tools
 
 The [[repl tools]] filter facts according to keyword arguments (other than `:all`) and function arguments. 
@@ -128,4 +148,3 @@ Config files are most useful for complicated filters. Here, for example, is a fi
 ```
 
 If a `:filter` is given on the command line, it takes precedence over a `:fact-filter` in the config file.
-
