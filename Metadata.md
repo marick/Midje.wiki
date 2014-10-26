@@ -29,7 +29,7 @@ In the repl:
 With `lein repl`:
 
 ```bash
-% lein midje :filter core -slow ; select tests that are "core" or not "slow"
+% lein midje :filter core -slow # select tests that are "core" or not "slow"
 ```
 
 ## Details
