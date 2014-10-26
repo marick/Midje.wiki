@@ -84,8 +84,6 @@ user=> (fact fred-fact 1 => 1)
 true
 ```
 
-(Note: in Midje 1.5.X, metadata described in a map was also autoquoted. That was a bad idea, and it's been undone in Midje 1.6. To see why it was a bad idea, read on.)
-
 Because of this, you cannot use the ordinary syntax to generate facts with computed descriptions or names. That is:
 
 ```clojure
