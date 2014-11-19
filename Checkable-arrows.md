@@ -29,7 +29,7 @@
 
 * =future=>
 
-    Acts like a [[future fact]] in that it produces a "WORK TO
+    Acts like [[future facts]] in that it produces a "WORK TO
     DO" message. This is useful when you've got most of the
     claims in a fact working, but have to defer finishing
     one or a few.
