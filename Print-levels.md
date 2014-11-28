@@ -1,5 +1,3 @@
-*Print levels are available in Midje 1.5+*
-
 The verbosity of Midje's output can be controlled in several ways. They all use Midje's *print levels*. The default print level is `:print-normally`. There are levels below it:
 
 * `:print-no-summary` (-1)
