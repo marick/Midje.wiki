@@ -19,7 +19,7 @@ That's annoyingly indirect: you're checking that the function is not being calle
 
 
 ```clojure
-     (defn myfun-uncached [n] (+ 300 n))
+     (defn myfun-uncached [n] (+ 500 n))
      (def myfun (memoize #'myfun-uncached))  ; <= important
      
      (fact "First use causes calculation"
