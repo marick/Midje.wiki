@@ -1,5 +1,7 @@
 Because protocol functions are compiled so they're called by the JVM, not by the Clojure dispatching mechanism, using them in prerequisites requires a little extra work.
 
+Examples of using Midje, protocols, and several namespace can be found at documentation tests [about_defrecord](https://github.com/marick/Midje/tree/master/test/as_documentation/about_defrecord).
+
 ## The short version
 
 * `use` `midje.open-protocols` in addition to `midje.sweet`
