@@ -1,6 +1,6 @@
 Prerequisites can return a different value for each call, or throw an exception.
 
-# Streaming values from impure prerequisites
+## Streaming values from impure prerequisites
 
 Most functions in Clojure programs are "pure": no matter how many times, or when, you call them, they always return the same result. But that's not always true. Consider the `rand` function, which (probably) returns a new random number after each call.
 
@@ -49,3 +49,9 @@ You can ask that a prerequisite throw an exception when it's called:
   (provided
     (f 4) =throws=> (NullPointerException.)))
 ```
+
+## Testing functions that consume streams of values and must also handle exceptions
+
+Consider a function that sends a stream of requests to the network. For each request, it can get back either a value or an exception. It must handle both. How do you test it?
+
+See the [documentation test](https://github.com/marick/Midje/blob/master/test/as_documentation/prerequisites/streaming_with_exceptions.clj).
