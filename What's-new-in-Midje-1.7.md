@@ -1,3 +1,5 @@
+**Support for Clojure 1.3 dropped**
+
 **No warnings under Clojure 1.7** 
 
 **Use of Flare for failure reporting**
