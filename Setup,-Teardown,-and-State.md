@@ -57,14 +57,14 @@ The following defines setup for each fact that follows it in the file. An atom i
 
 ```clojure
      (background (before :facts (reset! my-atom 0))
-                  (around :facts (sql/with-connection db ?form)))
+                 (around :facts (sql/with-connection db ?form)))
 ```
 
 The same can be done to a selected group of facts by wrapping them with `against-background`:
 
 ```clojure
      (against-background [ (before :facts (reset! my-atom 0))
-                              (around :facts (sql/with-connection db ?form))) ]
+                           (around :facts (sql/with-connection db ?form))) ]
          (fact...)
          (fact ....)
 ```
@@ -126,8 +126,9 @@ You can think of all of this as doing a kind of macroexpansion. Consider this se
 
 ```clojure
       (background (around :facts (let [x 1] ?form))
-                   (around :checks (let [y (+ x 2)] ?form)))
-      (fact (+ x y) => 3))
+                  (around :checks (let [y (+ x 2)] ?form)))
+
+      (fact (+ x y) => 3)
 ```
 
 This means the same thing as the following:
@@ -143,7 +144,7 @@ Variables visible *at the point the background is defined* are not visible when 
 
 ```clojure
      (let [x 1]
-        (background (around :fact (reset! my-atom x)))
+        (background (around :fact (reset! my-atom x))))
      ...
      (fact @my-atom => 1)
 ```
@@ -158,7 +159,7 @@ The following works:
 
 ```clojure
       (background (around :facts (sql/with-connection db ?form))
-                   (before :facts (create-country-table) :after (sql/drop-table :countries)))
+                  (before :facts (create-country-table) :after (sql/drop-table :countries)))
 
       (deftest different-types-of-insertion
          (fact "easiest for typing"
