@@ -1,5 +1,3 @@
-*This covers version 3.x+ of `lein midje`, which only runs under Leiningen 2 and Midje 1.5.X+. For information on older versions, use `lein help midje`.*
-
 The basic `lein midje` options were covered in [[lein-midje basics]]. They are:
 
 ```bash
@@ -78,3 +76,35 @@ When there is more than one filter term, facts that match any of them are run. F
 ```
 
 Note that `:filters` is a synonym for `:filter`.
+
+This "match any" interpretation of `:filter` can be confusing in cases like this:
+
+```clojure
+(fact :agent
+  :agent => :failed)
+
+(fact :integration
+  :integration => :failed)
+
+(fact
+  :passes => truthy)
+```
+
+Suppose you want to run only the fact that's neither `:agent` nor `:integration`. The temptation is to do it like this:
+
+```
+% lein midje :filter -integration -agent 
+```
+
+That, however, still runs all three of the tests. The first is run because it's not `:agent`, the second because it's not `:integration`, and the third because it's not either. There's no way to get the behavior you want on the command line. For this, and for more complicated situations, use [[configuration files]]. Put the following in a file like `fast.config`:
+
+```clojure
+(change-defaults :fact-filter #(and (not (:agent %))
+                                    (not (:integration %))))
+```
+
+Then run `lein midje` like this:
+
+```
+$ lein midje :config fast.config
+```
