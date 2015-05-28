@@ -22,7 +22,9 @@ Here is an expression that sets the atom to 0 before every fact in its scope:
   ...)
 ```
 
-In this simpler mechanism, `:facts` is the only keyword that can appear in its spot. Consider it a historical legacy. The older mechanism allowed you to wrap setup and teardown around individual checkables, but I now think it's better to do that by putting each such checkable in its own nested fact. 
+`:facts` could be replaced with `:contents`, in which case the atom would be set to 0 once before all the facts in the scope of the expression.
+
+Consider this a historical legacy. The older mechanism allowed you to wrap setup and teardown around individual checkables, but I now think it's better to do that by putting each such checkable in its own nested fact. 
 
 ### Multiple forms
 
