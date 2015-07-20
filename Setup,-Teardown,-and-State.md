@@ -1,6 +1,6 @@
 ## The short version
 
-Read *thing-wrapped* as `:checks`, `:facts`, or `:contents`. Note these are all keys. They're explained below.
+Read *thing-wrapped* as `:checks`, `:facts`, or `:contents`. Note these are all keywords. They're explained below.
 
 A *wrapper* is one of the following:
 
