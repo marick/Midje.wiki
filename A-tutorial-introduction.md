@@ -77,7 +77,7 @@ Midje follows that tradition by using example-like syntax in its *checkables*:
     (conj (map inc [0 1]) 3) => '(3 1 2)
 ```
 
-Many people find the non-Lispy syntax bizarre. Clojure used to offer an alternate, more conventional syntax:
+Many people find the non-Lispy syntax bizarre. Midje used to offer an alternate, more conventional syntax:
 
 ```clojure
     (expect (conj [1 2] 3) => [1 2 3])
