@@ -75,6 +75,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Syntax and a little semantics]]
     * [[Checkable arrows]]
     * [[Variant prerequisite arrows]]
+* [[Customizing Reporting]]
 * [[Metadata]]
 * [[Lein midje]] 
 * Working in the repl
