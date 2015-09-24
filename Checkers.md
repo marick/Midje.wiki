@@ -60,7 +60,7 @@ Midje predefines some checkers that are particularly useful on the right-hand si
   * The *class* argument names a class. 
   * The *message* argument can be either a string or a regular expression. In the latter case, 
       the rules of [[extended equality]] apply.
-  * The *predicate* is applied to the message to return either a truthy or falsey value.
+  * The *predicate* is applied to the exception object to return either a truthy or falsey value.
   
   If there is more than one argument, all of them must check successfully against the message. 
   None of the arguments are required. There can be at most one *class* argument, but there can be
