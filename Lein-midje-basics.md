@@ -13,7 +13,7 @@ To check everything:
 That checks all facts and clojure.test tests in your project's `:test-paths` *and* `:source-paths`. (Midje users sometimes [[add facts to their source|mixing facts and source code]] as documentation.) You can also name one or more specific namespaces:
 
 ```bash
-% lein implementation.t-line-number-reporting user.checkers.t-collection
+% lein midje implementation.t-line-number-reporting user.checkers.t-collection
 ```
 
 You can also use `*` to abbreviate multiple namespaces:
