@@ -80,6 +80,8 @@ Examples of other features:
 (autotest)
 (autotest :dirs "test/midje/util" "src/midje/util")
 (autotest :filter :core) ; Check only core facts.
+(autotest :filter "can do x y z with constraint a") ; Check facts by their name.
+
 
 (autotest :pause)
 (autotest :resume)
