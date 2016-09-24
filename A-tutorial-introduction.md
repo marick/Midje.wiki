@@ -12,7 +12,17 @@ Then find the temporary directory of your choice and type this:
 
 Lein-midje will produce a conventional directory structure containing sample test and source files:
 
-![Test and source directories](https://raw.github.com/marick/midje-clojure-test-tutorial/master/images/plain/lein-midje-directory.png)
+```
+.
+├── project.clj
+├── README.md
+├── src
+│   └── quux
+│       └── core.clj
+└── test
+    └── quux
+        └── core_test.clj
+```
 
 Midje lets you intermingle tests and source in the same file, but we'll stick with the traditional separation in this tutorial.
 
@@ -28,7 +38,7 @@ The project.clj file contains Midje itself as a development dependency:
 For historical reasons, the main namespace for Midje is oddly named:
 
 ```clojure
-(ns quux.t-core
+(ns quux.core-test
   (:use midje.sweet)               ;; <<==
   (:require [quux.core :as core]))
 ```
