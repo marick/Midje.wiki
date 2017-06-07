@@ -82,13 +82,19 @@ A provided form is **(provided** *\<prediction\>** **)**.
 
 The body of a provided form contains checkable forms (and only checkable forms). The interpretation of those forms is [[different|the idea behind top-down development]], though. Rather than a checkable claim that some concrete calculation will produce a result matching a predefined right-hand side, a `provided` form claims that some function call matching the left-hand side will be made. (And, when that happens, the right-hand side provides a return value for the call.)
 
-A provided form must immediately follow a checkable. The following, for example, is incorrect:
+A provided form must immediately follow a checkable. The following facts, for example, are incorrect:
 
 ```clojure
 (fact 
   (do (f 1 1) => 2)
   (provided
      (g 1) => 2))
+
+(fact 
+  (f 1 1) => 2
+  (let []
+    (provided
+       (g 1) => 2)))
 ```
 
 Within a provided form, one override is useful: **:times** *\<clojure form\>*. The value of the clojure form describes how often the function will be called with the described arguments. (The default is one or more times.) Here's an example:
