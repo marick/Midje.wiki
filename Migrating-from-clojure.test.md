@@ -57,3 +57,29 @@ If you use Leiningen, install [[the leiningen plugin|https://github.com/marick/l
 Notice that both kinds of tests are run, and that summary results are reported correctly for both.
 
 I don't recommend rewriting existing tests unless you are already changing them for some other reason.
+
+## Adapting setup and teardown logic
+
+If existing clojure.test tests make use of setup/teardown logic (for instance, via [use-fixtures](https://clojure.github.io/clojure/clojure.test-api.html#clojure.test/use-fixtures)), then this logic can also be migrated to midje using `with-state-changes` as described in [Setup and teardown](https://github.com/marick/Midje/wiki/Setup-and-teardown).
+
+For example:
+```clojure
+(def person (atom nil))
+(defn create-state [] (reset! person "bill"))
+(defn destroy-state [] (reset! person nil))
+
+(defn my-test-fixture [f]
+  (create-state)
+  (f)
+  (destroy-state))
+
+(use-fixtures :each my-test-fixture)
+
+(deftest person-is-named-bill
+  (is (= "bill" @person)))
+
+;; can be adapted to Midje using `with-state-changes`:
+(with-state-changes [(before :facts (create-state))
+                     (after :facts (destroy-state))]
+  (fact @person => "bill"))
+```
