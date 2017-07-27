@@ -13,7 +13,7 @@ The simple way to run `lein midje` is like this:
 That checks all facts and tests in your project's `:test-paths` *and* `:source-paths`. (Midje users sometimes add facts to their source as documentation.) You can also name one or more specific namespaces:
 
 ```bash
-% lein behaviors.t-line-number-reporting midje.checkers.t-collection
+% lein midje behaviors.t-line-number-reporting midje.checkers.t-collection
 ```
 
 You can also use `*` to abbreviate multiple namespaces:
