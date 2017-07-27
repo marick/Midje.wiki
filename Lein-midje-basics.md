@@ -18,7 +18,7 @@ That checks all facts and clojure.test tests in your project's `:test-paths` *an
 
 You can also use `*` to abbreviate multiple namespaces:
 
-```bash`
+```bash
 % lein midje implementation.emission.*
 ```
 
