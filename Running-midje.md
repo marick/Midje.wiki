@@ -21,7 +21,7 @@ That checks all facts and tests in your project's `:test-paths` *and* `:source-p
 
 You can also use `*` to abbreviate multiple namespaces:
 
-```bash`
+```bash
 % lein midje midje.emission.*
 ```
 
