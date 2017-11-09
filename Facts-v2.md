@@ -130,7 +130,7 @@ Generative tests that use facts can created using the `for-all` construct (added
 
 The form has three parts: the symbol `for-all` (and optional description and options map), the binding vector where symbols are bound to example values generated from the generators, and the body, which should contain one or more `fact` expressions.
 
-[[More info here|Generative-testing-with-'for-all']]
+[[More info here|Generative testing with for all]]
 
 ### Fact metadata
 
