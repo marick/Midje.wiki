@@ -122,8 +122,10 @@ Generative tests that use facts can created using the `for-all` construct (added
   {:max-size 10
    :num-tests 15
    :seed 1510160943861}
-  (fact 
-    (my-keys str-map) => (every? string?)))
+  (fact "extracted keys are strings"
+    (my-keys str-map) => (every? string?))
+  (fact "my-keys matches keys behavior"
+    (my-keys str-map) => (keys str-map)))
 ```
 
 That form has three parts: the symbol `for-all` (and optional description and options map), the binding vector where symbols are bound to example values generated from the generators, and the body, which should contain one or more `fact` expressions.
