@@ -19,7 +19,7 @@ Generative testing is a very useful and quick way to test code behavior.
 
 This unfortunately requires importing several namespaces, making specific api calls, and doesn't show failure messages for shrunken data.
 
-So to make it easier to write generative tests in Midje, the `for-all` was included as of `1.9.0-alpha11`:
+So to make it easier to write generative tests in Midje, the `for-all` form was included as of `1.9.0-alpha11`:
 
 ```clojure
 (require  '[clojure.test.check.generators :as gen])
