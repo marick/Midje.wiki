@@ -108,6 +108,28 @@ While that's not wildly efficient, it allows much of the power of macroexpansion
 
 The hedging above ("something like this form") is because failure messages provide more information about what substitution was made than a simple expansion would.
 
+### Generative facts
+
+Generative tests that use facts can created using the `for-all` construct (added in `1.9.0-alpha11`)
+
+```clojure
+(require  '[clojure.test.check.generators :as gen])
+
+(defn my-keys [a-map] (map second a-map))
+
+(for-all 
+  [str-map (gen/map gen/keyword gen/string)]
+  {:max-size 10
+   :num-tests 15
+   :seed 1510160943861}
+  (fact 
+    (my-keys str-map) => (every? string?)))
+```
+
+That form has three parts: the symbol `for-all` (and optional description and options map), the binding vector where symbols are bound to example values generated from the generators, and the body, which should contain one or more `fact` expressions.
+
+[[More info here|Generative-testing-with-'for-all']]
+
 ### Fact metadata
 
 Facts can have metadata. It's described completely in [[syntax and a little semantics]]. As an example, though, here's metadata tagging a slow test:
