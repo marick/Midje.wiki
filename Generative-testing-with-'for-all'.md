@@ -56,6 +56,8 @@ The number of runs, size of generated values, and the randomness seed can be con
   {:max-size 10
    :num-tests 15
    :seed 1510160943861}
-  (fact 
-    (my-keys str-map) => (every? string?)))
+  (fact "extracted keys are strings"
+    (my-keys str-map) => (every? string?))
+  (fact "my-keys matches keys behavior"
+    (my-keys str-map) => (keys str-map)))
 ```
