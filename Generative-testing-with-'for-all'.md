@@ -30,10 +30,11 @@ So to make it easier to write generative tests in Midje, the `for-all` was inclu
 (for-all
   [positive-num gen/s-pos-int
    int          gen/int]
+  (fact (+ positive-num int) => integer?)
   (fact (+ positive-num int) => pos?))
 ```
 ```
-FAIL at (example.clj:4)
+FAIL at (example.clj:5)
 Actual result did not agree with the checking function.
 Actual result:
 0
@@ -45,6 +46,8 @@ quick-check seed:
 quick-check shrunken failing values:
 {int -1 positive-num 1}
 ```
+
+The `for-all` form has three parts: the symbol for-all (and optional description and options map), the binding vector where symbols are bound to example values generated from the generators, and the body, which should contain one or more fact expressions.
 
 ## quick-check options
 The number of runs, size of generated values, and the randomness seed can be configured within `for-all` by passing in an optional configuration map with the keys `:num-tests`, `:max-size`, and `:seed`:
