@@ -29,7 +29,7 @@ Many of the examples in the following pages (and some others besides) can be fou
 * [[Setup and teardown]]
 * [[Future facts]]: "Commenting out" facts in a way that prevents you from forgetting about them
 * [[Tabular facts]]: Shorthand for checking multiple sets of values
-* [[for-all facts|Generative-testing-with-'for-all']]: Generative testing powered by `clojure.test.check/quick-check`
+* [[for-all facts|Generative testing with for all]]: Generative testing powered by `clojure.test.check/quick-check`
 * [[Chatty checkers]]: Checkers that explain more about a failure
 * [[Testing private functions|Private functions]]
 * More about [[lein-midje]] 
