@@ -123,7 +123,7 @@ Generative tests that use facts can created using the `for-all` construct (added
    :num-tests 15
    :seed 1510160943861}
   (fact "extracted keys are strings"
-    (my-keys str-map) => (every? string?))
+    (my-keys str-map) => (has every? string?))
   (fact "my-keys matches keys behavior"
     (my-keys str-map) => (keys str-map)))
 ```
