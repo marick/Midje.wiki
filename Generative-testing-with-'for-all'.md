@@ -30,11 +30,13 @@ So to make it easier to write generative tests in Midje, the `for-all` was inclu
 (for-all
   [positive-num gen/s-pos-int
    int          gen/int]
-  (fact (+ positive-num int) => integer?)
-  (fact (+ positive-num int) => pos?))
+  (fact "An integer added to a positive number is always a number?"
+    (+ positive-num int) => integer?)
+  (fact "An integer added to a positive number is always positive?"
+    (+ positive-num int) => pos?))
 ```
 ```
-FAIL at (example.clj:5)
+FAIL "An integer added to a positive number is always positive?" at (example.clj:6)
 Actual result did not agree with the checking function.
 Actual result:
 0
@@ -60,7 +62,7 @@ The number of runs, size of generated values, and the randomness seed can be con
    :num-tests 15
    :seed 1510160943861}
   (fact "extracted keys are strings"
-    (my-keys str-map) => (every? string?))
+    (my-keys str-map) => (has every? string?))
   (fact "my-keys matches keys behavior"
     (my-keys str-map) => (keys str-map)))
 ```
