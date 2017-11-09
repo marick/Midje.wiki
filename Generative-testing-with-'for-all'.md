@@ -45,3 +45,17 @@ quick-check seed:
 quick-check shrunken failing values:
 {int -1 positive-num 1}
 ```
+
+## quick-check options
+The number of runs, size of generated values, and the randomness seed can be configured within `for-all` by passing in an optional configuration map with the keys `:num-tests`, `:max-size`, and `:seed`:
+
+```clojure
+(defn my-keys [a-map] (map second a-map))
+(for-all 
+  [str-map (gen/map gen/keyword gen/string)]
+  {:max-size 10
+   :num-tests 15
+   :seed 1510160943861}
+  (fact 
+    (my-keys str-map) => (every? string?)))
+```
