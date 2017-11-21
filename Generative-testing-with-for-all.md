@@ -22,8 +22,9 @@ This unfortunately requires importing several namespaces, making specific api ca
 So to make it easier to write generative tests in Midje, the `for-all` form was included as of `1.9.0-alpha11`:
 
 ```clojure
-(require  '[clojure.test.check.generators :as gen])
+(require '[clojure.test.check.generators :as gen])
 (use 'midje.repl)
+(require '[midje.experimental :refer [for-all]])
 ```
 
 ```clojure
