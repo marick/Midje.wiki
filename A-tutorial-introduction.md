@@ -1,7 +1,7 @@
 Add this to your `~/.lein/profiles.clj` file: 
 
 ```clojure
-{:user {:plugins [[lein-midje "3.1.3"]]}}
+{:user {:plugins [[lein-midje "3.2.1"]]}}
 ```
 
 Then find the temporary directory of your choice and type this:
