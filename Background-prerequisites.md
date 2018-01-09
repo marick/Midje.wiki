@@ -1,6 +1,6 @@
 Background prerequisites are a way of describing default prerequisites so that you don't have to repeat them.
 
-##The short version##
+## The short version
 
 ``` clojure
      (fact
@@ -16,7 +16,7 @@ Background prerequisites are a way of describing default prerequisites so that y
      (background (f 1) => 2) ; applies to the rest of the file.
      (fact ...)
 ```
-##Details##
+## Details
 
 Here's a silly little function to illustrate the idea:
 
@@ -109,6 +109,6 @@ You can also set a background that applies to the rest of the file:
           (pilot-ready) => true, (copilot-ready) => true, (flight-engineer-ready) => true)
         (fact ...)
 ```
-##clojure.test##
+## `clojure.test`
 
 If you use `deftest` to wrap facts, define the background within the `deftest`. 
