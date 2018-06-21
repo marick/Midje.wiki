@@ -9,7 +9,7 @@ Run `(doc midje)` for Midje usage.
 Run `(doc midje-repl)` for descriptions of Midje repl functions.
 ```
 
-Notice that Midje provides summary documentation. For example, `(doc midje)` is an index to several Midje topics, such as `(doc checkers)`, which reminds you of the names of all the different Midje [[checkers]].
+Notice that Midje provides summary documentation. For example, `(doc midje)` is an index to several Midje topics, such as `(doc midje-checkers)`, which reminds you of the names of all the different Midje [[checkers]].
 
 There are several ways to use the repl. Here they are in descending order of convenience (in my opinion): *(Note: only the last of these works prior to Midje 1.5.)*
 
