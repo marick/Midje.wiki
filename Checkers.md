@@ -50,11 +50,22 @@ Midje predefines some checkers that are particularly useful on the right-hand si
 
 <a name="throws"></a>
 * **(throws** *class* *message* *predicate* **)**
+```clojure
+;; check exception class
+(fact (explosion) => (throws Exception))
 
-   `(fact (explosion) => (throws Exception))`    
-   `(fact (explosion) => (throws Exception "boom!"))`     
-   `(fact (explosion) => (throws trace-of-c4?))`    
-   `(fact (explosion) => (throws #"boom" #"bang" #"smash"))`
+;; check exception class and message
+(fact (explosion) => (throws Exception "boom!"))
+
+;; check exception satisfies predicate
+(fact (explosion) => (throws trace-of-c4?))
+
+;; check exception class and that it satisfies predicate
+(fact (explosion) => (throws ExceptionInfo trace-of-c4?))
+
+;; check with multiple predicates
+(fact (explosion) => (throws #"boom" #"bang" #"smash"))
+```
 
   Use `throws` when you expect the function to raise an exception. 
   * The *class* argument names a class. 
