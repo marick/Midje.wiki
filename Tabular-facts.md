@@ -79,7 +79,7 @@ Doc strings (and other [[metadata]]) can be put with either the `tabular` or the
 
 ## Explicit syntax
 
-There are cases where Midje cannot distinguish between the header and body of a `tabular`. In these cases you will get 
+There are cases where Midje cannot distinguish between the header and body of a `tabular`. In these cases your test may mix values between columns. 
 
 As of Midje `1.9.3-alpha2` you can explicitly delineate between the header and body by using square brackets i.e. `[`/`]`.
 
