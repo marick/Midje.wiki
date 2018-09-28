@@ -76,3 +76,24 @@ Doc strings (and other [[metadata]]) can be put with either the `tabular` or the
       ?int
       1)
 ```
+
+## Explicit syntax
+
+There are cases where Midje cannot distinguish between the header and body of a `tabular`. In these cases you will get 
+
+As of Midje `1.9.3-alpha2` you can explicitly delineate between the header and body by using square brackets i.e. `[`/`]`.
+
+```clojure
+(fact "explicit syntax for the tabular header, to deal with `aa` being unbound during macro expansion time"
+  (let [aa  2
+        aaa 3]
+    (tabular
+      (fact (?f ?x) => ?res)
+      [?x     ?f      ?res] ;; <- note the use of `[` and `]`
+      aa     inc     3
+      aaa    inc     4)))
+```
+
+Without the explicit square brackets you would see an error where `aa` is used in the place of `?f` instead of `?x`
+
+It is advised that you adhere to this syntax if you are on `1.9.3` or above, since it will prevent this bug from popping up.
