@@ -13,3 +13,11 @@ In the absence of a `project.clj` file, the simplest way to satisfy (1) is to pu
 ```
 
 Classpath-setting is more tool-dependent. I hope that people who use common tools (like [Immutant](http://immutant.org)) will add notes to this page.
+
+## Clojure CLI
+
+Midje can be run via [Clojure CLI tools](https://clojure.org/guides/getting_started#_clojure_installer_and_cli_tools) with a one liner:
+
+```sh
+clj -e "(require 'midje.repl) (-> (midje.repl/load-facts) :failures (min 255) (System/exit))"
+```
