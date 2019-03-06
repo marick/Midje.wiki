@@ -50,7 +50,7 @@ Generally speaking, functions don't stand alone. A function we write will use ot
 
 ```clojure
 (defn g [n] n)
-(defn f [n] n)
+(defn f [n] (g n))
 ```
 
 Here's a fact about `f`:
