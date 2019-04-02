@@ -70,3 +70,7 @@ You can temporarily change the configuration like this:
 
     This option controls what happens when a prerequisite is called with unexpected arguments. Normally, it produces a failure. When this option is set to `true`, though, prerequisites become [[partial|partial prerequisites]], which means that a call with unexpected arguments "falls through" to the true function (if it exists). That's useful for testing recursive functions. Remember that you can scope the behavior 
 of prerequisites with `with-augmented-config`.
+
+* **:colorize** \<true or false or reverse>
+
+    This option controls the text output color. See the [Colorizing page](https://github.com/marick/Midje/wiki/Colorizing) for more details
