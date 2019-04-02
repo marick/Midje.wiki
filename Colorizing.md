@@ -19,4 +19,6 @@ On Unix systems, the default is `true`. On Windows systems, it's `false`. (By de
 
 ## Setting color via config
 
-See the `:colorize` setting in the [config wiki page](https://github.com/marick/Midje/wiki/Configuration-files)
+See the `:colorize` setting in the [config wiki page](https://github.com/marick/Midje/wiki/Configuration-files). 
+
+If the `MIDJE_COLORIZE` environment variable is set, it will take precedence over the value set in the configuration.
