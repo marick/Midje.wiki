@@ -1,3 +1,5 @@
+## Setting color via environment variable
+
 Midje and [[Lein-midje]] obey the `MIDJE_COLORIZE` environment variable. It can take three values
 
 * **true**
@@ -13,3 +15,8 @@ Midje and [[Lein-midje]] obey the `MIDJE_COLORIZE` environment variable. It can 
     This colors the background behind the letters, rather than the letters themselves. That can be more readable if you use dark text on a light background.
 
 On Unix systems, the default is `true`. On Windows systems, it's `false`. (By default, the Windows shell doesn't obey ANSI terminal control characters. [[This article|http://support.microsoft.com/kb/101875]] may help you change that default, though it's rather out of date.)
+
+
+## Setting color via config
+
+See the `:colorize` setting in the [config wiki page](https://github.com/marick/Midje/wiki/Configuration-files)
