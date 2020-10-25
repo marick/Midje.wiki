@@ -132,7 +132,7 @@ When you run the tests with `lein tests`, Midje failures are printed. To demonst
 Unfortunately, even though Midje found a failure, clojure.test's failure count didn't include it. For that reason, I recommend you use Midje's own Leiningen plugin. To install it, add this to your `:user` profile in `${HOME}/.lein/profiles.clj`:
 
 ```clojure
-{:plugins [... [lein-midje "3.0.0"] ...]}
+{:plugins [... [lein-midje "3.2.1"] ...]}
 ```
 
 To show how lein-midje works, I added back a clojure.test test so that there are both midje and clojure.test failures. Here they are:
