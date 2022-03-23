@@ -16,7 +16,7 @@ Classpath-setting is more tool-dependent. I hope that people who use common tool
 
 ## Clojure CLI
 
-Midje can be run via [Clojure CLI tools](https://clojure.org/guides/getting_started#_clojure_installer_and_cli_tools) with a one liner:
+Midje can be run via [Clojure CLI tools](https://clojure.org/guides/getting_started#_clojure_installer_and_cli_tools) (aka tools.deps) with a one liner:
 
 ```sh
 clj -e "(require 'midje.repl) (-> (midje.repl/load-facts) :failures (min 255) (System/exit))"
